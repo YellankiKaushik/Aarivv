@@ -1,0 +1,5 @@
+{
+  "name": "aariv", "version": "0.1.0", "private": true, "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {"start": "node --env-file-if-exists=.env server.mjs", "dev": "node --env-file-if-exists=.env server.mjs", "test": "node --test tests/*.test.mjs", "build": "node scripts/check.mjs", "lint": "node scripts/check.mjs", "smoke:live": "node --env-file-if-exists=.env scripts/smoke-live.mjs", "docs": "node scripts/generate-docs.mjs"}
+}
