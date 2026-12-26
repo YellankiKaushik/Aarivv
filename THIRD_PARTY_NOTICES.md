@@ -1,0 +1,3 @@
+# Third-party notices and source provenance
+
+No third-party package dependencies, assets, or prior repository files are imported in the current implementation. The browser uses platform APIs and Node 24 standard library. The code was independently authored for Aariv. Prior-project and external repository references are documented in `docs/REPOSITORY_AUDIT.md`; they are not claimed as integrated dependencies. Owner has not granted a specific publication license yet. Do not assume a license for distribution; owner must select one before publishing. Sarvam APIs are subject to their service terms and entitlement; no model weights or protected assets redistributed.
