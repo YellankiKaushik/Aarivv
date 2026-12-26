@@ -1,0 +1,22 @@
+# Sarvam integration specification
+
+Official docs inspected 2026-12-26: [authentication](https://docs.sarvam.ai/api-reference/authentication), [STT REST](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/rest-api), [chat](https://docs.sarvam.ai/api/token-factory/chat-completions), [Bulbul REST](https://docs.sarvam.ai/api-reference/text-to-speech/convert), [translate](https://docs.sarvam.ai/api-reference/text/translate-text), [Dictate clip](https://docs.sarvam.ai/api-reference/dictate/clip), [Prism](https://docs.sarvam.ai/api/token-factory/models/sarvam-prism), [Document parse](https://docs.sarvam.ai/api-reference/doc-ai/job/parse), [parse results](https://docs.sarvam.ai/doc-ai/parse/response-format), [pricing](https://docs.sarvam.ai/api/getting-started/pricing), [Indus](https://indus.sarvam.ai/). Direct local DNS network access failed earlier, no authorized probe performed. SDK dependencies not installed; direct REST fixed endpoint and `api-subscription-key`. No account catalog snapshot or entitlement verified.
+
+| Product | Model / HTTP | Code workflow and status |
+|---|---|---|
+| SV-01 Saaras | `saaras:v4` POST `/speech-to-text`, multipart file/model/mode/language_code | Capture audio, validated PCM WAV; synthetic request/response test AT-02, live blocked |
+| SV-02 105B | `sarvam-105b` POST `/v2/chat/completions`, strict JSON schema | Captured text and goal task extraction; exact quoted evidence and business validation; fixture AT-05, live blocked |
+| SV-03 Bulbul | `bulbul:v3`, `shubh`, POST `/text-to-speech`, `text`, `language_code`, `speaker`, `pace` | Next-action playback, base64 WAV validated; synthetic AT-14, live blocked |
+| SV-04 Mayura/Translate | `mayura:v1` POST `/translate`, source/target, formal | Family translation, preserve original and numeral warning; fixture contract, live blocked |
+| SV-05 Document AI | POST `/doc-ai/v1/job/parse`, then GET status/results | Single PNG page parse and reviewed text/source; synthetic scoped job fixture AT-20/21, live blocked; PDF and vendor cancel pending |
+| SV-06 Prism | `sarvam-prism` POST `/v2/systemone` | Bounded intent choice and abstain threshold, no auto action; fixture AT-19, live blocked |
+| SV-07 Token Factory | 105B primary role, secondary model/embedding/cat snapshot not verified | Secondary use deferred; do not double-count 105B |
+| SV-08 Dictate | `dictate-v1-2026-11-04`, POST `/v2/dictate` | One short clip, separate raw/cleaned and degrade, fixture AT-18; live blocked |
+| SV-09 Voice Agents | Account-managed workflow | No configured entitlement/session, blocked; direct speech does not count |
+| SV-10 Content Studio | Managed creative workflow | No authorized product test/API implementation; deferred |
+| SV-11 Cowork | Entitled supported workflow | Not verified; no runtime integration |
+| SV-12 Beta | Private-only entitlement | Not verified; no restricted names/details or probe |
+
+Language choices EN, HI, TE; support documented for select paths, no human acceptance. Transcription 30s max documented; app caps 2 MB PCM; TTS 600 chars app cap; Mayura 1k chars; 105B 1400 output tokens; Prism 2k chars; Document PNG 1 MB/8M pixels. Receipt of provider response is not automatically verified output. Budget uses conservative count not credits: max 6/day and 4/session default, disk reserve before inference (single process), no refunds on timeout, no automatic retry/paid startup. No live billing evidence. `npm run smoke:live` is explicitly one extraction attempt; use only after private account confirmation. Verify measured usage and per-feature cost before increasing limits.
+
+**Milestone 2 amendment:** [as-built](SECOND_MILESTONE_AS_BUILT.md) and [separate status axes](SARVAM_CAPABILITY_MATRIX.md) supersede the old deferred rows above where applicable. Secondary `sarvam-105b-conversations` documented model route, source excerpt selection, formal `sarvam-translate:v1`, scoped 31–60s Azure batch STT and 1000-char plain-text document translation jobs implemented and fixture-tested. Batch one conservative reservation per job, document translation reserves create/start and explicit export separately; status polls bounded, no signed URL/secret in client, no automatic export, no automatic task writes. Local gate still false, no genuine Sarvam usage or entitlement claim. Official reference links in the amendment. PDF layout and managed product workflows remain blocked.
