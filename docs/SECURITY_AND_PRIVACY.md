@@ -1,0 +1,18 @@
+# Security and privacy
+
+**Scope:** one local browser, one local server; not a public or authenticated SaaS. Browser data can be accessed by anyone with that browser profile. Do not expose loopback service through a proxy. No account isolation beyond browser origin/profile and separate demo storage. No public release until durable quota, proper server identity/authorization, HTTPS and security acceptance. Provider retention and billing are not independently verified.
+
+| Control | Current implementation and evidence | Remaining |
+|---|---|---|
+| SEC-01 | `.env` ignored, fixed allowlist excludes private files, redacted traces; AT-42 local HTTP and source pattern scan | Full secret scanner for Git/deployment |
+| SEC-02 | HttpOnly same-site cookie, CSRF, local-only host checks; document job owner scoped | Multi-tenant auth/RLS not implemented |
+| SEC-03 | Live disabled until key+balance flag; disk request reservation with exclusive file lock, cap/concurrency, no retries, persisted 402/401/403 stop; AT-41 | Actual credit-unit reconciliation, multi-instance durable authorization/quota for public access |
+| SEC-04 | Escaping user strings, CSP, body/WAV/PNG bounds and PNG checksum/required chunks, no arbitrary URL/HTML rendering; AT-03/21/42 | Browser XSS testing, robust PDF/image decoding, streaming response cap |
+| SEC-05 | Review draft/version confirm, exact ID, no external send/bank action; AT-09/10 | Connected execution not implemented |
+| SEC-06 | Explicit processing consent; no audio stored by server; local export/delete and linked source cleanup | Audit full deletion of all derived fields, provider retention policy, backups |
+| SEC-07 | Runtime model validation, exact source quote, DAG; Prism is advisory only; AT-05/07/19 | Real multilingual evaluations |
+| SEC-08 | No third-party package dependencies; source/asset registry, lockfile | Organizer clearance/public license, full source audits and CI |
+| SEC-09 | Mic only on click, no autoplay, text fallback, native controls, reduced-motion CSS | Actual permission, audio, mobile and keyboard acceptance |
+| SEC-10 | Exact paise, confirm local expense, no real transactions; local family alias/draft, no send, manual recall | Receipt extraction and live connected workflows not enabled |
+
+Trust boundaries: browser -> same origin HTTP -> Sarvam HTTPS (fixed endpoint); localStorage contains user records (no secrets); `.aariv-data` contains day/count only; upstream document IDs in process memory. Origin/Host and session protect API from browser cross-origin misuse, not malicious programs on the local machine. STRIDE: spoofing (session+CSRF), tampering (validation/version guard), repudiation (receipt/history, limited), information disclosure (key server-only, escape, no raw logs), DoS (body cap/rate/timeout), elevation (no remote side-effect tools). User can export or reset current workspace; original media transient; local parsed text saved only after manual confirmation. Browser storage clearing can cause loss. Public data not sent or shared by default.
