@@ -1,5 +1,11 @@
 # Security and privacy
 
+## Milestone 4 cloud target
+
+The local mode below still applies. The separate Vercel handler adds HTTPS-only exact origins, HttpOnly/Secure/SameSite Strict cookie, HMAC CSRF, verified Auth UUID + revocable member sessions, server-only scoped durable store, CAS, persistent reservation and receipt SQL and per-user/global request caps; no anonymous fallback. SQL denies anon/authenticated table and RPC access. The database global stop defaults on and all membership paid/external defaults off. Test fixtures verify cross-instance handler behavior, not a real deployed database. Reset clears private workspace and job/worker grants; operator must assess backups and upstream retention separately. Actual connector account access owner-scoped, signed worker read-only. Browser automation public egress not safe/accepted. No secrets in artifact or logs by design; real preview identity, RLS, security and privacy review, durable backup/restore, provider retention and browser tests remain mandatory. Details: [as-built](FOURTH_MILESTONE_AS_BUILT.md), [deployment](../VERCEL_DEPLOYMENT.md), `deployment/supabase/002_preview_verification.sql` (unexecuted on hosted DB). The owner has not selected a durable provider; no local persistence masquerades as production.
+
+## Local mode (historical and still applicable to loopback)
+
 **Scope:** one local browser, one local server; not a public or authenticated SaaS. Browser data can be accessed by anyone with that browser profile. Do not expose loopback service through a proxy. No account isolation beyond browser origin/profile and separate demo storage. No public release until durable quota, proper server identity/authorization, HTTPS and security acceptance. Provider retention and billing are not independently verified.
 
 | Control | Current implementation and evidence | Remaining |
