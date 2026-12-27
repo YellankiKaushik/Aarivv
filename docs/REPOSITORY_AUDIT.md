@@ -1,5 +1,7 @@
 # Repository audit and source provenance
 
+**Current update:** owner-authorized source from all four repositories and official Podcast Generator WAV assembly have been selectively integrated. See [SOURCE_REUSE.md](SOURCE_REUSE.md) for exact paths, licenses and regression evidence. Historical fresh-only statements below describe earlier phases.
+
 2026-12-26 IST. All four owner URLs were read through the authorized GitHub connector. Direct `git ls-remote` failed DNS, so no clone/build was possible. **Owner confirmed prior-project reuse is not yet approved; fresh implementation only.** No code/assets copied; no upstream repository changed.
 
 ## Owner repositories
@@ -62,3 +64,11 @@ The connector returned bounded file excerpts and README contents. No independent
 | [YellankiKaushik/Vishwas-Khata-Paytm](https://github.com/YellankiKaushik/Vishwas-Khata-Paytm/tree/376a076afff2a3fc61f7a0183338a3a2e40057d3) | `376a076afff2a3fc61f7a0183338a3a2e40057d3` | LICENSE file not found at expected path; not proven | Inspected metadata / bounded README, no code adopted; see integration register. |
 
 FamilyBridge and Tutor Starter are conceptual combinations, not confirmed separate repositories. Optional finance/privacy projects are not imported. No code from these sources is included in the current application.
+
+## Milestone 3 source disposition
+
+No previous competition code imported and no modifications to upstream repositories. New optional adapters independently use documented [Pipecat](https://docs.pipecat.ai/), [LiveKit Agents](https://docs.livekit.io/agents/), [Browser Use](https://docs.browser-use.com/) CLI and existing Actual SDK interfaces. No package download or import verification because npm/PyPI DNS blocked; no confirmed resolved transitive lock/license set. Scope of optional actual SDK use is recorded in `INTEGRATION_REGISTER.md`; preserve original repo pins above. Organizer eligibility/permission and publication license still unconfirmed. FamilyBridge, Tutor Starter and Podcast Generator are independent features rather than integrations.
+
+## Mobile-first continuation (current)
+
+Owner authorized direct reuse, and GitHub connector confirmed the authenticated connection has admin/push access to all four owner repositories and public Aarivv. Re-read pinned Hazlo taskExtractor, Retraza and Reverse frontier implementations, VaaniPlan main.py. Existing Aariv already independently implements capture, execution DAG and scheduling. Hazlo MIT previously verified, other three license files unresolved. Organizer approval for prior competition code not yet confirmed, so no imports, source changes or pushes. Reuse permission and license are separate from event eligibility. Attachment transfer to local workspace failed DNS; do not claim full supplemental plan reading. See evidence/mobile-milestone-verification.md.
