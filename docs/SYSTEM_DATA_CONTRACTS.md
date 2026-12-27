@@ -1,5 +1,13 @@
 # Data and interface contracts (as built)
 
+## Cloud module contract (milestone 4 — prepared, not deployed)
+
+`cloud/handler.mjs`: Node request/response dispatch with `/api/health` (config only; no DB or provider), `/api/auth/login`, `/api/auth/logout`, `/api/session`, `/api/workspace` GET and CAS POST, `/api/worker/arm`, `/api/worker/revoke` and three bounded `/api/worker/{transcribe,extract,speak}` POSTs. Existing provider connector paths retained incl `/api/learning/assess` and `/api/integrations/snapshot`. Same origin HTTPS, CSRF, verified session/member for ordinary routes; separate ordered bearer capability for workers. General cloud request bound 3.2 MB, workspace 900 KB validated snapshot, response 4 MB, function max 60 s. All identifiers derived from authenticated member; arbitrary submitted user IDs ignored. Provider/connector operations require explicit consent and unique UUID, durable admission before call, uncertainty retained. Generic error envelope includes code/message/correlation ID.
+
+`cloud/store.mjs` implements private Auth/PostgREST RPC adapter. `deployment/supabase/001_aariv_production.sql`: private `members`, `sessions`, `workspaces`, `control`, `daily_usage`, `requests`, `leases`, `jobs`, `login_rate`, `external_receipts`, `worker_grants` tables prefixed `aariv_`. Separate revocable session hashes, workspace version, per-user lease, global atomic control lock, IST daily reservations, no direct app-client grants. Worker grant HMAC hash only, 240-second expiration, ordered allowed steps; job metadata scoped to user and cleared on privacy reset. User data snapshot contains existing domain schema, consent/language, accepted tasks/focus/history, knowledge/memory, learning, family and expense records; no credentials. Global quota counter intentionally survives member deletion; no private task text in provider traces. Actual DB backup/retention not assessed. `002_preview_verification.sql` rollback-only real DB verification prepared, not executed. Alternative adapter requires equivalent transactional semantics; owner deferred selection. `public/cloud-client.mjs` serializes CAS saves, blocks stale edits after conflicts, permits private export; no cloud localStorage fallback.
+
+Details, deployment and evidence: [milestone 4](FOURTH_MILESTONE_AS_BUILT.md), [Vercel](../VERCEL_DEPLOYMENT.md), [security](SECURITY_AND_PRIVACY.md). Historical local contracts below apply only to local mode.
+
 ## Component register
 
 | Component | Owns / interfaces | Boundaries |
