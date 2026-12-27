@@ -1,0 +1,60 @@
+# Browser can only reach the proxy on the internal, non-egress bridge.
+# Neither service receives .env or mounts the host workspace.
+services:
+  proxy:
+    build:
+      context: ..
+      dockerfile: services/browser.Dockerfile
+      target: proxy
+    environment:
+      AARIV_BROWSER_URL: ${AARIV_BROWSER_URL:?approved URL required}
+    networks:
+      closed:
+        ipv4_address: 172.30.253.2
+      egress: {}
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+    pids_limit: 64
+    mem_limit: 128m
+    healthcheck:
+      test: [CMD, python, -c, "import socket; socket.create_connection(('172.30.253.2',8080),2).close()"]
+      interval: 3s
+      timeout: 2s
+      retries: 6
+  browser:
+    build:
+      context: ..
+      dockerfile: services/browser.Dockerfile
+      target: browser
+    environment:
+      AARIV_BROWSER_URL: ${AARIV_BROWSER_URL:?approved URL required}
+    depends_on:
+      proxy:
+        condition: service_healthy
+    networks:
+      closed:
+        ipv4_address: 172.30.253.3
+    dns: [127.0.0.1]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: [/tmp]
+    shm_size: 256m
+    pids_limit: 160
+    mem_limit: 768m
+    volumes:
+      - type: bind
+        source: ../.aariv-data/transport/browser-isolated
+        target: /output
+networks:
+  closed:
+    internal: true
+    enable_ipv6: false
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config:
+        - subnet: 172.30.253.0/28
+  egress: {}
