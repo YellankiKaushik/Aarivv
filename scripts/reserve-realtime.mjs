@@ -1,0 +1,4 @@
+// Deliberate, local operator-only reservation before a single non-auto-reconnecting realtime SDK session.
+// No network, no private metadata output. Share existing IST usage ledger/stop gate.
+import {Sarvam} from '../api/sarvam.mjs';import {mkdirSync,writeFileSync} from 'node:fs';import {isoDay} from '../src/domain.mjs';
+try{if(!process.argv.includes('--confirm-paid')||process.env.SARVAM_REALTIME_ENABLED!=='true'||process.env.AARIV_WORKER_URL||process.env.AARIV_WORKER_TOKEN)throw Error();const p=new Sarvam();if(!p.config())throw Error();mkdirSync('.aariv-data/transport',{recursive:true});writeFileSync(`.aariv-data/transport/realtime-${isoDay()}.reservation`,JSON.stringify({status:'reserved',maxSessions:1}),{flag:'wx'});await p.reserve('operator-realtime');console.log('One bounded realtime candidate reserved.');}catch{console.error('Realtime session refused; inspect private quota and prior reservation. No dispatch.');process.exit(2);}
