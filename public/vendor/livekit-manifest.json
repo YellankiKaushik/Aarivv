@@ -1,0 +1,9 @@
+{
+    "license":  "Apache-2.0",
+    "source":  "https://www.npmjs.com/package/livekit-client",
+    "version":  "2.26.3",
+    "sha256":  {
+                   "livekit-LICENSE.txt":  "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+                   "livekit-client.umd.js":  "d82d9d2075fd0b0dfb28d3f00f2e6149932f2f04289f00c29f0bbb18cc246eac"
+               }
+}
