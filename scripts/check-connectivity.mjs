@@ -1,0 +1,6 @@
+// Non-billable network probe: DNS, TLS certificate verification and unauthenticated HEAD /.
+// Never reads .env or transmits an API key; never calls an inference endpoint.
+import {lookup} from 'node:dns/promises';import https from 'node:https';
+const hosts=['api.sarvam.ai','api.vercel.com','registry.npmjs.org'];
+async function check(host){const result={host,dns:'failed',tls:'not_attempted',http:'not_attempted',paidProbe:false};try{await lookup(host);result.dns='resolved';}catch(e){result.dns=e.code||'failed';return result;}await new Promise(resolve=>{const req=https.request({hostname:host,path:'/',method:'HEAD',timeout:7000,minVersion:'TLSv1.2',headers:{'User-Agent':'Aariv-connectivity-check'}},res=>{result.tls=res.socket.authorized?'verified':'failed';result.http=res.statusCode;res.resume();res.on('end',resolve);});req.on('socket',s=>s.on('secureConnect',()=>{result.tls=s.authorized?'verified':'failed';}));req.on('timeout',()=>req.destroy(Error('timeout')));req.on('error',e=>{result.http=e.code||'unreachable';resolve();});req.end();});return result;}
+const checks=await Promise.all(hosts.map(check));console.log(JSON.stringify({mode:'unauthenticated connectivity only',checks},null,2));if(checks.some(x=>x.dns!=='resolved'||x.tls!=='verified'||!Number.isInteger(x.http)))process.exitCode=1;
