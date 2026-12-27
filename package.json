@@ -1,5 +1,35 @@
 {
-  "name": "aariv", "version": "0.1.0", "private": true, "type": "module",
-  "engines": {"node": ">=24"},
-  "scripts": {"start": "node --env-file-if-exists=.env server.mjs", "dev": "node --env-file-if-exists=.env server.mjs", "test": "node --test tests/*.test.mjs", "test:browser": "node scripts/browser-check.mjs", "build": "node scripts/check.mjs", "lint": "node scripts/check.mjs", "smoke:live": "node --env-file-if-exists=.env scripts/smoke-live.mjs", "docs": "node scripts/generate-docs.mjs"}
+  "name": "aariv",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "dev": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node scripts/browser-check.mjs",
+    "build": "node scripts/check.mjs",
+    "lint": "node scripts/check.mjs",
+    "smoke:live": "node --env-file-if-exists=.env scripts/smoke-live.mjs",
+    "docs": "node scripts/generate-docs.mjs && node scripts/development-audit.mjs",
+    "verify:provider": "node --env-file-if-exists=.env scripts/verify-provider.mjs",
+    "verify:flagship": "node --env-file-if-exists=.env scripts/verify-flagship.mjs",
+    "release:check": "node scripts/release-check.mjs",
+    "build:vercel": "node scripts/check.mjs && node --env-file-if-exists=.env scripts/build-vercel.mjs",
+    "connectivity:check": "node scripts/check-connectivity.mjs",
+    "env:check": "node scripts/env-config.mjs",
+    "env:session-secret": "node scripts/env-config.mjs --generate-session-secret",
+    "env:complete": "node scripts/env-config.mjs --add-missing",
+    "verify:managed-voice": "node --env-file-if-exists=.env scripts/verify-managed-voice.mjs",
+    "verify:cloud": "node --env-file-if-exists=.env scripts/verify-cloud.mjs",
+    "verify:supabase": "node --env-file-if-exists=.env scripts/verify-supabase.mjs",
+    "actual:service": "node scripts/start-actual-service.mjs",
+    "release:vercel": "npm run build:vercel && node scripts/check-vercel-output.mjs",
+    "env:activation": "node scripts/activation-checklist.mjs",
+    "verify:services": "node --env-file-if-exists=.env scripts/verify-services.mjs",
+    "verify:cloud:isolation": "node --env-file-if-exists=.env scripts/verify-cloud-isolation.mjs"
+  }
 }
