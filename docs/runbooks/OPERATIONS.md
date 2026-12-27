@@ -14,3 +14,7 @@ Owner/operator: project owner. Run from Aariv folder; never print secrets. Targe
 | RB-08 | Exposure/injection/privacy incident | Stop live, revoke/rotate key in Indus, preserve minimal redacted evidence and remove private data under owner scope. Retest. |
 | RB-09 | Local server/deployment failure | Use normal owner terminal `npm start`, check `http://localhost:4173/api/health`; do not change network/security settings to expose it. Public deployment not prepared. |
 | RB-10 | Entitlement/deadline | Record blocker in status/traceability, cut unverified integration from release flags, keep core honest. Verify organizer process and owner authorization. |
+
+## Milestone 4 hosted preview operations (not executed)
+
+Follow [VERCEL_DEPLOYMENT.md](../../VERCEL_DEPLOYMENT.md) for exact commands and owner-selected durable backend. Health is config-only and has no paid probes; verify actual authenticated storage separately. A denied/uncertain receipt must not be retried automatically. Stop database control, disable paid flags for account members and in provider environment, revoke worker grants and rotate compromised private secrets before rolling back an actual hosted deployment. Never erase quota/uncertain receipt records to resume. Production rollback and real DB restore rehearse on dedicated preview; retention/recovery values TBD. No deployed URL or actual hosted incident/restore evidence.
