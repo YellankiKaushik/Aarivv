@@ -48,7 +48,7 @@ export function captureParts(raw){
   return raw.split(/\r?\n|;/u).flatMap(line=>line.replace(numberedPattern,'').replace(bulletPattern,'').split(/[.!?।](?=\s|$)/u)).map(x=>x.trim()).filter(Boolean).flatMap(sentence=>{
     const andMatch=sentence.match(/^(.+?)\s+and\s+([^.!?]+)$/i);
     return andMatch&&imperative.test(andMatch[1])&&imperative.test(andMatch[2])?[andMatch[1].trim(),andMatch[2].trim()]:[sentence];
-  }).slice(0,25);
+  });
 }
 // Hazlo speechRecognition.ts getSpeechErrorMessage adapted from vendor speech
 // errors to native getUserMedia DOMException names. No implicit restarts.
@@ -67,34 +67,56 @@ export function schedule(tasks,availability,policy='deadline'){validateTasks(tas
   for(const t of tasks){if(t.status==='completed'){ends.set(t.id,-Infinity);continue;}if(['blocked','deferred'].includes(t.status)){unscheduled.push({id:t.id,reason:t.status});continue;}if(t.locked){const s={id:t.id,...t.locked,locked:true};invariant(s.start>=availability.start&&s.end<=availability.end,'Locked commitment outside availability');invariant(!slots.some(x=>x.start<s.end&&s.start<x.end),'Overlapping locked commitments');invariant(t.due===null||s.end<=t.due,'Locked commitment after deadline');slots.push(s);ends.set(t.id,s.end);}else pending.set(t.id,t);}
   const missed=new Set(unscheduled.map(x=>x.id));
   function fit(earliest,duration,latest){let start=Math.max(earliest,availability.start);for(const s of [...slots].sort((a,b)=>a.start-b.start)){if(s.end<=start)continue;if(start+duration<=s.start)break;start=Math.max(start,s.end);}return start+duration<=Math.min(availability.end,latest)?start:null;}
-  while(pending.size){let progressed=false;for(const t of [...pending.values()].sort(compare)){
-    if(t.dependsOn.some(d=>missed.has(d))){unscheduled.push({id:t.id,reason:'Prerequisite unscheduled or blocked'});missed.add(t.id);pending.delete(t.id);progressed=true;continue;}
-    if(!t.dependsOn.every(d=>ends.has(d)))continue;
-    const earliest=Math.max(availability.start,...t.dependsOn.map(d=>ends.get(d)));const min=t.duration;
-    const start=min===null?null:fit(earliest,min*60000,t.due??Infinity);
-    if(start===null){unscheduled.push({id:t.id,reason:min===null?'Duration needed':'No time before deadline/window end'});missed.add(t.id);}else{slots.push({id:t.id,start,end:start+min*60000,locked:false});ends.set(t.id,start+min*60000);}
-    pending.delete(t.id);progressed=true;
-  }if(!progressed){for(const t of pending.values())unscheduled.push({id:t.id,reason:'Prerequisite unavailable'});break;}}
+  // Fixed commitments impose hard latest-finish constraints on prerequisites.
+  const fixedLimits=new Map(),byId=new Map(tasks.map(t=>[t.id,t])),ordered=[],visited=new Set();
+  function order(task){if(visited.has(task.id))return;visited.add(task.id);task.dependsOn.forEach(id=>order(byId.get(id)));ordered.push(task);}
+  tasks.forEach(order);
+  for(const task of ordered.reverse()){
+    if(task.status==='completed')continue;
+    const limit=fixedLimits.get(task.id)??Infinity,start=Math.min(task.locked?.start??Infinity,limit-(task.duration??0)*60000);
+    if(Number.isFinite(start))for(const id of task.dependsOn)fixedLimits.set(id,Math.min(fixedLimits.get(id)??Infinity,start));
+  }
+  // Recompute the ready frontier after each placement, not each batch.
+  while(pending.size){
+    const blocked=[...pending.values()].filter(t=>t.dependsOn.some(d=>missed.has(d)));for(const t of blocked){unscheduled.push({id:t.id,reason:'Prerequisite unscheduled or blocked'});missed.add(t.id);pending.delete(t.id);}
+    const t=[...pending.values()].filter(t=>t.dependsOn.every(d=>ends.has(d))).sort((a,b)=>(fixedLimits.get(a.id)??Infinity)-(fixedLimits.get(b.id)??Infinity)||compare(a,b))[0];
+    if(!t){if(blocked.length)continue;for(const x of pending.values())unscheduled.push({id:x.id,reason:'Prerequisite unavailable'});break;}
+    const earliest=Math.max(availability.start,...t.dependsOn.map(d=>ends.get(d))),latest=Math.min(t.due??Infinity,fixedLimits.get(t.id)??Infinity);
+    const start=t.duration===null?null:fit(earliest,t.duration*60000,latest);
+    if(start===null){unscheduled.push({id:t.id,reason:t.duration===null?'Duration needed':'No time before deadline/window end'});missed.add(t.id);}else{const end=start+t.duration*60000;slots.push({id:t.id,start,end,locked:false});ends.set(t.id,end);}
+    pending.delete(t.id);
+  }
   for(const t of tasks.filter(t=>t.locked&&t.status!=='completed'))invariant(t.dependsOn.every(id=>ends.has(id)&&ends.get(id)<=t.locked.start),'Locked commitment has unavailable prerequisite');
   return {slots:slots.sort((a,b)=>a.start-b.start),unscheduled};
 }
 export function manualExtract(raw,day=isoDay()){
   invariant(typeof raw==='string'&&raw.trim()&&raw.length<=12000,'Enter a thought (up to 12,000 characters)');
-  const parts=captureParts(raw);
-  return parts.map(p=>{const normalized=p.replace(/[\u0966-\u096f\u0c66-\u0c6f]/gu,c=>String(c.codePointAt(0)-(c.codePointAt(0)>=0x0c66?0x0c66:0x0966)));const duration=normalized.match(/(?:^|[^\d])(\d{1,3})\s*(?:min(?:ute)?s?\b|मिनट|నిమిషాలు|నిమిషం|మినిట్స్)/iu);const d=duration?Number(duration[1]):null;const deadline=/\btomorrow\b|రేపు/iu.test(p)?dayAfter(day):/\btoday\b|आज|ఈ రోజు|ఈరోజు/iu.test(p)?day:null;const due=deadline?atIST(deadline,'23:59'):null;
-    return makeTask(p.slice(0,240),{duration:d&&d<=720?d:null,due,source:p,sourceKind:'capture',category:'General'});});
+  atIST(day,'00:00');const parts=captureParts(raw);
+  invariant(parts.length>0&&parts.length<=25,'Enter 1-25 clearly separated actions.');
+  return parts.map(p=>{
+    const normalized=p.replace(/[\u0966-\u096f\u0c66-\u0c6f]/gu,c=>String(c.codePointAt(0)-(c.codePointAt(0)>=0x0c66?0x0c66:0x0966)));
+    const lengths=[...normalized.matchAll(/(?:^|[^\d])(\d{1,3})\s*(?:min(?:ute)?s?\b|\u092e\u093f\u0928\u091f|\u0c28\u0c3f\u0c2e\u0c3f\u0c37\u0c3e\u0c32\u0c41|\u0c28\u0c3f\u0c2e\u0c3f\u0c37\u0c02|\u0c2e\u0c3f\u0c28\u0c3f\u0c1f\u0c4d\u0c38\u0c4d)/giu)].map(m=>Number(m[1]));
+    const d=new Set(lengths).size===1&&!/\d+\s*(?:[-\u2013]|\bto\b)\s*\d+\s*(?:min|\u092e\u093f\u0928\u091f|\u0c28\u0c3f\u0c2e\u0c3f\u0c37)/iu.test(normalized)?lengths[0]:null;
+    const dates=new Set([...normalized.matchAll(/\b(?:due(?:\s+on)?|by|deadline\s*[:=]?)\s+(\d{4}-\d{2}-\d{2})\b/gi)].map(m=>m[1]));
+    if(/\btomorrow\b|\u0c30\u0c47\u0c2a\u0c41/iu.test(p))dates.add(dayAfter(day));
+    if(/\btoday\b|\u0906\u091c|\u0c08 \u0c30\u0c4b\u0c1c\u0c41|\u0c08\u0c30\u0c4b\u0c1c\u0c41/iu.test(p))dates.add(day);
+    let due=null;if(dates.size===1)try{due=atIST([...dates][0],'23:59');}catch{/* Invalid date remains unknown for review. */}
+    return makeTask(p.slice(0,240),{duration:d&&d<=720?d:null,due,source:p,sourceKind:'capture',category:'General'});
+  });
 }
 export function modelTasks(payload,source){invariant(payload&&Array.isArray(payload.tasks)&&payload.tasks.length>0&&payload.tasks.length<=25,'Unexpected task schema');
   const ids=payload.tasks.map(()=>uid());const tasks=payload.tasks.map((p,i)=>{invariant(p&&typeof p.title==='string'&&typeof p.quote==='string'&&p.quote.trim()&&source.includes(p.quote),'Unverified source quote');invariant(Array.isArray(p.dependencies)&&p.dependencies.every(d=>Number.isInteger(d)&&d>=0&&d<ids.length&&d!==i),'Invalid model dependency');
     invariant(p.deadline===null||typeof p.deadline==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(p.deadline),'Invalid model deadline');return makeTask(p.title,{id:ids[i],duration:p.minutes,due:p.deadline===null?null:atIST(p.deadline,'23:59'),priority:p.priority,dependsOn:p.dependencies.map(d=>ids[d]),source:p.quote,sourceKind:'model',category:'General'});}); return validateTasks(tasks);}
 export function newState(){return {schema:1,revision:0,tasks:[],history:[],receipts:[],slots:[],unscheduled:[],focus:null,docs:[],expenses:[],memory:[],recall:[],goals:[],limits:[],contributions:[],dismissedReminders:[],translations:[],onboarded:false,settings:{lang:'en-IN',day:isoDay(),start:'09:00',end:'18:00',consent:false},checkins:[]};}
 export function compareSchedules(tasks,availability){validateTasks(tasks);return PLAN_POLICIES.map(policy=>{try{const result=schedule(tasks,availability,policy);return {policy,feasible:true,scheduled:result.slots.length,unscheduled:result.unscheduled.length,minutes:result.slots.reduce((n,x)=>n+(x.end-x.start)/60000,0)};}catch{return {policy,feasible:false,scheduled:0,unscheduled:0,minutes:0};}});}
-export function propose(state,tasks,availability,reason='New plan',policy='deadline'){const result=schedule(tasks,availability,policy);return {id:uid(),base:state.revision,tasks:structuredClone(tasks),availability,reason,policy,...result};}
-export function approve(state,draft){if(state.receipts.includes(draft.id))return state;invariant(state.revision===draft.base,'Plan changed; review a fresh proposal');const result=schedule(draft.tasks,draft.availability,draft.policy??'deadline');invariant(JSON.stringify(result.slots)===JSON.stringify(draft.slots)&&JSON.stringify(result.unscheduled)===JSON.stringify(draft.unscheduled),'Schedule changed; review a fresh proposal');for(const old of state.tasks.filter(t=>t.status==='completed'||t.locked)){const next=draft.tasks.find(t=>t.id===old.id);invariant(next&&JSON.stringify(next)===JSON.stringify(old),'Completed and locked tasks must stay unchanged');}
+export function assertReviewBase(state,base){invariant(Number.isSafeInteger(base)&&state.revision===base,'Workspace changed; reject this draft and start a new review.');return state;}
+export function propose(state,tasks,availability,reason='New plan',policy='deadline'){invariant(!state.focus,'Pause current focus before changing the plan.');const result=schedule(tasks,availability,policy);return {id:uid(),base:state.revision,tasks:structuredClone(tasks),availability,reason,policy,...result};}
+export function approve(state,draft){if(state.receipts.includes(draft.id))return state;invariant(state.revision===draft.base,'Plan changed; review a fresh proposal');invariant(!state.focus,'Pause current focus before changing the plan.');const result=schedule(draft.tasks,draft.availability,draft.policy??'deadline');invariant(JSON.stringify(result.slots)===JSON.stringify(draft.slots)&&JSON.stringify(result.unscheduled)===JSON.stringify(draft.unscheduled),'Schedule changed; review a fresh proposal');for(const old of state.tasks.filter(t=>t.status==='completed'||t.locked)){const next=draft.tasks.find(t=>t.id===old.id);invariant(next&&JSON.stringify(next)===JSON.stringify(old),'Completed and locked tasks must stay unchanged');}
   return {...state,revision:state.revision+1,tasks:structuredClone(draft.tasks),...result,history:[...state.history,{revision:state.revision,tasks:structuredClone(state.tasks),slots:structuredClone(state.slots),reason:draft.reason,at:Date.now()}].slice(-30),receipts:[...state.receipts,draft.id].slice(-100)};}
-export function revise(state,{delay=0,availability,reason='Check-in'}={}){invariant(Number.isInteger(delay)&&delay>=0&&delay<=720,'Invalid delay');return propose(state,state.tasks,{start:availability.start+delay*60000,end:availability.end},reason);}
+export function revise(state,{delay=0,availability,reason='Check-in',policy='deadline'}={}){invariant(Number.isInteger(delay)&&delay>=0&&delay<=720,'Invalid delay');return propose(state,state.tasks,{start:availability.start+delay*60000,end:availability.end},reason,policy);}
 // Completion proposes a reviewable schedule for remaining time, never auto-approves.
 export function completionCandidate(state,now=Date.now(),policy='deadline'){
+  if(state.focus)return {candidate:null,reason:'Pause current focus before changing the plan.'};
   const availability=windowOf(state.settings.day,state.settings.start,state.settings.end);
   const start=Math.max(availability.start,Math.ceil(now/60000)*60000);
   if(start>=availability.end)return {candidate:null,reason:'Day ended. Choose a new availability window.'};
@@ -124,11 +146,15 @@ export function diffTasks(beforeTasks,afterTasks){
 }
 export function moneyPaise(value){invariant(typeof value==='string'&&/^\d{1,9}(?:\.\d{1,2})?$/.test(value.trim()),'Use a valid INR amount with up to 2 decimal places');const [a,b='']=value.trim().split('.');return Number(a)*100+Number(b.padEnd(2,'0'));}
 export function expenseTotal(expenses){return expenses.reduce((sum,e)=>sum+e.paise,0);}
-export function findEvidence(docs,query){const words=query.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[];return docs.flatMap(d=>d.text.split(/\r?\n/).map((quote,i)=>({id:d.id,name:d.name,page:d.page??null,line:i+1,quote,score:words.filter(w=>quote.toLowerCase().includes(w)).length}))).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5);}
+export function findEvidence(docs,query){
+  const tokens=v=>[...new Set(v.normalize('NFKC').toLocaleLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu)||[])].filter(x=>x.length>=2);
+  const words=tokens(query);if(!words.length)return [];
+  return docs.flatMap(d=>d.text.split(/\r?\n/).map((quote,i)=>({id:d.id,name:d.name,page:d.page??null,line:i+1,quote,score:tokens(quote).filter(w=>words.includes(w)).length}))).filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.line-b.line).slice(0,5);
+}
 export function validDocumentLayout(rows){return Array.isArray(rows)&&rows.length<=500&&rows.every(b=>b&&Number.isSafeInteger(b.order)&&b.order>=1&&b.order<=500&&typeof b.tag==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(b.tag)&&Array.isArray(b.bbox)&&b.bbox.length===4&&b.bbox.every(v=>Number.isFinite(v)&&v>=0&&v<=1)&&b.bbox[2]>=b.bbox[0]&&b.bbox[3]>=b.bbox[1]&&typeof b.text==='string'&&b.text.length<=50000)&&new Set(rows.map(b=>b.order)).size===rows.length&&rows.reduce((n,b)=>n+b.text.length,0)<=50000;}
 export function validateState(s){invariant(s&&s.schema===1&&Number.isSafeInteger(s.revision)&&s.revision>=0,'Unsupported data version');validateTasks(s.tasks);for(const k of ['history','receipts','slots','unscheduled','docs','expenses','memory','recall','goals','checkins'])invariant(Array.isArray(s[k])&&s[k].length<=1000,'Invalid data collection');invariant(s.settings&&LANGS.includes(s.settings.lang)&&typeof s.settings.consent==='boolean','Invalid settings');windowOf(s.settings.day,s.settings.start,s.settings.end);
   const safeId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(x);const strings=(x,n)=>typeof x==='string'&&x.length<=n;const records=(rows,validate)=>new Set(rows.map(x=>x?.id)).size===rows.length&&rows.every(x=>x&&safeId(x.id)&&validate(x));
-  invariant(records(s.expenses,e=>Number.isSafeInteger(e.paise)&&e.paise>=0&&strings(e.title,240)&&strings(e.category,80))&&Number.isSafeInteger(expenseTotal(s.expenses)),'Invalid ledger');
+  invariant(records(s.expenses,e=>Number.isSafeInteger(e.paise)&&e.paise>=0&&strings(e.title,240)&&strings(e.category,80)&&(e.at==null||Number.isFinite(e.at)&&Math.abs(e.at)<=8.64e15))&&Number.isSafeInteger(expenseTotal(s.expenses)),'Invalid ledger');
   invariant(records(s.docs,d=>strings(d.name,240)&&strings(d.text,50000)&&(d.page==null||Number.isInteger(d.page)&&d.page>0)&&(d.layout===undefined||validDocumentLayout(d.layout))),'Invalid documents');
   invariant(records(s.memory,m=>strings(m.text,500)&&(m.kind===undefined||m.kind==='duration'&&strings(m.category,80)&&Number.isInteger(m.minutes)&&m.minutes>=1&&m.minutes<=720)),'Invalid memory');invariant(records(s.recall,r=>s.docs.some(d=>d.id===r.sourceId)&&strings(r.objective,500)&&strings(r.question,1000)&&strings(r.answer,5000)&&/^\d{4}-\d{2}-\d{2}$/.test(r.due)&&(r.history===undefined||Array.isArray(r.history)&&r.history.length<=30&&r.history.every(h=>h&&Number.isInteger(h.score)&&h.score>=0&&h.score<=100))&&(r.attempts===undefined||Number.isSafeInteger(r.attempts)&&r.attempts>=0)&&(r.streak===undefined||Number.isSafeInteger(r.streak)&&r.streak>=0)),'Invalid recall');invariant(records(s.goals,g=>strings(g.outcome,12000)&&(g.taskIds===undefined||Array.isArray(g.taskIds)&&g.taskIds.length<=100&&new Set(g.taskIds).size===g.taskIds.length&&g.taskIds.every(safeId))),'Invalid goals');
   invariant(s.limits===undefined||Array.isArray(s.limits)&&s.limits.length<=100&&new Set(s.limits.map(l=>l.category)).size===s.limits.length&&s.limits.every(l=>l&&strings(l.category,80)&&Number.isSafeInteger(l.paise)&&l.paise>0),'Invalid budget limits');
