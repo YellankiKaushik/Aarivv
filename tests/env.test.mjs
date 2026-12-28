@@ -6,3 +6,17 @@ test('Configuration validation rejects unsafe origins, partial optional groups, 
 });
 import {addSessionSecret} from '../scripts/env-config.mjs';
 test('Session secret generation preserves other private assignments and never replaces a populated secret',()=>{const original='SARVAM_API_KEY="private fixture"\r\nAARIV_SESSION_HMAC=\r\n';const r=addSessionSecret(original,()=> 'x'.repeat(64));assert.equal(r.changed,true);assert.equal(parseEnv(r.text).SARVAM_API_KEY,'private fixture');assert.equal(parseEnv(r.text).AARIV_SESSION_HMAC,'x'.repeat(64));assert.equal(addSessionSecret(r.text,()=>{throw Error('must not rotate');}).changed,false);assert.equal(diagnose({AARIV_SESSION_HMAC:'x'.repeat(64)}).issues.length,0);});
+test('Calendar ID alone is not configured; access token or the complete valid OAuth group is required',()=>{
+ const deferred=diagnose({CALENDAR_ENABLED:'false',GOOGLE_CALENDAR_ID:'primary'});
+ assert.equal(deferred.groups.calendar.configured,false);
+ assert.equal(deferred.issues.length,0);
+ assert.equal(diagnose({GOOGLE_CALENDAR_ID:'primary',GOOGLE_CALENDAR_ACCESS_TOKEN:'fixture-token'}).groups.calendar.configured,true);
+ const conflicting=diagnose({CALENDAR_ENABLED:'true',GOOGLE_CALENDAR_ID:'primary',GOOGLE_CALENDAR_ACCESS_TOKEN:'fixture-token',GOOGLE_OAUTH_CLIENT_ID:'fixture-client'});
+ assert.equal(conflicting.groups.calendar.configured,false);assert.ok(conflicting.issues.length>0);
+});
+test('Cloud credential presence is distinct from syntax-ready hosted authentication configuration',()=>{
+ const e={SUPABASE_URL:'https://example.supabase.co',SUPABASE_ANON_KEY:'a'.repeat(32),SUPABASE_SERVICE_ROLE_KEY:'b'.repeat(32),AARIV_SESSION_HMAC:'c'.repeat(48)};
+ assert.equal(diagnose(e).groups.cloud.configured,true);
+ assert.equal(diagnose(e).groups.cloud.hostedConfigReady,false);
+ assert.equal(diagnose({...e,AARIV_ORIGINS:'https://aarivv.vercel.app'}).groups.cloud.hostedConfigReady,true);
+});
