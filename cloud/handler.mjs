@@ -20,11 +20,12 @@ function csrfFor(cfg,t){return digest(cfg.hmac,'csrf',t);}
 async function auth(req,cfg,store){const t=token(req);if(!t)throw denied('authentication','Sign in first.',401);const user=await store.identity(t),hash=digest(cfg.hmac,'session',t),member=await store.member(user,hash);if(!member?.enabled)throw denied('authentication','Account not authorized or session expired.',401);if(req.method==='POST'&&!equal(req.headers['x-aariv-csrf'],csrfFor(cfg,t)))throw denied('forbidden','Invalid request verification.',403);return {user,member,hash,csrf:csrfFor(cfg,t)};}
 function makeProvider(cfg,store,auth,id,usage,jobs,providerFetcher){return new CloudSarvam({config:cfg,store,user:auth.user,id,member:auth.member,usage,jobs,fetcher:providerFetcher});}
 function makeConnectors(cfg,store,auth,jobs,providerFetcher){return new CloudConnectors({config:cfg,store,user:auth.user,member:auth.member,jobs,fetcher:providerFetcher});}
-export function createCloudHandler({env=process.env,config=null,store:injectedStore=null,providerFetcher=fetch,rtcFetcher=fetch,livekitFetcher=fetch}={}){
- return async(req,res)=>{const correlationId=randomUUID();headers(res);try{
+export function createCloudHandler({env=process.env,config=null,store:injectedStore=null,providerFetcher=fetch,rtcFetcher=fetch,livekitFetcher=fetch,authLogger=entry=>console.warn(JSON.stringify(entry))}={}){
+ return async(req,res)=>{const correlationId=randomUUID();let loginStage=null;headers(res);try{
   const parsed=new URL(req.url,'https://aariv.invalid');const route=parsed.searchParams.get('__aariv_route');let path=parsed.pathname==='/api/dispatch'&&route&&/^[a-z/-]+$/.test(route)?'/api/'+route:parsed.pathname;
   // No DB, auth, provider call or secret exposure on health/startup.
   if(req.method==='GET'&&path==='/api/health'){let configured=false;try{void(config??cloudConfig(env));configured=true;}catch{}return send(res,configured?200:503,{ok:configured,app:'Aariv',mode:'cloud',configured,paidProbe:false,databaseChecked:false});}
+  if(req.method==='POST'&&path==='/api/auth/login')loginStage='configuration_or_origin';
   const cfg=config??cloudConfig(env);const realtimeWorker=['/api/realtime/start','/api/realtime/event'].includes(path),worker=Object.hasOwn(workerRoutes,path);if(worker||realtimeWorker){if(req.method!=='POST'||req.headers.cookie||req.headers.origin||!cfg.origins.includes('https://'+String(req.headers.host||'').toLowerCase()))throw denied('forbidden','Worker origin denied.',403);}else origin(req,cfg);const store=injectedStore??new SupabaseStore(cfg);
   if(realtimeWorker){
    if(cfg.env.SARVAM_REALTIME_ENABLED!=='true'||cfg.env.SARVAM_LIVE_ENABLED!=='true'||cfg.env.SARVAM_CREDIT_BALANCE_CONFIRMED!=='true'||!cfg.env.SARVAM_API_KEY)throw denied('live_disabled','Realtime is disabled.',503);
@@ -39,9 +40,9 @@ export function createCloudHandler({env=process.env,config=null,store:injectedSt
    const event=await store.realtimeEvent(hash,b.id,b.seq,b.status,b.partial,b.final);return send(res,200,{ok:true,data:{status:['accepted','slow'].includes(event?.status)?event.status:'stop'}});
   }
   if(req.method==='POST'&&path==='/api/auth/login'){
-   const b=await json(req,8192);if(typeof b.email!=='string'||b.email.length>254||!/^\S+@\S+\.\S+$/.test(b.email)||typeof b.password!=='string'||b.password.length<8||b.password.length>256)throw denied('authentication','Invalid sign-in.',401);
-   const email=b.email.trim().toLowerCase();if(await store.loginLimit(digest(cfg.hmac,'login',email))!==true)throw denied('rate_limit','Too many sign-in attempts. Try again later.',429);
-   const s=await store.signIn(email,b.password);if(!/^[a-zA-Z0-9._-]{20,3800}$/.test(s.token)||await store.openSession(s.id,digest(cfg.hmac,'session',s.token),s.expires)!==true)throw denied('authentication','Account not authorized.',401);
+   loginStage='input';const b=await json(req,8192);if(typeof b.email!=='string'||b.email.length>254||!/^\S+@\S+\.\S+$/.test(b.email)||typeof b.password!=='string'||b.password.length<8||b.password.length>256)throw denied('authentication','Invalid sign-in.',401);
+   const email=b.email.trim().toLowerCase();loginStage='login_rate';if(await store.loginLimit(digest(cfg.hmac,'login',email))!==true)throw denied('rate_limit','Too many sign-in attempts. Try again later.',429);
+   loginStage='supabase_auth';const s=await store.signIn(email,b.password);loginStage='membership_session';if(!/^[a-zA-Z0-9._-]{20,3800}$/.test(s.token)||await store.openSession(s.id,digest(cfg.hmac,'session',s.token),s.expires)!==true)throw denied('authentication','Account not authorized.',401);
    cookie(res,s.token,s.expires);return send(res,200,{ok:true});
   }
   let a,workerBody;if(worker){const bearer=String(req.headers.authorization||'').match(/^Bearer ([a-f0-9]{64})$/);if(!bearer)throw denied('authentication','Worker grant required.',401);workerBody=await json(req);if(workerBody.consent!==true||!uuid(workerBody.requestId)||!['en-IN','hi-IN','te-IN'].includes(workerBody.lang))throw denied('consent_required','Valid consented worker input required.',403);const [operation,target]=workerRoutes[path];const grant=await store.useWorker(digest(cfg.hmac,'worker',bearer[1]),operation,workerBody.lang);if(!uuid(grant?.user)||!grant.enabled||!grant.paid)throw denied('authentication','Worker grant expired, revoked or out of order.',401);a={user:grant.user,member:grant};path=target;}else try{a=await auth(req,cfg,store);}catch(e){if(req.method==='GET'&&path==='/api/session'&&e.code==='authentication')return send(res,401,{ok:false,authRequired:true,mode:'cloud'});throw e;}
@@ -90,6 +91,6 @@ export function createCloudHandler({env=process.env,config=null,store:injectedSt
   // finish fails, the reservation remains, and the previous request cannot be replayed.
   const done=await store.finish(a.user,b.requestId,status,provider.safeTrace(),{...provider.exportJobs(),previews:external.exportPreviews()});if(done!==true)throw denied('uncertain','Operation may have completed; durable receipt unavailable. Do not retry.',503);
   if(failure)throw failure;const response={ok:true,data,correlationId,provider:provider.status(),connectors:external.status()};if(Buffer.byteLength(JSON.stringify(response))>4_000_000)throw denied('response_too_large','Provider output exceeded the deployment response cap. The request may have been charged; do not retry automatically.',413);return send(res,200,response);
- }catch(e){if(!res.headersSent)return send(res,e instanceof ApiError?e.status:500,{ok:false,error:{code:e instanceof ApiError?e.code:'internal',message:e instanceof ApiError?e.message:'Aariv could not complete the request.',correlationId}});res.end();}};
+ }catch(e){if(loginStage){try{authLogger({event:'aariv_login_denied',stage:loginStage,code:e instanceof ApiError?e.code:'internal',status:e instanceof ApiError?e.status:500,correlationId});}catch{}}if(!res.headersSent)return send(res,e instanceof ApiError?e.status:500,{ok:false,error:{code:e instanceof ApiError?e.code:'internal',message:e instanceof ApiError?e.message:'Aariv could not complete the request.',correlationId}});res.end();}};
 }
 export default createCloudHandler();
