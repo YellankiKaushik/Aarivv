@@ -1,5 +1,21 @@
 # Aariv - Voice to Action
 
+## Current phase: phone-first product and workspace (localhost first)
+
+Review the public homepage, its clearly fictional demo and redesigned mobile-first workspace without using paid services:
+
+```powershell
+npm run start:review
+```
+
+- Homepage: http://127.0.0.1:4174/
+- Redesigned manual workspace: http://127.0.0.1:4174/app
+- Local sign-in alias: http://127.0.0.1:4174/login.html (redirects to workspace)
+
+For ordinary local app execution using your existing private configuration, `npm start` serves the same homepage at http://localhost:4173/ and workspace at http://localhost:4173/app. The sample homepage never calls APIs or requests microphone access. The review server deliberately turns off provider/connector requests and the local realtime bridge. Existing bookmarks migrate to the new workspace URL. Hosted build is prepared with /app and /login.html, but no deployment during this phase.
+
+Focused checks: npm run test:ui (86 targeted local checks); npm run test:ui-browser (normal Windows with Chrome or CHROME_PATH; captures ignored synthetic screenshots and checks landing, app, login fixture and extraction recovery without paid operations). Current browser acceptance pending: Chromium could not launch in the isolated environment. Earlier workspace screenshots are labeled accordingly. See docs/DEVELOPMENT_CLOSURE_REGISTER.md.
+
 **Pre-push release status (2026-12-27 IST):** Genuine English operator CLI flagship PASS: retained Saaras v4 transcript, new HTTP 200 105B extraction (two schema-valid tasks, 419 tokens, 332 ms), approved plan, genuine Bulbul v3 HTTP 200 (351 ms, valid 45,202-byte WAV), operator-confirmed listening, focus completion and approved adaptive replan (revision 5, one completed task). Private checkpoints and canonical final state verified read-only. Daily 6/6 and original session 4/4 reservations consumed; no additional paid calls. Actual desktop/mobile-width Chromium and Notion sync, Supabase schema/Auth/two-user/quotas, native PDFium and Pipecat SDK/health evidence preserved. Clean secret-free source snapshot offline install, 206 JS tests, 98 syntax modules, local HTTP and 58-file Vercel artifact all passed; Python 21 passed, one optional PDFium skipped in this interpreter (previous native runtime pass retained). Source/history audit found no configured credential bytes or credential-pattern matches; GitHub main still matches local base. Source ready for owner-managed non-force push to a review branch; hosted preview/security and real multilingual/device/realtime checks still pending. No push, deployment, or automatic live calls performed. LiveKit disabled; optional Calendar/RAGFlow/Actual deferred. Earlier instructions to retry the flagship are historical; do not repeat it.
 
 
