@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8f2">
+  <meta name="description" content="Aariv is a multilingual, voice-first personal execution workspace that turns thoughts, documents and goals into a reviewed daily plan.">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/landing.css">
+  <title>Aariv — Your day, in your own words.</title>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Aariv homepage"><img src="/icon.svg" width="36" height="36" alt=""><span>aariv<span class="brand-dot">.</span></span></a>
+    <button class="menu-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">≡</span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a>
+      <details class="nav-group"><summary>Features</summary><div class="nav-links">
+        <a href="#problem">Why Aariv</a><a href="#workspaces">All workspaces</a><a href="#planning">Capture &amp; schedule</a><a href="#reverse-goals">Reverse planning</a><a href="#next-action">Focus &amp; adapt</a><a href="#documents">Documents &amp; knowledge</a><a href="#learn-recall">Learning &amp; recall</a><a href="#audio">Audio learning</a><a href="#family-coordination">Family coordination</a><a href="#expenses">Expenses &amp; budgets</a>
+      </div></details>
+      <details class="nav-group"><summary>Technology</summary><div class="nav-links">
+        <a href="#languages">Languages &amp; voice</a><a href="#intelligence">Sarvam AI</a><a href="#integrations">Integrations</a><a href="#mobile">Mobile &amp; PWA</a><a href="#desktop-preview">Desktop workspace</a>
+      </div></details>
+      <details class="nav-group"><summary>About Aariv</summary><div class="nav-links">
+        <a href="#scenarios">Who it's for</a><a href="#trust">Privacy &amp; trust</a><a href="#faq">FAQ</a><a href="#get-started">Get started</a>
+      </div></details>
+      <div class="nav-actions"><a href="/login.html" class="sign-in">Sign in</a><a href="/app" class="button button-primary">Open Aariv <span aria-hidden="true">↗</span></a></div>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section id="product-hero" class="hero section-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Voice-first personal productivity</p>
+        <h1 id="hero-title">Your day,<br>in your own<br><em>words.</em></h1>
+        <p class="hero-description">Speak or type in your language, turn ideas and documents into tasks, and approve a realistic plan. Learn from your sources, coordinate family reminders and organize expenses in the same workspace. Powered by Sarvam AI, with you in control.</p>
+        <div class="hero-actions"><a class="button button-lime" href="/app">Get started <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="#how-it-works">Try the sample journey <span aria-hidden="true">↓</span></a></div>
+        <p class="hero-note">English · हिंदी · తెలుగు <span aria-hidden="true"> / </span> You stay in control.</p>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+        <div class="voice-note illustration-card" aria-hidden="true"><span class="sample-small">SAMPLE THOUGHT</span><div class="waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><p>“I need to review my notes and write a summary.”</p></div>
+        <figure class="phone hero-phone"><div class="phone-notch" aria-hidden="true"></div><img src="/showcase/today.png" width="390" height="844" alt="Actual Aariv mobile workspace showing a synthetic next action, voice capture and the five-tab navigation"><figcaption>Earlier app build · sample tasks</figcaption></figure>
+        <div class="next-note illustration-card"><span class="next-icon" aria-hidden="true">✓</span><div><span class="sample-small">NEXT ACTION</span><strong>Review your notes</strong><small>One task at a time.</small></div></div>
+      </div>
+    </section>
+    <div class="product-strip content-width"><span><strong>Capture</strong> without switching contexts</span><span><strong>Plan</strong> with real constraints</span><span><strong>Adapt</strong> when things change</span></div>
+
+    <section class="section content-width" id="problem">
+      <div class="section-intro split-intro"><div><p class="eyebrow">The everyday challenge</p><h2>Too many loose ends.<br>One place to move forward.</h2></div><p>Tasks live in messages, documents, study notes and your head. A list alone cannot tell you what to do first, how long it will take, or what happens when your day changes.</p></div>
+      <div class="problem-grid">
+        <article><span class="line-icon" aria-hidden="true">↗</span><h3>Thoughts get lost.</h3><p>Capture a voice note or type naturally instead of organizing everything as you go.</p></article>
+        <article><span class="line-icon" aria-hidden="true">⌚</span><h3>Plans collide with reality.</h3><p>Account for duration, dependencies, availability and deadlines before committing to a schedule.</p></article>
+        <article><span class="line-icon" aria-hidden="true">↻</span><h3>Life changes.</h3><p>See the next executable action, finish it, and review a fresh plan when the rest of the day shifts.</p></article>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="demo-section section-shell" aria-labelledby="demo-title">
+      <div class="section-intro"><p class="eyebrow"><span class="dot"></span> Interactive sample</p><h2 id="demo-title">From voice to action.</h2><p>Walk through a fictional student's afternoon. Change the language, review a task's duration, then see how the actual local planning engine adapts.</p></div>
+      <div class="demo-shell">
+        <ol class="journey-steps" id="journey-steps" aria-label="Sample workflow stages">
+          <li><button type="button" data-step="0" aria-current="step"><span>01</span>Speak</button></li>
+          <li><button type="button" data-step="1"><span>02</span>Transcribe</button></li>
+          <li><button type="button" data-step="2"><span>03</span>Understand</button></li>
+          <li><button type="button" data-step="3"><span>04</span>Review</button></li>
+          <li><button type="button" data-step="4"><span>05</span>Plan</button></li>
+          <li><button type="button" data-step="5"><span>06</span>Act</button></li>
+          <li><button type="button" data-step="6"><span>07</span>Adapt</button></li>
+        </ol>
+        <div class="demo-main">
+          <div class="demo-context"><div><p class="demo-overline">Sample · no recording or AI request</p><h3 id="stage-title">Say it naturally.</h3><p id="stage-description">Start with a thought in the language you prefer. The real workspace accepts voice or text; this public preview uses prepared examples.</p></div><div><p class="field-label" id="language-label">Sample language</p><div class="language-buttons" role="group" aria-labelledby="language-label"><button data-language="en-IN" type="button" aria-pressed="true">English</button><button data-language="hi-IN" type="button" aria-pressed="false" lang="hi">हिंदी</button><button data-language="te-IN" type="button" aria-pressed="false" lang="te">తెలుగు</button></div><p class="context-note">This demo is entirely local. It never requests microphone access, stores your data, or uses your Sarvam credits.</p></div></div>
+          <div class="demo-preview" id="demo-preview" tabindex="-1" aria-live="polite">
+            <div class="demo-preview-label"><span class="demo-icon" aria-hidden="true">✳</span><span>VOICE NOTE</span></div>
+            <div class="sample-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="sample-quote">“Review my notes for 20 minutes, then write a summary for 30 minutes. I also need to call home for 10 minutes.”</p>
+            <p class="sample-small">Prepared example, not live transcription.</p>
+            <noscript><p>Enable JavaScript to try the interactive sample. You can still <a href="/app">open Aariv</a>.</p></noscript>
+          </div>
+        </div>
+        <div class="demo-controls"><button type="button" class="button button-outline" id="demo-back" disabled>← Back</button><span id="demo-count" aria-live="polite">1 of 7</span><button type="button" class="button button-primary" id="demo-next">Transcribe sample →</button></div>
+      </div>
+    </section>
+
+    <section class="section content-width" id="workspaces">
+      <div class="section-intro split-intro"><div><p class="eyebrow">One shared execution system</p><h2>Everything you need<br>to move the day along.</h2></div><p>Every workspace brings information or suggested actions into your plan. Review the suggestions; don't let automation decide for you.</p></div>
+      <div class="feature-bento">
+        <article class="feature-card feature-wide feature-planner" id="planning">
+          <div><p class="feature-label">Capture &amp; schedule</p><h3>A plan you can actually follow.</h3><p>Extract tasks from a thought, edit their details, compare scheduling strategies and approve the resulting timeline.</p><a href="/app#capture" class="text-link">Open capture <span aria-hidden="true">↗</span></a></div>
+          <div class="mini-plan" aria-label="Illustrative schedule"><div class="mini-plan-header"><span>Today</span><span>60 min planned</span></div><div class="mini-task"><span class="time-label">09:00</span><div><strong>Read notes</strong><small>20 min · first action</small></div><span class="mini-check">✓</span></div><div class="mini-task"><span class="time-label">09:20</span><div><strong>Write summary</strong><small>30 min · after notes</small></div><span class="mini-circle"></span></div><div class="mini-task"><span class="time-label">09:50</span><div><strong>Call home</strong><small>10 min</small></div><span class="mini-circle"></span></div><span class="sample-caption">Illustrative timeline</span></div>
+        </article>
+        <article class="feature-card feature-goal" id="reverse-goals"><p class="feature-label">Reverse planning</p><h3>Start from the finish line.</h3><p>Break a goal into ordered steps and identify the prerequisites that must be done first.</p><div class="dependency" aria-label="Example dependency: research before draft before submit"><span>Research</span><b aria-hidden="true">→</b><span>Draft</span><b aria-hidden="true">→</b><span>Submit</span></div><a href="/app#goals" class="text-link">Explore goals ↗</a></article>
+        <article class="feature-card feature-focus" id="next-action"><p class="feature-label">Focus &amp; adapt</p><h3>Know what is next.</h3><p>Prioritize ready tasks, track focus, mark completion and review a revised plan when time changes.</p><div class="focus-preview"><span class="sample-small">SAMPLE NEXT ACTION</span><strong>Write summary</strong><div class="progress-track"><span></span></div><small>After reviewing notes</small></div><a href="/app#focus" class="text-link">Open focus ↗</a></article>
+        <article class="feature-card feature-doc" id="documents"><p class="feature-label">Documents &amp; knowledge</p><h3>Make the reading actionable.</h3><p>Add text or supported documents, inspect page-linked evidence, ask grounded questions, and review suggestions as tasks. Document AI access is configuration-dependent.</p><div class="document-preview"><span class="doc-tab">SOURCE</span><strong>Revision notes.pdf</strong><p>Review chapter three before the assessment.</p><div><span>p. 2 · illustrative quote</span><strong>→ Study chapter 3</strong></div></div><a href="/app#knowledge" class="text-link">Open knowledge ↗</a></article>
+        <article class="feature-card feature-learn" id="learn-recall"><p class="feature-label">Learning &amp; recall</p><h3>Learn it. Recall it.</h3><p>Practice from your own sources, track assessment progress and review recall reminders as part of your daily flow.</p><div class="recall-preview"><small>EXAMPLE PRACTICE</small><strong>Explain the key idea in your own words.</strong><span>Review → Practice → Recall</span></div><a href="/app#learning" class="text-link">Open learning ↗</a></article>
+        <article class="feature-card feature-audio" id="audio"><p class="feature-label">Audio learning</p><h3>Listen to what matters.</h3><p>Turn source-linked learning material into short spoken segments and podcast-style study audio when approved speech access is available.</p><div class="audio-preview" aria-label="Illustrative audio sequence"><span class="audio-dot" aria-hidden="true">♪</span><div><strong>Quick revision</strong><div class="audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span>Study</span></div><a href="/app#learning" class="text-link">Explore audio learning ↗</a></article>
+        <article class="feature-card feature-family" id="family-coordination"><p class="feature-label">Family coordination</p><h3>Make everyday life easier together.</h3><p>Organize shared reminders and reviewed contributions. Invited sharing on a hosted account uses explicit permissions that can be revoked.</p><div class="family-preview"><span class="member-circle">A</span><span class="member-circle">M</span><span class="family-reminder">Call home · reminder</span></div><a href="/app#family" class="text-link">Open family ↗</a></article>
+        <article class="feature-card feature-finance" id="expenses"><p class="feature-label">Expense organization</p><h3>Keep track of the everyday.</h3><p>Review expenses, categories and monthly limits without mixing money organization with automatic payments.</p><div class="expense-preview"><span>Sample monthly expenses</span><strong>₹1,250 <small>/ ₹2,500</small></strong><div class="progress-track"><span></span></div><small>Illustrative amounts · no financial advice</small></div><a href="/app#budget" class="text-link">Open expenses ↗</a></article>
+      </div>
+    </section>
+
+    <section class="language-section section-shell" id="languages">
+      <div class="language-copy"><p class="eyebrow"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Voices of India</p><h2>Think in the language<br>that feels like you.</h2><p>Capture thoughts in English, Hindi or Telugu, including mixed-language input with supported speech models. Review the transcript and plan before acting. Guidance can be spoken in your preferred language.</p><a class="button button-lime" href="/app#capture">Try voice capture ↗</a></div>
+      <div class="language-examples"><article><span>English</span><p>“Help me plan my afternoon.”</p></article><article lang="hi"><span>हिंदी</span><p>“आज की पढ़ाई की योजना बनाओ।”</p></article><article lang="te"><span>తెలుగు</span><p>“ఈ రోజు చేయాల్సిన పనులను ప్లాన్ చేద్దాం.”</p></article><small>Illustrative phrases. Genuine English voice-to-action verified locally; full multilingual media verification remains pending.</small></div>
+    </section>
+
+    <section class="section content-width" id="intelligence">
+      <div class="section-intro split-intro"><div><p class="eyebrow">Sarvam-powered intelligence</p><h2>AI that leads to action,<br>not another conversation.</h2></div><p>Aariv combines language intelligence with a deterministic planning engine, so spoken intent can become structured, editable tasks and reviewed execution.</p></div>
+      <div class="model-grid"><article><span class="model-status verified">Locally verified</span><span class="model-symbol" aria-hidden="true">∿</span><h3>Saaras</h3><p>Speech to editable transcript.</p></article><article><span class="model-status verified">Locally verified</span><span class="model-symbol" aria-hidden="true">✳</span><h3>Sarvam 105B</h3><p>Reasoning and structured task extraction.</p></article><article><span class="model-status verified">Locally verified</span><span class="model-symbol" aria-hidden="true">≋</span><h3>Bulbul</h3><p>Multilingual spoken guidance.</p></article></div>
+      <div class="intelligence-detail"><div><h3>More intelligence, when enabled.</h3><p>Translation and Mayura, Document AI, Token Factory, Prism and Dictate have integration paths that require separate genuine verification. Voice Agents and Content Studio depend on authorized workspace access or product entitlement. Cowork is not currently connected.</p></div><p class="evidence-note"><strong>What has been verified?</strong> A bounded English Saaras → 105B → reviewed plan → Bulbul → completion → replan journey succeeded locally. This marketing demo does not call those services.</p></div>
+    </section>
+
+    <section class="section content-width" id="integrations">
+      <div class="section-intro split-intro"><div><p class="eyebrow">Connected, deliberately</p><h2>Bring your existing<br>tools along.</h2></div><p>External actions are reviewed and scoped to authorized accounts. Where a connected service is unavailable, native Aariv features remain accessible.</p></div>
+      <div class="integration-grid">
+        <article><span class="integration-letter">N</span><div><h3>Notion</h3><p>Reviewed task sync and reconciliation.</p><span class="model-status verified">Locally verified</span></div></article>
+        <article><span class="integration-letter">P</span><div><h3>Pipecat</h3><p>Realtime conversation worker.</p><span class="model-status pending">Runtime verified; media pending</span></div></article>
+        <article><span class="integration-letter">L</span><div><h3>LiveKit</h3><p>Optional embedded audio transport.</p><span class="model-status deferred">Disabled · access pending</span></div></article>
+        <article><span class="integration-letter">G</span><div><h3>Google Calendar</h3><p>Reviewed scheduling sync.</p><span class="model-status deferred">Configuration required</span></div></article>
+        <article><span class="integration-letter">R</span><div><h3>RAGFlow</h3><p>Scoped external knowledge retrieval.</p><span class="model-status deferred">Configuration required</span></div></article>
+        <article><span class="integration-letter">A</span><div><h3>Actual Budget</h3><p>Read-only connected budget import.</p><span class="model-status deferred">Configuration required</span></div></article>
+        <article><span class="integration-letter">B</span><div><h3>Browser-Use</h3><p>Reviewed, isolated page snapshots.</p><span class="model-status pending">Runtime verification pending</span></div></article>
+        <article><span class="integration-letter">S</span><div><h3>Supabase</h3><p>Authorized hosted accounts, storage and quotas.</p><span class="model-status verified">Infrastructure verified; hosted login pending</span></div></article>
+      </div>
+      <a href="/app#settings" class="text-link integration-link">View integration settings ↗</a>
+    </section>
+
+    <section class="mobile-section section-shell" id="mobile">
+      <div class="mobile-copy"><p class="eyebrow">Designed to be close at hand</p><h2>Carry your next<br>action with you.</h2><p>Open Aariv on a phone, tablet or desktop. The mobile workspace prioritizes voice capture, review, the next action, and an accessible five-tab navigation.</p><ul class="check-list"><li>Install the web app from a supported browser.</li><li>Use manual capture and local planning without paid AI.</li><li>Keep voice controls explicit and review suggestions before saving.</li></ul><a class="button button-primary" href="/app">Open the web app ↗</a><p class="muted-note">Installation depends on browser support. Hosted HTTPS and real-device acceptance are still pending.</p></div>
+      <div class="mobile-previews"><figure class="phone"><div class="phone-notch" aria-hidden="true"></div><img src="/showcase/today.png" alt="Actual mobile Today screen with synthetic next-action data" width="390" height="844" loading="lazy"><figcaption>Today · earlier app build</figcaption></figure><figure class="phone review-phone"><div class="phone-notch" aria-hidden="true"></div><img src="/showcase/review.png" alt="Actual mobile review screen displaying a synthetic task proposal and editable planning details" width="390" height="844" loading="lazy"><figcaption>Review · earlier build, synthetic fixture</figcaption></figure></div>
+    </section>
+    <section id="desktop-preview" class="desktop-showcase content-width" aria-label="Desktop workspace preview"><figure><div class="browser-toolbar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>aariv / workspace</span></div><img src="/showcase/desktop.png" width="1280" height="900" loading="lazy" alt="Actual Aariv desktop workspace with local manual mode, task navigation and voice capture"><figcaption>Earlier desktop build · isolated sample workspace</figcaption></figure></section>
+
+    <section class="section content-width" id="scenarios">
+      <div class="section-intro split-intro"><div><p class="eyebrow">Made for everyday momentum</p><h2>Aariv fits the way<br>real life happens.</h2></div><p>These are illustrative scenarios, not customer testimonials. Choose a starting point that matches your day.</p></div>
+      <div class="scenario-stage"><figure class="lifestyle-photo"><img src="/showcase/everyday.png" width="1536" height="1024" loading="lazy" alt="Illustrative scene of an Indian student speaking a thought into her phone at a study table with a family member nearby"><figcaption>Original AI-generated lifestyle illustration, not actual customers.</figcaption></figure><div class="scenario-grid"><article class="scenario student"><span class="scenario-icon" aria-hidden="true">✎</span><h3>Students</h3><p>Speak an assignment deadline, turn notes into revision tasks and plan backwards from an exam.</p><a href="/app#learning" class="text-link">Start learning ↗</a></article><article class="scenario professional"><span class="scenario-icon" aria-hidden="true">▤</span><h3>Professionals</h3><p>Capture meeting follow-ups, organize dependencies and protect the next focus block.</p><a href="/app#goals" class="text-link">Start planning ↗</a></article><article class="scenario home"><span class="scenario-icon" aria-hidden="true">♡</span><h3>Families</h3><p>Coordinate daily reminders in a familiar language and make shared actions easier to review.</p><a href="/app#family" class="text-link">Start coordinating ↗</a></article></div></div>
+    </section>
+
+    <section class="trust-section section-shell" id="trust">
+      <div class="section-intro"><p class="eyebrow">Trust by design</p><h2>Your plan.<br>Your decision.</h2><p>Intelligence helps you decide. Aariv does not need unrestricted access to your accounts to make a useful plan.</p></div>
+      <div class="trust-grid"><article><span class="trust-icon" aria-hidden="true">✓</span><h3>Approval before action</h3><p>Review task proposals, plans, document evidence and consequential external changes before accepting them.</p></article><article><span class="trust-icon" aria-hidden="true">◌</span><h3>Bounded AI usage</h3><p>Live processing requires configuration and consent; limits protect requests. The public sample is offline and never spends credits.</p></article><article><span class="trust-icon" aria-hidden="true">⌑</span><h3>Private by default</h3><p>Local workspace data stays in the browser unless you explicitly request a supported external operation. Hosted data requires authorized accounts.</p></article><article><span class="trust-icon" aria-hidden="true">↺</span><h3>Reviewable &amp; reversible</h3><p>Inspect source-linked evidence, view your history, export data or use the available deletion and sharing controls.</p></article></div>
+    </section>
+
+    <section class="faq section content-width" id="faq">
+      <div class="section-intro"><p class="eyebrow">Questions</p><h2>Good to know.</h2></div>
+      <div class="faq-list">
+        <details><summary>What is Aariv?</summary><p>Aariv is a voice-first, multilingual execution workspace for tasks, goals, schedules, knowledge, learning, family coordination and expenses. It turns captured ideas into a plan you can review and act on.</p></details>
+        <details><summary>Does the sample demo use my microphone or Sarvam credits?</summary><p>No. The public demo uses prepared fictional language samples and the local planning engine. It never requests microphone access, calls a provider, or accesses your workspace data.</p></details>
+        <details><summary>Can I use Aariv without an AI connection?</summary><p>Yes. The local workspace supports typed capture, manual task review, deterministic scheduling, focus and other native workflows. Live speech and reasoning require authorized provider configuration and consent.</p></details>
+        <details><summary>Which languages are supported?</summary><p>The workspace supports English, Hindi and Telugu preferences. Supported Sarvam speech and translation routes are designed for multilingual and code-mixed input; the completed genuine voice-to-action verification so far was in English.</p></details>
+        <details><summary>Will it change my calendar or Notion automatically?</summary><p>No. Reviewed connected actions require authorization and explicit approval. Notion synchronization has been verified locally; Google Calendar and other optional connected services require configuration and genuine verification.</p></details>
+        <details><summary>What happens to my workspace data?</summary><p>Local mode stores workspace data in the browser. Hosted mode uses authorized accounts and durable per-user storage. Before using external AI or connected services, review consent and the data being sent. Available privacy controls include data export and deletion.</p></details>
+        <details><summary>Can I install Aariv on my phone?</summary><p>The app provides a web app manifest and service worker. Open the workspace, then use your compatible browser's installation or Add to Home Screen option. Browser and platform support vary; physical-device and hosted acceptance remain to be verified.</p></details>
+      </div>
+    </section>
+    <section id="get-started" class="final-cta section-shell" aria-labelledby="final-heading"><div><p class="eyebrow">Make your next move.</p><h2 id="final-heading">Start with<br>one thought.</h2><p>Open Aariv, capture what is on your mind, and choose the next step.</p></div><div class="final-actions"><a class="button button-lime" href="/app">Open your workspace ↗</a><a class="button button-ghost" href="#how-it-works">Explore the sample ↑</a></div></section>
+  </main>
+  <footer class="site-footer content-width"><div class="footer-main"><div class="footer-brand"><a class="brand" href="/" aria-label="Aariv homepage"><img src="/icon.svg" width="36" height="36" alt="">aariv<span class="brand-dot">.</span></a><p>A multilingual, voice-first execution workspace.</p></div><div><h3>Product</h3><a href="#how-it-works">How it works</a><a href="#workspaces">Workspaces</a><a href="#mobile">Mobile app</a></div><div><h3>Intelligence</h3><a href="#languages">Languages</a><a href="#intelligence">Sarvam AI</a><a href="#integrations">Integrations</a></div><div><h3>Get started</h3><a href="/app">Open workspace</a><a href="/login.html">Sign in</a><a href="#trust">Privacy &amp; consent</a><a href="#faq">FAQ</a></div></div><div class="footer-bottom"><span>© 2026 Aariv</span><span>Independent product · no partnership or live availability implied.</span><a href="#product-hero">Back to top ↑</a></div></footer>
+  <script type="module" src="/landing.mjs"></script>
+</body>
+</html>
