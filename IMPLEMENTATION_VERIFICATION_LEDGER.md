@@ -1,5 +1,33 @@
 # Aariv — implementation and verification ledger
 
+## 2026-12-28 - Phase 3: phone-first workspace (local only)
+
+| ID | Work item | Status | Evidence / next action |
+|---|---|---|---|
+| UI-01 | Original shared design/navigation | Locally verified | index.html/styles.css; forest/lime system, five tabs, native sheet, tablet and desktop, safe areas/reduced motion; ten actual route templates across three locales. Browser visual gate pending. |
+| UI-02 | Capture consent/recovery | Locally verified | app.mjs capture order, transcript, consent before transcription, pending/denied mic, WAV save, manual path, review realtime off. No new media or paid calls. |
+| UI-03 | Review/dependencies/plan | Locally verified | review-inputs.mjs/app.mjs preserve partial fields and checked prerequisites, deny stale approval, review candidate required; domain checks pass. |
+| UI-04 | Focus/inbox/auxiliary | Locally verified | app.mjs/workflows.mjs source-linked docs, learning, audio, family/expenses and connector availability/privacy. Original adapter actions retained. |
+| UI-05 | Login/localization | Locally verified | login.html/login.mjs/i18n.mjs original Auth route, translated new controls/priorities. Full dynamic localization and hosted Auth acceptance separate. |
+| UI-06 | Routing and regression | Locally verified | 86/86 focused tests, 108 syntax modules, 27 static/7 denied paths, zero external requests, 67 artifact files free of credential bytes, 228 source files no violations. |
+| UI-07 | Current browser screenshot acceptance | Blocked | Both browser scripts attempted; isolated Chromium exit 4294930433, crashpad pipe 0x6D before rendering. Normal Windows npm run test:ui-browser runs geometry/navigation, locale/login/fixture, screenshot and landing regression checks. No current screenshots claimed; earlier-build product captures labeled. Physical-device keyboard/mic/touch separate. |
+
+No dependency installs, credential changes, paid operations or remote publication. Previous live evidence and attribution preserved. Browser fixture is not a real authentication or provider result.
+
+
+## 2026-12-28 - Phase 2: public product homepage (local only)
+
+| ID | Work item | Status | Evidence / next action |
+|---|---|---|---|
+| LP-01 | Product narrative and original responsive public frontend | Implemented | public/landing.html, landing.css; all 22 sections covered, no third-party component imports. User review/visual browser check pending. |
+| LP-02 | Safe local sample workflow | Locally verified | public/landing-demo.mjs calls actual src/domain.mjs canonical functions; three prepared languages; review changed durations; completion/replan preserves completed work and exposes unscheduled work. tests/landing.test.mjs. No API calls. |
+| LP-03 | Preserve workspace/hosted authentication and PWA entry | Locally verified | server.mjs /app and /login.html local alias; explicit static build allowlist, cloud app marker and existing protected API dispatch; login redirect, legacy hash migration, manifest identity retained, start_url /app. Local HTTP and artifact gates pass; no hosted change. |
+| LP-04 | Assets and truthful claims | Implemented | Curated actual Chrome workspace images using fictional tasks; explicitly labeled synthetic review fixture, original AI illustration. No public raw verification logs. Product statuses distinguish prior genuine local English verification from optional/deferred. |
+| LP-05 | New landing browser interaction and mobile layout | Blocked | Chrome debug-port startup failure; Edge navigation timed out with zero interception; in-app and native Chrome local connection timed out. User stopped further Computer Use. scripts/landing-browser-check.mjs is ready for normal Windows, screenshots not claimed. |
+| LP-06 | Local release checks | Verified | Focused tests 8/8; release:check 26 static routes, 7 private denials, origin/consent/session and duplicate checks, zero external requests; build 105 modules; Vercel artifact 66 files scanned; 225 source candidates, zero violations before docs update. No full unrelated regression, paid calls, publication, deployment or secret modification. |
+
+Current cross-phase tracker: docs/DEVELOPMENT_CLOSURE_REGISTER.md. V3 remains unchanged.
+
 ## 2026-12-26 — Initial audit
 
 | ID | Work item | Status | Evidence / next action |
@@ -207,3 +235,15 @@ Resume by reconciling failed reservation/DNS and running normal-machine browser 
 - Consolidated expanded `.gitignore` and `.dockerignore`, preserved all private data and installed virtual environments. Removed only disposable Python bytecode and generated Vercel output after checks. Obsolete sanitized `.env.integrations.example` deletion remains to stage manually.
 - Secret and private path audit covers candidate source, staged changes, local refs and reflogs, provider pattern signatures and configured credentials; 49 historical blobs, no hits, two historical sanitized templates. GitHub live main matches local HEAD `9fb472ef7367ce54a4cad2b72fdc019b07ccaaf0`.
 - Clean temporary source-only snapshot: npm ci offline, 206/206 JS, 98 module checks, loopback HTTP checks (zero external requests), Vercel 58-file artifact/deny checks passed; actual configured credential artifact scan passed. Python 21 pass/1 optional PDFium skip using local Python 3.11.9; earlier native PDFium venv test remains verified. No push/commit/deploy; owner-managed branch review and protected preview pending.
+
+## 2026-12-27 IST — actual production login diagnosis
+
+- Public browser verified cloud health configured true, paidProbe false, databaseChecked false; workspace unsigned authentication denial and actual hosted login form. Local direct DNS failed, Vercel inspect timed out; actual deployed commit, environment values, owner account/membership and login rejection reason remain unverified. Explicit local AARIV_ORIGINS and AARIV_EXTERNAL_OWNER_ID blank; UUID is connector-only.
+- Added private scripts/Repair-AarivHosting.ps1 and scripts/verify-owner-hosting.mjs: existing Auth proof/exact lookup, scoped consented membership repair, no password reset/paid enable, existing new-owner provisioning, authenticated hosted owner read/usage/logout diagnostic. Redacted login-stage log and localized failure references. 17 targeted fixture tests passed. No actual account mutation, deployment, Git push or paid requests.
+- Hosted acceptance owner-side prerequisite: execute private script, apply verified Vercel variables, manually redeploy, protected preview two-user verifier separately. Prior genuine flagship, Notion/Supabase and browser evidence retained.
+- Final batch: 211/211 JavaScript regression passed, 100 module checks; build initially detected CRLF-altered pinned vendor assets after Windows checkout. Verified committed bytes matched SHA manifest and restored exact bytes; `.gitattributes` protects two vendor assets without weakening integrity validation. Rebuilt Vercel 58-file artifact successfully, unauthenticated/unconfigured HTTP denial and configured-secret scan passed. Candidate source 212/212 scanned, history 250 locally available blobs/three sanitized templates, zero private paths or credential matches, no pending private removal. No Python/runtime reinstall or calls. Hosted login and actual deployment metadata still owner-side pending.
+
+## 2026-12-27 IST - configuration and credential audit
+
+- Source-derived inventory: 61 root template declarations, 17 additional application/operator/platform variables, 14 inherited/tool variables (92 total), plus three Docker build args; 30 populated and 31 blank locally, no duplicate declarations or shell overrides. Private config and flags unchanged, no service calls. Exact modern Supabase key role and independent session format pass; raw local cloud configuration lacks allowed origin and passes with explicit origin supplied in-memory. Owner UUID blank and connector-only; Auth owner/membership unverified. Vercel dashboard sign-in required, zero individually verified Preview/Production environment assignments.
+- Local Sarvam reservation ledger 6/6 (prior session 4/4), preserve controls and earlier actual flagship evidence. Notion prior sync PASS, LiveKit prior 401 remains disabled, other optional services deferred. Calendar ID alone not OAuth configured. Updated .env.example scope comments, authoritative docs/CREDENTIALS.md, docs/ENVIRONMENT_AUDIT.md and docs/ENVIRONMENT_ACTIVATION_CHECKLIST.md. Corrected configuration diagnostics and register validation only: 6/6 targeted tests PASS, env:check no enabled-group format issues and hostedConfigReady=false, env:activation 92 rows. Final source audit 214/214, zero violations/private tracked paths; available historical scan 250 blobs, zero current secret/pattern/private-path findings. Existing .gitignore exclusions checked. No full regressions, installations, migrations, account changes, Git push or deployment.
