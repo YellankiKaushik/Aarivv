@@ -2,7 +2,8 @@ import {readFileSync, existsSync, appendFileSync} from 'node:fs';
 import {parseEnv} from 'node:util';
 import {resolve} from 'node:path';
 import {randomBytes} from 'node:crypto';
-import {supabaseKeys} from '../cloud/config.mjs';
+import {cloudConfig,supabaseKeys} from '../cloud/config.mjs';
+import {googleConfigured,googleRefreshConfigured} from '../api/calendar-auth.mjs';
 import {rtcConfig} from '../cloud/rtc.mjs';
 // Single source of local configuration; operator-only values never reach UI.
 export const requiredGroups={
@@ -18,7 +19,10 @@ if(filled(env,'AARIV_EXTERNAL_OWNER_ID')&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}
 if(filled(env,'AARIV_ORIGINS'))for(const entry of env.AARIV_ORIGINS.split(',').map(x=>x.trim())){try{const u=new URL(entry);if(u.protocol!=='https:'||u.origin!==entry)throw Error();}catch{issues.push('AARIV_ORIGINS: expected exact HTTPS origin list');break;}}
 if(env.RAGFLOW_MUTATIONS_ENABLED==='true'&&env.RAGFLOW_ENABLED!=='true')issues.push('ragflow: management requires enabled dataset');
 if(requiredGroups.calendarOAuth.some(k=>filled(env,k))&&!groups.calendarOAuth.configured)issues.push('calendarOAuth: partially configured');
-if(env.CALENDAR_ENABLED==='true'&&!filled(env,'GOOGLE_CALENDAR_ACCESS_TOKEN')&&!groups.calendarOAuth.configured)issues.push('calendar: access token or complete refresh credentials required');
+if(!googleConfigured(env)){groups.calendar.configured=false;groups.calendar.missing.push('GOOGLE_CALENDAR_ACCESS_TOKEN or complete valid GOOGLE_OAUTH_* credentials');if(env.CALENDAR_ENABLED==='true')issues.push('calendar: access token or complete refresh credentials required');}
+if(!googleRefreshConfigured(env))groups.calendarOAuth.configured=false;
+// Credentials alone are not enough for hosted sign-in. Local loopback needs no cloud origin.
+try{cloudConfig(env);groups.cloud.hostedConfigReady=true;}catch{groups.cloud.hostedConfigReady=false;}
 if(env.ACTUAL_ENABLED==='true'&&env.ACTUAL_CURRENCY!=='INR')issues.push('ACTUAL_CURRENCY: confirm INR');
 if(env.SARVAM_REALTIME_ENABLED==='true'&&env.SARVAM_LIVE_ENABLED!=='true')issues.push('realtime: explicit live processing required');
 if(env.SARVAM_DUBBING_ENABLED==='true'&&env.SARVAM_LIVE_ENABLED!=='true')issues.push('dubbing: requires separately authorized live processing');
