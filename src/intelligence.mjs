@@ -16,7 +16,7 @@ export function receiptDraft(doc){
  require(doc&&typeof doc.text==='string'&&typeof doc.name==='string','Choose a reviewed receipt source');
  const matches=[];for(const [i,raw] of doc.text.split(/\r?\n/).entries()){
   const line=raw.trim();if(line.length>240)continue;
-  const m=line.match(/^(?:grand total|total(?: amount| due| payable)?|amount (?:paid|due|payable)|कुल राशि|कुल भुगतान|మొత్తం|చెల్లించాల్సిన మొత్తం)\s*[:=-]?\s*(?:INR|Rs\.?|₹)\s*(\d{1,9}(?:\.\d{1,2})?|\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d{1,2}(?:,\d{2})*,\d{3}(?:\.\d{1,2})?)\s*$/iu);
+  const normalized=line.replace(/[\u0966-\u096f\u0c66-\u0c6f]/gu,c=>String(c.codePointAt(0)-(c.codePointAt(0)>=0x0c66?0x0c66:0x0966)));const m=normalized.match(/^(?:grand total|total(?: amount| due| payable)?|amount (?:paid|due|payable)|कुल राशि|कुल भुगतान|మొత్తం|చెల్లించాల్సిన మొత్తం)\s*[:=-]?\s*(?:INR|Rs\.?|₹)\s*(\d{1,9}(?:\.\d{1,2})?|\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d{1,2}(?:,\d{2})*,\d{3}(?:\.\d{1,2})?)\s*$/iu);
   if(!m)continue;try{const paise=moneyPaise(m[1].replaceAll(',',''));if(paise>0)matches.push({paise,quote:line,line:i+1});}catch{}
  }
  if(!matches.length||new Set(matches.map(x=>x.paise)).size!==1)return {abstained:true,reason:'No unambiguous explicit INR receipt total.'};
@@ -51,4 +51,33 @@ export function actualImportReview(expenses,detail){
 }
 export function applyActualImport(expenses,detail,selected){
  require(Array.isArray(selected)&&selected.length>0&&new Set(selected).size===selected.length,'Choose new expenses.');const rows=actualImportReview(expenses,detail),chosen=selected.map(id=>rows.find(x=>x.id===id));require(chosen.every(x=>x?.status==='new')&&expenses.length+chosen.length<=1000,'Import changed or contains a possible duplicate. Review again.');return [...expenses,...chosen.map(({status,...record})=>record)];
+}
+
+// Trailing seven calendar days in IST, exact INR paise; no individual descriptions
+// or account identifiers leave this function. Entries without a valid date are excluded.
+export function weeklyExpenses(expenses,day=isoDay()){
+  const from=dayAfter(day,-6),dated=e=>Number.isFinite(e.at)&&Math.abs(e.at)<=8.64e15,rows=expenses.filter(e=>dated(e)&&isoDay(e.at)>=from&&isoDay(e.at)<=day);
+  const total=rows.reduce((sum,e)=>sum+e.paise,0);
+  require(Number.isSafeInteger(total)&&total>=0,'Invalid ledger');
+  return {from,to:day,count:rows.length,paise:total,undated:expenses.filter(e=>!dated(e)).length};
+}
+export function weeklyExpenseText(summary,lang='en-IN'){
+  const amount=new Intl.NumberFormat(lang,{style:'currency',currency:'INR'}).format(summary.paise/100),num=n=>new Intl.NumberFormat(lang).format(n);
+  const dates=value=>new Intl.DateTimeFormat(lang,{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'}).format(new Date(value+'T12:00:00+05:30'));
+  const from=dates(summary.from),to=dates(summary.to);
+  if(lang==='hi-IN')return from+' से '+to+' तक '+num(summary.count)+' पुष्ट खर्च, कुल '+amount+'। बिना तारीख वाली प्रविष्टियाँ शामिल नहीं हैं: '+num(summary.undated)+'।';
+  if(lang==='te-IN')return from+' నుంచి '+to+' వరకు '+num(summary.count)+' నిర్ధారిత ఖర్చులు, మొత్తం '+amount+'. తేదీ లేని నమోదులు చేర్చలేదు: '+num(summary.undated)+'.';
+  return from+' to '+to+': '+num(summary.count)+' confirmed expenses totaling '+amount+'. Undated entries excluded: '+num(summary.undated)+'.';
+}
+
+export function knowledgeSharePreview(doc,{summary,attribution,recipient,language,authorized}){
+ require(doc&&typeof doc.name==='string'&&typeof doc.text==='string','Choose a source');
+ require(authorized===true,'Confirm you have permission to share this summary.');
+ require(typeof summary==='string'&&summary.trim()&&summary.trim().length<=1200,'Enter a reviewed summary up to 1,200 characters.');
+ require(typeof attribution==='string'&&attribution.trim()&&attribution.trim().length<=240,'Enter the source attribution.');
+ require(typeof recipient==='string'&&recipient.trim()&&recipient.trim().length<=120,'Enter a destination label.');
+ require(['en-IN','hi-IN','te-IN'].includes(language),'Choose a supported language.');
+ // The user reviews/redacts every exported field. No document IDs, source
+ // body, account ID, recipient address lookup, or remote action.
+ return {format:'aariv-knowledge-share-v1',scope:'local export only',recipient:recipient.trim(),language,attribution:attribution.trim(),summary:summary.trim()};
 }
