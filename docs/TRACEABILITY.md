@@ -1,5 +1,10 @@
 # V3 Section 27 traceability — current status
 
+**Phase 3 UI evidence (2026-12-28 IST):** FR-001 / IMP-04, IMP-11 / AT-01, AT-16: ten real route templates across three languages, HTTP/PWA assets verified. Capture, reviewed schedule, dependencies, focus and adaptive completion retain canonical actions; draft retention, stale approval, consent and disabled integrations tested. No original IDs or live criteria upgraded. Current browser screenshots/responsive acceptance, physical device and complete dynamic localization remain pending. See UI-01 to UI-07 in the ledger and current screen register.
+
+
+**Phase 2 route/UI evidence (2026-12-28 IST):** Public landing page and separate /app workspace added without changing original requirements. FR-001 / IMP-04, IMP-11 / AT-01, AT-16: local HTTP routes and existing five-tab/PWA tests passed; new landing real mobile and desktop browser verification pending. FR-004, FR-006, FR-007, FR-008: public sample uses actual deterministic domain functions but prepared fictional tasks; does not count as new live provider acceptance. No original ID, package or criterion removed or upgraded to release-complete. See the current master closure register and LP-01 to LP-06 in implementation verification ledger.
+
 Generated from the original V3 matrices. The rows are requirements, not completion claims. **No FR is declared release-complete.** Local test subsets and fixture adapters are not live verification. See `traceability.json` for all dimensions, docs/evidence for actual results.
 
 | FR | Priority | Packages | Acceptance tests | Implementation / blocker |
