@@ -1,6 +1,13 @@
 import {createHmac,timingSafeEqual} from 'node:crypto';
 import {denied,uuid} from './config.mjs';
 const bounded=x=>typeof x==='string'&&x.length>0&&x.length<=4096;
+// App metadata is assigned by the Auth administrator, not editable user metadata.
+export function reviewerProfile(user,now=Date.now()){
+ const metadata=user?.app_metadata;if(!metadata||!Object.hasOwn(metadata,'aariv_reviewer'))return null;
+ const r=metadata.aariv_reviewer;
+ if(!uuid(r?.run)||!Number.isSafeInteger(r?.expiresAt)||r.expiresAt<=now)throw denied('authentication','Reviewer access has expired or is invalid.',401);
+ return {run:r.run,expiresAt:r.expiresAt};
+}
 export function digest(secret,purpose,value){return createHmac('sha256',secret).update(purpose+'\0'+value).digest('hex');}
 export const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&/^[a-f0-9]{64}$/.test(a)&&/^[a-f0-9]{64}$/.test(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b));
 export class SupabaseStore{
@@ -17,8 +24,9 @@ export class SupabaseStore{
  }
  rpc(name,args={}){if(!/^aariv_[a-z_]+$/.test(name))throw Error('Unsupported RPC');return this.request('/rest/v1/rpc/'+name,{body:args});}
  loginLimit(bucket){return this.rpc('aariv_login_admit',{p_bucket:bucket});}
- async signIn(email,password){const d=await this.request('/auth/v1/token?grant_type=password',{key:this.cfg.anon,body:{email,password},auth:true});if(!uuid(d?.user?.id)||!bounded(d?.access_token)||!Number.isInteger(d?.expires_in)||d.expires_in<1)throw denied('authentication','Invalid sign-in response.',401);return {id:d.user.id,token:d.access_token,expires:Math.min(d.expires_in,3600)};}
- async identity(token){if(!bounded(token))throw denied('authentication','Sign in first.',401);const user=await this.request('/auth/v1/user',{key:this.cfg.anon,token,method:'GET',auth:true});if(!uuid(user?.id))throw denied('authentication','Invalid or expired sign-in.',401);return user.id;}
+ async signIn(email,password){const d=await this.request('/auth/v1/token?grant_type=password',{key:this.cfg.anon,body:{email,password},auth:true});if(!uuid(d?.user?.id)||!bounded(d?.access_token)||!Number.isInteger(d?.expires_in)||d.expires_in<1)throw denied('authentication','Invalid sign-in response.',401);const reviewer=reviewerProfile(d.user),expires=Math.min(d.expires_in,3600,reviewer?Math.floor((reviewer.expiresAt-Date.now())/1000):3600);if(expires<1)throw denied('authentication','Reviewer access has expired.',401);return {id:d.user.id,token:d.access_token,expires};}
+ async identityProfile(token){if(!bounded(token))throw denied('authentication','Sign in first.',401);const user=await this.request('/auth/v1/user',{key:this.cfg.anon,token,method:'GET',auth:true});if(!uuid(user?.id))throw denied('authentication','Invalid or expired sign-in.',401);return {id:user.id,reviewer:reviewerProfile(user)};}
+ async identity(token){return (await this.identityProfile(token)).id;}
  openSession(user,hash,expires){return this.rpc('aariv_open_session',{p_user:user,p_hash:hash,p_expires:new Date(Date.now()+Math.max(1,expires-1)*1000).toISOString()});}
  member(user,hash){return this.rpc('aariv_member',{p_user:user,p_hash:hash});}
  closeSession(user,hash){return this.rpc('aariv_close_session',{p_user:user,p_hash:hash});}
