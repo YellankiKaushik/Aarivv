@@ -8,6 +8,7 @@ export function atIST(day,time){ if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!/^([01]\d
 export const timeLabel = ms => new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:true}).format(ms);
 export function windowOf(day,start,end){const a=atIST(day,start),b=atIST(day,end);if(b<=a)throw Error('Availability must end after it begins');return {start:a,end:b};}
 const invariant=(ok,msg)=>{if(!ok)throw Error(msg)};
+const timestamp=value=>Number.isSafeInteger(value)&&Math.abs(value)<=8.64e15;
 export function makeTask(title,extra={}){return {id:uid(),title:title.trim(),duration:null,due:null,priority:2,dependsOn:[],status:'pending',source:'',sourceKind:'user',category:'General',locked:null,completedAt:null,actualMs:0,...extra};}
 export function validateTasks(tasks){
   invariant(Array.isArray(tasks)&&tasks.length<=100,'Task limit exceeded');
@@ -15,13 +16,13 @@ export function validateTasks(tasks){
   for(const t of tasks){invariant(t&&typeof t.id==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(t.id)&&!ids.has(t.id),'Duplicate or invalid task ID');ids.add(t.id);
     invariant(typeof t.title==='string'&&t.title.trim().length>0&&t.title.length<=240,'Enter a task title (1–240 characters)');
     invariant(t.duration===null||Number.isInteger(t.duration)&&t.duration>0&&t.duration<=720,'Duration must be 1–720 minutes or unknown');
-    invariant(t.due===null||Number.isFinite(t.due),'Invalid deadline'); invariant([1,2,3].includes(t.priority),'Invalid priority');
+    invariant(t.due===null||timestamp(t.due),'Invalid deadline'); invariant([1,2,3].includes(t.priority),'Invalid priority');
     invariant(Array.isArray(t.dependsOn)&&new Set(t.dependsOn).size===t.dependsOn.length&&t.dependsOn.every(x=>typeof x==='string'),'Invalid dependencies');
     invariant(taskStatuses.includes(t.status),'Invalid task status');invariant(typeof t.source==='string'&&t.source.length<=12000,'Invalid source');
     invariant(typeof t.category==='string'&&t.category.length<=80,'Invalid category');
     invariant(Number.isFinite(t.actualMs)&&t.actualMs>=0,'Invalid focus duration');
     if(t.contributionId!=null){invariant(typeof t.contributionId==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(t.contributionId)&&!contributionIds.has(t.contributionId),'Invalid or duplicate action origin');contributionIds.add(t.contributionId);}
-    if(t.locked)invariant(Number.isFinite(t.locked.start)&&Number.isFinite(t.locked.end)&&t.locked.end>t.locked.start&&t.duration!==null&&t.locked.end-t.locked.start===t.duration*60000,'Invalid locked commitment');
+    if(t.locked)invariant(timestamp(t.locked.start)&&timestamp(t.locked.end)&&t.locked.end>t.locked.start&&t.duration!==null&&t.locked.end-t.locked.start===t.duration*60000,'Invalid locked commitment');
   }
   const map=new Map(tasks.map(t=>[t.id,t]));const visiting=new Set(),done=new Set();
   function visit(id){invariant(map.has(id),'Unknown prerequisite');if(done.has(id))return;invariant(!visiting.has(id),'Dependency cycle detected');visiting.add(id);for(const p of map.get(id).dependsOn)visit(p);visiting.delete(id);done.add(id);}
@@ -37,6 +38,23 @@ export function actionFrontier(tasks){const ready=readyTasks(tasks),pending=task
   const effort=task.duration===null?2:Math.max(task.duration/30,0.25);
   return {task,score:Math.round(task.priority*urgency*leverage/effort*100)/100,unlocks:direct};
 }).sort((a,b)=>Number(b.task.status==='active')-Number(a.task.status==='active')||Number(b.task.locked!==null)-Number(a.task.locked!==null)||(a.task.due??Infinity)-(b.task.due??Infinity)||b.score-a.score||rank(a.task,b.task));}
+// Keep the imported ready-frontier scoring, but respect the approved timeline.
+// A future fixed appointment must not displace an action scheduled for now.
+// Unscheduled ready actions remain selectable rather than silently discarded.
+export function recommendedAction(state,now=Date.now()){
+  const frontier=actionFrontier(state.tasks),slots=new Map(state.slots.map(s=>[s.id,s]));
+  if(!frontier.length)return null;
+  const active=frontier.find(r=>r.task.id===state.focus?.id);
+  if(active)return {...active,slot:slots.get(active.task.id)||null,reason:'active'};
+  const scheduled=frontier.filter(r=>slots.has(r.task.id)).map(r=>({...r,slot:slots.get(r.task.id)}));
+  const current=scheduled.find(r=>r.slot.start<=now&&now<r.slot.end);
+  if(current)return {...current,reason:'current'};
+  const missed=scheduled.filter(r=>r.slot.end<=now&&!r.slot.locked).sort((a,b)=>a.slot.start-b.slot.start)[0];
+  if(missed)return {...missed,reason:'overdue'};
+  const future=scheduled.filter(r=>r.slot.start>now).sort((a,b)=>a.slot.start-b.slot.start)[0];
+  if(future)return {...future,reason:'upcoming'};
+  return {...frontier[0],slot:slots.get(frontier[0].task.id)||null,reason:'review'};
+}
 // Reverse-Engg-VibeSprint frontier.ts progressOf: canonical goal actions only.
 export function progressOf(tasks){const trackable=tasks,done=trackable.filter(t=>t.status==='completed').length,total=trackable.length;return {done,total,percent:total===0?0:Math.round(done/total*100)};}
 // Hazlo taskExtractor.ts: numbered/bullet lists and imperative conjunction splits.
@@ -63,7 +81,7 @@ export function microphoneError(name){
 function rank(a,b){return (a.due??Infinity)-(b.due??Infinity)||b.priority-a.priority||a.title.localeCompare(b.title)||a.id.localeCompare(b.id);}
 export const PLAN_POLICIES=Object.freeze(['deadline','priority','shortest']);
 function policyRank(policy){invariant(PLAN_POLICIES.includes(policy),'Unknown planning strategy');return policy==='priority'?(a,b)=>b.priority-a.priority||rank(a,b):policy==='shortest'?(a,b)=>(a.duration??Infinity)-(b.duration??Infinity)||rank(a,b):rank;}
-export function schedule(tasks,availability,policy='deadline'){validateTasks(tasks);const compare=policyRank(policy);invariant(availability&&Number.isFinite(availability.start)&&Number.isFinite(availability.end)&&availability.end>availability.start,'Set a valid availability window');const slots=[],unscheduled=[],ends=new Map(),pending=new Map();
+export function schedule(tasks,availability,policy='deadline'){validateTasks(tasks);const compare=policyRank(policy);invariant(availability&&timestamp(availability.start)&&timestamp(availability.end)&&availability.end>availability.start,'Set a valid availability window');const slots=[],unscheduled=[],ends=new Map(),pending=new Map();
   for(const t of tasks){if(t.status==='completed'){ends.set(t.id,-Infinity);continue;}if(['blocked','deferred'].includes(t.status)){unscheduled.push({id:t.id,reason:t.status});continue;}if(t.locked){const s={id:t.id,...t.locked,locked:true};invariant(s.start>=availability.start&&s.end<=availability.end,'Locked commitment outside availability');invariant(!slots.some(x=>x.start<s.end&&s.start<x.end),'Overlapping locked commitments');invariant(t.due===null||s.end<=t.due,'Locked commitment after deadline');slots.push(s);ends.set(t.id,s.end);}else pending.set(t.id,t);}
   const missed=new Set(unscheduled.map(x=>x.id));
   function fit(earliest,duration,latest){let start=Math.max(earliest,availability.start);for(const s of [...slots].sort((a,b)=>a.start-b.start)){if(s.end<=start)continue;if(start+duration<=s.start)break;start=Math.max(start,s.end);}return start+duration<=Math.min(availability.end,latest)?start:null;}
@@ -96,7 +114,7 @@ export function manualExtract(raw,day=isoDay()){
   return parts.map(p=>{
     const normalized=p.replace(/[\u0966-\u096f\u0c66-\u0c6f]/gu,c=>String(c.codePointAt(0)-(c.codePointAt(0)>=0x0c66?0x0c66:0x0966)));
     const lengths=[...normalized.matchAll(/(?:^|[^\d])(\d{1,3})\s*(?:min(?:ute)?s?\b|\u092e\u093f\u0928\u091f|\u0c28\u0c3f\u0c2e\u0c3f\u0c37\u0c3e\u0c32\u0c41|\u0c28\u0c3f\u0c2e\u0c3f\u0c37\u0c02|\u0c2e\u0c3f\u0c28\u0c3f\u0c1f\u0c4d\u0c38\u0c4d)/giu)].map(m=>Number(m[1]));
-    const d=new Set(lengths).size===1&&!/\d+\s*(?:[-\u2013]|\bto\b)\s*\d+\s*(?:min|\u092e\u093f\u0928\u091f|\u0c28\u0c3f\u0c2e\u0c3f\u0c37)/iu.test(normalized)?lengths[0]:null;
+    const d=new Set(lengths).size===1&&!/(?:^|[^\d])[-+]\s*\d+\s*(?:min|\u092e\u093f\u0928\u091f|\u0c28\u0c3f\u0c2e\u0c3f\u0c37)|\d[.,]\d+\s*(?:min|\u092e\u093f\u0928\u091f|\u0c28\u0c3f\u0c2e\u0c3f\u0c37)/iu.test(normalized)&&!/\d+\s*(?:[-\u2013]|\bto\b)\s*\d+\s*(?:min|\u092e\u093f\u0928\u091f|\u0c28\u0c3f\u0c2e\u0c3f\u0c37)/iu.test(normalized)?lengths[0]:null;
     const dates=new Set([...normalized.matchAll(/\b(?:due(?:\s+on)?|by|deadline\s*[:=]?)\s+(\d{4}-\d{2}-\d{2})\b/gi)].map(m=>m[1]));
     if(/\btomorrow\b|\u0c30\u0c47\u0c2a\u0c41/iu.test(p))dates.add(dayAfter(day));
     if(/\btoday\b|\u0906\u091c|\u0c08 \u0c30\u0c4b\u0c1c\u0c41|\u0c08\u0c30\u0c4b\u0c1c\u0c41/iu.test(p))dates.add(day);
@@ -114,19 +132,19 @@ export function propose(state,tasks,availability,reason='New plan',policy='deadl
 export function approve(state,draft){if(state.receipts.includes(draft.id))return state;invariant(state.revision===draft.base,'Plan changed; review a fresh proposal');invariant(!state.focus,'Pause current focus before changing the plan.');const result=schedule(draft.tasks,draft.availability,draft.policy??'deadline');invariant(JSON.stringify(result.slots)===JSON.stringify(draft.slots)&&JSON.stringify(result.unscheduled)===JSON.stringify(draft.unscheduled),'Schedule changed; review a fresh proposal');for(const old of state.tasks.filter(t=>t.status==='completed'||t.locked)){const next=draft.tasks.find(t=>t.id===old.id);invariant(next&&JSON.stringify(next)===JSON.stringify(old),'Completed and locked tasks must stay unchanged');}
   return {...state,revision:state.revision+1,tasks:structuredClone(draft.tasks),...result,history:[...state.history,{revision:state.revision,tasks:structuredClone(state.tasks),slots:structuredClone(state.slots),reason:draft.reason,at:Date.now()}].slice(-30),receipts:[...state.receipts,draft.id].slice(-100)};}
 export function revise(state,{delay=0,availability,reason='Check-in',policy='deadline'}={}){invariant(Number.isInteger(delay)&&delay>=0&&delay<=720,'Invalid delay');return propose(state,state.tasks,{start:availability.start+delay*60000,end:availability.end},reason,policy);}
+export function completionWindow(availability,now=Date.now()){invariant(availability&&timestamp(availability.start)&&timestamp(availability.end)&&timestamp(now),'Set a valid availability window');const start=Math.max(availability.start,Math.ceil(now/60000)*60000);invariant(start<availability.end,'Day ended. Choose a new availability window.');return {start,end:availability.end};}
 // Completion proposes a reviewable schedule for remaining time, never auto-approves.
 export function completionCandidate(state,now=Date.now(),policy='deadline'){
   if(state.focus)return {candidate:null,reason:'Pause current focus before changing the plan.'};
   const availability=windowOf(state.settings.day,state.settings.start,state.settings.end);
-  const start=Math.max(availability.start,Math.ceil(now/60000)*60000);
-  if(start>=availability.end)return {candidate:null,reason:'Day ended. Choose a new availability window.'};
+  let remaining;try{remaining=completionWindow(availability,now);}catch(e){return {candidate:null,reason:e.message};}const {start}=remaining;
   if(state.tasks.some(t=>t.status!=='completed'&&t.locked&&t.locked.start<start))return {candidate:null,reason:'A fixed commitment needs your review before replanning.'};
   try{return {candidate:propose(state,state.tasks,{start,end:availability.end},'Completion replan',policy),reason:null};}
   catch{return {candidate:null,reason:'Review your availability and fixed commitments before replanning.'};}
 }
 export function transition(state,id,status,now=Date.now()){const task=state.tasks.find(t=>t.id===id);invariant(task&&taskStatuses.includes(status),'Unknown task/status');invariant(task.status!=='completed','Completed task is immutable');if(['active','completed'].includes(status))invariant(readyTasks(state.tasks).some(t=>t.id===id),'Prerequisite blocked');const tasks=state.tasks.map(t=>t.id===id?{...t,status,completedAt:status==='completed'?now:null}:t);return {...state,revision:state.revision+1,tasks};}
-export function startFocus(state,id,now=Date.now()){invariant(!state.focus?.started,'Pause current focus first');const next=transition(state,id,'active',now);return {...next,focus:{id,started:now}};}
-export function pauseFocus(state,now=Date.now()){if(!state.focus?.started)return state;const f=state.focus;const tasks=state.tasks.map(t=>t.id===f.id?{...t,status:'paused',actualMs:t.actualMs+Math.max(0,now-f.started)}:t);return {...state,tasks,revision:state.revision+1,focus:null};}
+export function startFocus(state,id,now=Date.now()){invariant(!state.focus,'Pause current focus first');invariant(timestamp(now),'Invalid focus time');const next=transition(state,id,'active',now);return {...next,focus:{id,started:now}};}
+export function pauseFocus(state,now=Date.now()){if(!state.focus)return state;invariant(timestamp(now),'Invalid focus time');const f=state.focus;const tasks=state.tasks.map(t=>t.id===f.id?{...t,status:'paused',actualMs:t.actualMs+Math.max(0,now-f.started)}:t);return {...state,tasks,revision:state.revision+1,focus:null};}
 export function complete(state,id,now=Date.now()){const s=state.focus?.id===id?pauseFocus(state,now):state;return transition(s,id,'completed',now);}
 export function diffPlan(state,draft){const old=new Map(state.slots.map(s=>[s.id,s]));const next=new Map(draft.slots.map(s=>[s.id,s]));return [...new Set([...old.keys(),...next.keys()])].filter(id=>JSON.stringify(old.get(id))!==JSON.stringify(next.get(id))).map(id=>({id,before:old.get(id)||null,after:next.get(id)||null}));}
 // Reverse-Engg-VibeSprint planner.server.ts diffPlanNodes, adapted to canonical
@@ -162,5 +180,5 @@ export function validateState(s){invariant(s&&s.schema===1&&Number.isSafeInteger
   invariant(s.contributions===undefined||Array.isArray(s.contributions)&&s.contributions.length<=300&&records(s.contributions,c=>['capture','goal','document','knowledge','learning','audio','family','finance','automation','voice'].includes(c.origin)&&strings(c.key,240)&&c.key.trim()&&strings(c.title,240)&&c.title.trim()&&strings(c.evidence,12000)&&strings(c.category,80)&&c.category.trim()&&['pending','accepted','dismissed'].includes(c.status)&&Number.isFinite(c.createdAt)&&(c.duration===null||Number.isInteger(c.duration)&&c.duration>0&&c.duration<=720)&&(c.due===null||Number.isFinite(c.due))&&(c.sourceRef===null||safeId(c.sourceRef)&&s.docs.some(d=>d.id===c.sourceRef))&&(c.status==='accepted'?safeId(c.taskId):c.taskId===null))&&new Set(s.contributions.map(c=>c.origin+'\0'+c.key)).size===s.contributions.length,'Invalid contribution inbox');
   invariant(s.translations===undefined||Array.isArray(s.translations)&&s.translations.length<=50&&records(s.translations,t=>strings(t.original,1000)&&t.original.trim()&&strings(t.generated,5000)&&t.generated.trim()&&strings(t.reviewed,5000)&&t.reviewed.trim()&&LANGS.includes(t.from)&&LANGS.includes(t.to)&&t.from!==t.to&&['translate','transliterate'].includes(t.mode)&&Number.isSafeInteger(t.at)&&t.at>=0),'Invalid reviewed translations');
   invariant(s.dismissedReminders===undefined||Array.isArray(s.dismissedReminders)&&s.dismissedReminders.length<=300&&new Set(s.dismissedReminders).size===s.dismissedReminders.length&&s.dismissedReminders.every(k=>typeof k==='string'&&/^(schedule|deadline|recall):[A-Za-z0-9_-]{1,100}:(?:[0-9]{1,16}|[0-9]{4}-[0-9]{2}-[0-9]{2})$/.test(k)),'Invalid reminder receipts');
-  const checkSlots=(slots,tasks)=>{invariant(Array.isArray(slots)&&slots.every(x=>x&&tasks.some(t=>t.id===x.id)&&Number.isFinite(x.start)&&Number.isFinite(x.end)&&x.end>x.start),'Invalid schedule');let ordered=[...slots].sort((a,b)=>a.start-b.start);invariant(new Set(slots.map(x=>x.id)).size===slots.length&&ordered.every((x,i)=>i===0||ordered[i-1].end<=x.start),'Overlapping or duplicate schedule');};checkSlots(s.slots,s.tasks);
-  for(const h of s.history){invariant(h&&Number.isInteger(h.revision)&&strings(h.reason,12000),'Invalid history');validateTasks(h.tasks);checkSlots(h.slots,h.tasks);}invariant(s.receipts.every(safeId),'Invalid receipts');invariant(s.unscheduled.every(u=>u&&s.tasks.some(t=>t.id===u.id)&&strings(u.reason,300)),'Invalid unscheduled tasks');invariant(s.focus===null||s.focus&&s.tasks.some(t=>t.id===s.focus.id&&t.status==='active')&&Number.isFinite(s.focus.started),'Invalid focus');return s;}
+  const checkSlots=(slots,tasks)=>{invariant(Array.isArray(slots)&&slots.every(x=>x&&tasks.some(t=>t.id===x.id)&&timestamp(x.start)&&timestamp(x.end)&&x.end>x.start),'Invalid schedule');let ordered=[...slots].sort((a,b)=>a.start-b.start);invariant(new Set(slots.map(x=>x.id)).size===slots.length&&ordered.every((x,i)=>i===0||ordered[i-1].end<=x.start),'Overlapping or duplicate schedule');};checkSlots(s.slots,s.tasks);
+  for(const h of s.history){invariant(h&&Number.isInteger(h.revision)&&strings(h.reason,12000),'Invalid history');validateTasks(h.tasks);checkSlots(h.slots,h.tasks);}invariant(s.receipts.every(safeId),'Invalid receipts');invariant(new Set(s.unscheduled.map(u=>u?.id)).size===s.unscheduled.length&&s.unscheduled.every(u=>u&&s.tasks.some(t=>t.id===u.id)&&strings(u.reason,300)),'Invalid unscheduled tasks');invariant(s.focus===null||s.focus&&s.tasks.some(t=>t.id===s.focus.id&&t.status==='active')&&timestamp(s.focus.started),'Invalid focus');return s;}
