@@ -12,7 +12,7 @@ const staticRoot=join(output,'static'),func=join(output,'functions','api','dispa
 mkdirSync(staticRoot,{recursive:true});mkdirSync(func,{recursive:true});
 const write=(path,content)=>{mkdirSync(dirname(path),{recursive:true});writeFileSync(path,content);};
 const copy=(from,to)=>{mkdirSync(dirname(to),{recursive:true});copyFileSync(join(root,from),to);};
-const frontend=['landing.css','landing.mjs','landing-demo.mjs','showcase/today.png','showcase/review.png','showcase/desktop.png','showcase/everyday.png','styles.css','app.mjs','review-inputs.mjs','workflows.mjs','i18n.mjs','cloud-client.mjs','rtc-client.mjs','livekit-client.mjs','conversation.mjs','document-preview.mjs','login.html','login.mjs','manifest.webmanifest','icon.svg','sw.mjs','icon-192.png','icon-512.png'];
+const frontend=['landing.css','landing.mjs','landing-demo.mjs','showcase/today.png','showcase/review.png','showcase/desktop.png','showcase/everyday.png','styles.css','app.mjs','review-inputs.mjs','capture-audio.mjs','workflows.mjs','i18n.mjs','cloud-client.mjs','rtc-client.mjs','livekit-client.mjs','conversation.mjs','document-preview.mjs','login.html','login.mjs','manifest.webmanifest','icon.svg','sw.mjs','icon-192.png','icon-512.png'];
 for(const f of frontend)copy('public/'+f,join(staticRoot,f));
 const vendor=['livekit-client.umd.js','livekit-LICENSE.txt','livekit-manifest.json'];
 const present=vendor.filter(f=>existsSync(join(root,'public/vendor',f)));
