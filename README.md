@@ -1,5 +1,81 @@
 # Aariv - Voice to Action
 
+**Final local release regression:** 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. The corrected Windows all-three-stage browser receipt is independently fingerprint-matched. No candidate hosted deployment, reviewer provisioning, new paid calls, external writes, credential/quota changes or publication.
+
+**FINAL Windows browser acceptance: PASS (2026-12-29 IST).** Actual owner Windows Chromium direct-loopback harness PASS, all three stages, 22.201 s; private receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json; current exact fingerprint 8916860c357787ad9bad9c6d6ba5ee3d73e5c10c4c247e81b691591cca8abc44 independently reproduced across 53 files; source unchanged; 0 paid calls. Landing 1440/768/390/320, workspace 1280/768/430/390/360/320, ten workspaces, Hindi/Telugu route sweep and login Hindi persistence/Telugu/English restore, synthetic denied login, capture audio denial/local WAV, review/dependencies, focus/completion/replan, knowledge/learning/family/budget/privacy. Synthetic extraction at 390px rejected truncated schema, explicit retry accepted, two mocked requests, focus and replan passed. This is real browser execution with synthetic Auth/provider only, not new genuine provider or hosted verification. Final architecture source map: 49 sections, 218 numbered subsections, 10 appendices, 37-question significant-component rubric; verified original headings, hashes, requirement IDs and local evidence links. Hosted preview, real Auth/reviewer, physical hardware accessibility and novel service verification remain separate. No push, deployment, paid calls, credential or limit changes.
+
+See the [master closure register](docs/DEVELOPMENT_CLOSURE_REGISTER.md) for earlier failed runs, exact diagnosis and retained live evidence.
+
+## Phase 5 release candidate — 29 December 2026 (IST)
+
+**Scope:** ready for comprehensive local review and owner-approved publication preparation; actual hosted release and novel optional service gates remain distinct. Earlier verification summaries are historical.
+
+### Run the nonbillable candidate
+
+The complete browser harness has genuinely passed for the current fingerprint. To rerun after relevant source changes:
+
+```powershell
+npm run test:browser
+$env:AARIV_BROWSER_EXTRACTION_FIXTURE='1'
+npm run test:browser
+Remove-Item Env:AARIV_BROWSER_EXTRACTION_FIXTURE
+npm run test:ui-browser
+```
+
+The combined command runs landing, workspace/login, then synthetic extraction. For a standalone nonbillable manual fixture, run `node scripts/browser-fixture.mjs --login` and open the printed base + `/__test/login`; or `node scripts/browser-fixture.mjs --extraction` and open its `/app`. These use isolated temporary profiles and mocked HTTP only, no real Auth or Sarvam. Do not enter actual credentials.
+
+```powershell
+npm ci --offline
+npm run start:review
+# separate normal Windows terminal
+npm run test:ui-browser
+```
+
+Homepage http://127.0.0.1:4174/ is anonymous and synthetic, without APIs or microphone. Manual application http://127.0.0.1:4174/app has the actual task and workspace lifecycle; fixtures are not real Auth/provider verification. Combined browser check writes a source-fingerprinted ignored receipt under `.aariv-data/verification`.
+
+### Owner-only publication and hosted reviewer activation (not executed)
+
+1. GitHub `YellankiKaushik/Aarivv` main and local HEAD both `300e12e1e76f97fa324530644bde5bbe48d0d82f`; preserve Phase 4/5 dirty changes. Windows browser rerun passed with current fingerprint. Exact final checks: `npm test`, `npm run build`, `npm run release:check`, `npm run release:vercel`, `node scripts/release-source-check.mjs`.
+2. After explicit publication approval: `git status --short`; `git diff --stat`; `git switch -c phase5-review`; inspect source exclusions, including `.env`, `.aariv-data`, `.vercel/output`, runtime environments; `git add -A`; `git diff --cached --stat`; `node scripts/release-source-check.mjs`; `git commit -m "Aariv Phase 5 functional release candidate"`; `git push -u origin phase5-review`. Review/merge via GitHub only after approval; no force push.
+3. Existing Vercel project and existing Supabase only. Server-side `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (or existing legacy aliases), `AARIV_SESSION_HMAC`, exact HTTPS `AARIV_ORIGINS`. Preserve existing private values. Set `SARVAM_LIVE_ENABLED=false`, `SARVAM_CREDIT_BALANCE_CONFIRMED=false`, `LIVEKIT_ENABLED=false`, optional connectors off; no quota changes. Follow [VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md) for protected Preview. Private `AARIV_VERIFY_URL` exact preview HTTPS origin and optional owner-only `AARIV_VERCEL_BYPASS`; after owner approves temporary account creation run `node --env-file-if-exists=.env scripts/verify-protected-preview.mjs --confirm-synthetic` (two isolated synthetic users, actual hosted auth, storage, quota denial, family lifecycle and scoped cleanup; no paid calls).
+4. Public demo for all judges. For full hosted app access, owner may explicitly authorize a 24-hour isolated private reviewer account after deployment and policy check:
+
+```powershell
+.\scripts\New-ReviewerAccount.ps1 -HostedOrigin 'https://aarivv.vercel.app'
+# On completion, replace RUN_UUID with the exact reported run UUID:
+node --env-file-if-exists=.env scripts/reviewer-account.mjs revoke --confirm-reviewer-revoke RUN_UUID
+```
+
+Use only an authorized reviewer-accessible Aariv HTTPS origin; protected Preview must permit the reviewer without distributing bypass secrets. Script checks current hosted policy and unsigned denial before creating anything, prompts for a unique reviewer-only password privately, creates fresh synthetic alias with `paid_enabled=false` and `external_enabled=false`, verifies login/empty workspace/realtime denial/logout, and prints alias/run/expiry only. Share only synthetic alias and password privately with the authorized reviewer; never owner credentials, service key, quota access or bypass. Reviewer can use manual capture/planning, learning, expenses, family drafts and exports; no paid services, external connectors, family exchange, workers or global account metadata. Server enforces expiry on every request. Revoke exact marked identity after judging; receipt contains no password. If uncertain inspect private receipt and marker before retry; no arbitrary deletion. Not yet genuinely provisioned/hosted verified.
+
+### Novel Sarvam verification (operator only; no replay of successful English flagship)
+
+Before each command, owner must reconcile remaining real allowance and unchanged day/session limits, explicitly approve that operation, and confirm existing live flags privately. No automatic retries; review each private receipt. Use original consented short fixtures and replace placeholders with real paths.
+
+| Ordinary documented API | Minimum novel receipt |
+|---|---|
+| Mayura/Translate | `npm run verify:provider -- mayura --lang=hi-IN --confirm-paid`; separately `npm run verify:provider -- translate --lang=te-IN --confirm-paid` if approved |
+| Document AI | `node scripts/new-test-pdf.mjs` only if fixture absent; `npm run verify:provider -- document --lang=en-IN --file=.aariv-data/verification/aariv-notice.pdf --confirm-paid` (known-job bounded polls, no restart) |
+| Dictate | `npm run verify:provider -- dictate --lang=en-IN --file=ORIGINAL_WAV --confirm-paid`; compare raw/cleaned |
+| Prism | `npm run verify:provider -- prism --confirm-paid`; review label/abstention |
+| Token Factory embedding | `npm run verify:provider -- embedding --confirm-paid`; public catalog and English 105B already demonstrated |
+| Regional speech | `npm run verify:provider -- saaras --lang=hi-IN --file=ORIGINAL_HINDI_WAV --confirm-paid`; `npm run verify:provider -- bulbul --lang=hi-IN --confirm-paid`; separately Telugu `te-IN` with original Telugu WAV, human transcript/listening review. |
+
+Voice Agents (authorized API/SDK deployment/version), Content Studio dubbing (entitlement, rights, credits, dedicated flag), Cowork (documented supported external interface and entitlement), private beta and realtime speech are conditional. No endpoints invented; see [Sarvam capability matrix](docs/SARVAM_CAPABILITY_MATRIX.md).
+
+### Optional integrations — exact remaining activation boundaries
+
+- Notion: prior actual approved synthetic reviewed create/read/replay/update/reconciliation/cleanup PASS; do not repeat. Hosted owner only: retained `NOTION_API_KEY`, `NOTION_DATA_SOURCE_ID`, `NOTION_TITLE_PROPERTY`, `NOTION_ENABLED`, `AARIV_EXTERNAL_OWNER_ID` after owner identity verification. Never reviewer access.
+- Calendar: Google Cloud Console enable Calendar API; Desktop OAuth client, authorized test user, dedicated calendar. Private `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, `GOOGLE_CALENDAR_ID`; blank refresh token. `npm run calendar:authorize -- --confirm-calendar-oauth` only owner consent. Read/preview then separately approved write; no automatic sync/delete.
+- RAGFlow: dedicated instance/dataset/key `RAGFLOW_URL`, `RAGFLOW_API_KEY`, `RAGFLOW_DATASET_ID`, `RAGFLOW_ENABLED`; hosted HTTPS. `RAGFLOW_MUTATIONS_ENABLED=false` unless separate synthetic lifecycle approval. Verify selected-source retrieval and cleanup; general external PDF page mapping unsupported.
+- Actual: dedicated INR test account and compatible SDK, `ACTUAL_SERVER_URL`, `ACTUAL_PASSWORD`, `ACTUAL_SYNC_ID`, `ACTUAL_ACCOUNT_ID`, `ACTUAL_CURRENCY`, optional encryption password. `npm run actual:service` for configured signed worker; hosted requires HTTPS `ACTUAL_SERVICE_URL`, `ACTUAL_SERVICE_TOKEN`, enable flags. Read-only, no bank actions; install only missing compatible runtime.
+- Pipecat/LiveKit: past SDK/health genuine, not media. Existing Pipecat: `& .\.aariv-data\venvs\pipecat\Scripts\python.exe integrations/pipecat_webrtc.py --transport webrtc`. Entitled realtime, reachable signed worker `AARIV_RTC_WORKER_URL`, `AARIV_RTC_WORKER_TOKEN`, ICE/TURN. LiveKit 401: matching `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` from same authorized project; `node --env-file-if-exists=.env scripts/verify-livekit-activation.mjs --enable-on-pass` only owner approval (read-only, no room). Separately approved short real session later.
+- Browser-Use: start Docker Desktop Linux engine; `.\scripts\Run-IsolatedBrowser.ps1 -Url https://example.com/` tests restricted proxy and egress with no paid extraction. Review snapshot; no host fallback.
+- Podcast Generator: preserved attributed source WAV assembly, bounded source/audio-review controls; genuine novel Bulbul segments/podcast listening requires allowance. FamilyBridge/Tutor Starter require exact authorized upstream URL, commit and compatible license; native substitutes not claimed. Four owner source ports and attribution retained.
+
+See [master register](docs/DEVELOPMENT_CLOSURE_REGISTER.md), [as-built architecture](docs/DEEP_TECHNICAL_ARCHITECTURE.md), [source reuse](docs/SOURCE_REUSE.md), [credentials](docs/CREDENTIALS.md). Local candidate ready for comprehensive nonbillable testing; hosted release and full submission acceptance not yet verified.
+
+---
 ## Current phase: phone-first product and workspace (localhost first)
 
 Review the public homepage, its clearly fictional demo and redesigned mobile-first workspace without using paid services:
@@ -14,7 +90,7 @@ npm run start:review
 
 For ordinary local app execution using your existing private configuration, `npm start` serves the same homepage at http://localhost:4173/ and workspace at http://localhost:4173/app. The sample homepage never calls APIs or requests microphone access. The review server deliberately turns off provider/connector requests and the local realtime bridge. Existing bookmarks migrate to the new workspace URL. Hosted build is prepared with /app and /login.html, but no deployment during this phase.
 
-Focused checks: npm run test:ui (86 targeted local checks); npm run test:ui-browser (normal Windows with Chrome or CHROME_PATH; captures ignored synthetic screenshots and checks landing, app, login fixture and extraction recovery without paid operations). Current browser acceptance pending: Chromium could not launch in the isolated environment. Earlier workspace screenshots are labeled accordingly. See docs/DEVELOPMENT_CLOSURE_REGISTER.md.
+Focused checks: npm run test:ui (86 targeted local checks); npm run test:ui-browser (normal Windows with Chrome or CHROME_PATH; captures ignored synthetic screenshots and checks landing, app, login fixture and extraction recovery without paid operations). Current corrected workspace/login and synthetic extraction browser acceptance PASS in normal Windows, exact receipt matches checked source. Physical device/hosted separately pending. Earlier workspace screenshots are labeled accordingly. See docs/DEVELOPMENT_CLOSURE_REGISTER.md.
 
 **Pre-push release status (2026-12-27 IST):** Genuine English operator CLI flagship PASS: retained Saaras v4 transcript, new HTTP 200 105B extraction (two schema-valid tasks, 419 tokens, 332 ms), approved plan, genuine Bulbul v3 HTTP 200 (351 ms, valid 45,202-byte WAV), operator-confirmed listening, focus completion and approved adaptive replan (revision 5, one completed task). Private checkpoints and canonical final state verified read-only. Daily 6/6 and original session 4/4 reservations consumed; no additional paid calls. Actual desktop/mobile-width Chromium and Notion sync, Supabase schema/Auth/two-user/quotas, native PDFium and Pipecat SDK/health evidence preserved. Clean secret-free source snapshot offline install, 206 JS tests, 98 syntax modules, local HTTP and 58-file Vercel artifact all passed; Python 21 passed, one optional PDFium skipped in this interpreter (previous native runtime pass retained). Source/history audit found no configured credential bytes or credential-pattern matches; GitHub main still matches local base. Source ready for owner-managed non-force push to a review branch; hosted preview/security and real multilingual/device/realtime checks still pending. No push, deployment, or automatic live calls performed. LiveKit disabled; optional Calendar/RAGFlow/Actual deferred. Earlier instructions to retry the flagship are historical; do not repeat it.
 
