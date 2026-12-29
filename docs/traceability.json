@@ -1544,7 +1544,29 @@
       "requirements": "FR-001,012; NFR-10,11",
       "status": "Partially implemented",
       "evidence": "Real local Chromium capture and responsive navigation passed, providerCalls=0; consent/locked controls verified",
-      "blocker": "Protected hosted landing/login and real device install pending"
+      "blocker": "Protected hosted landing/login and real device install pending",
+      "phase4": {
+        "id": "AT-01",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "public/landing.html; landing.mjs; server.mjs",
+        "tests": "landing.test.mjs; phase4-functional.test.mjs; landing-browser-check.mjs",
+        "liveEvidence": "Owner reports genuine 1440/768/390/320 landing acceptance; prior screenshots present.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering.",
+        "next": "Run test:landing-browser for current grouped nav, sign-in and app entry.",
+        "localEvidence": "Real local Chromium capture and responsive navigation passed, providerCalls=0; consent/locked controls verified"
+      },
+      "phase5": {
+        "id": "AT-01",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "public/landing.html; landing.mjs; server.mjs; scripts/landing-browser-check.mjs; scripts/ui-browser-acceptance.mjs; scripts/browser-fixture.mjs",
+        "tests": "landing.test.mjs; phase4-functional.test.mjs; landing-browser-check.mjs; tests/login-browser-fixture.test.mjs",
+        "liveEvidence": "Owner reports genuine 1440/768/390/320 landing acceptance; prior screenshots present. Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual in-app browser: 320/390/768/1440, 23 visible header links on open, no overflow; all demo stages/three language examples and stale later-stage invalidation passed; no browser errors or AI requests. Owner Windows updated landing receipt PASS; workspace/login failure separate. Actual corrected Windows landing stage passed across four widths with native/mobile navigation, demo, locale and zero API/browser errors. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded local code work.",
+        "required": "None for public local demo; protected hosted route separate.",
+        "next": "Retain this accepted source fingerprint; verify hosted route after owner approval.",
+        "localEvidence": "Real local Chromium capture and responsive navigation passed, providerCalls=0; consent/locked controls verified; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual in-app browser: 320/390/768/1440, 23 visible header links on open, no overflow; all demo stages/three language examples and stale later-stage invalidation passed; no browser errors or AI requests."
+      }
     },
     {
       "id": "AT-02",
@@ -1552,7 +1574,29 @@
       "requirements": "FR-002, SV-01",
       "status": "Partially implemented",
       "evidence": "Actual short English Saaras HTTP 200 and correct transcript, local Chromium WAV/download and capture acceptance; prior realtime fixture/SDK evidence retained; docs/evidence/core-release-resume.md",
-      "blocker": "Embedded Pipecat and LiveKit scoped room/signaling and reviewed multimodal turns implemented; Pipecat/LiveKit SDK and health passed, LiveKit HTTP 401 and disabled; actual RTC host/device/languages, rollback 007 and live quality pending; autonomous duplex not claimed"
+      "blocker": "Embedded Pipecat and LiveKit scoped room/signaling and reviewed multimodal turns implemented; Pipecat/LiveKit SDK and health passed, LiveKit HTTP 401 and disabled; actual RTC host/device/languages, rollback 007 and live quality pending; autonomous duplex not claimed",
+      "phase4": {
+        "id": "AT-02",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "public/app.mjs; public/capture-audio.mjs; api/sarvam.mjs",
+        "tests": "phase4-functional.test.mjs; api.test.mjs; browser-check.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Prior denied microphone and local WAV browser result.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering. Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Test granted/denied/discard/re-arm and actual supported local codecs; approved novel multilingual STT separately.",
+        "localEvidence": "Actual short English Saaras HTTP 200 and correct transcript, local Chromium WAV/download and capture acceptance; prior realtime fixture/SDK evidence retained; docs/evidence/core-release-resume.md"
+      },
+      "phase5": {
+        "id": "AT-02",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "public/app.mjs; public/capture-audio.mjs; api/sarvam.mjs",
+        "tests": "phase4-functional.test.mjs; api.test.mjs; browser-check.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Prior denied microphone and local WAV browser result. Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual invalid WAV rejection, silent PCM WAV admitted/ready, save control enabled, discard, pending permission cancellation and granted recording/discard, local transcript field and disabled live transcription. Previous English live receipt retained; no new transcription call. Corrected Windows capture, local WAV decode/save/discard, denied microphone and typed path passed; earlier actual permission-granted discard and English live transcription retained. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded code gap identified; actual physical codecs and novel languages still need review.",
+        "required": "Consented physical phone/other supported recording formats; Sarvam allowance for novel speech (no repeat English).",
+        "next": "Confirm physical recording/cancel and novel regional speech when authorized.",
+        "localEvidence": "Actual short English Saaras HTTP 200 and correct transcript, local Chromium WAV/download and capture acceptance; prior realtime fixture/SDK evidence retained; docs/evidence/core-release-resume.md; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual invalid WAV rejection, silent PCM WAV admitted/ready, save control enabled, discard, pending permission cancellation and granted recording/discard, local transcript field and disabled live transcription. Previous English live receipt retained; no new transcription call."
+      }
     },
     {
       "id": "AT-03",
@@ -1560,7 +1604,29 @@
       "requirements": "FR-002",
       "status": "Partially implemented",
       "evidence": "Type-first and local bounded WAV fallback; denial path in expanded Chromium harness",
-      "blocker": "Browser startup and actual permission/voice verification"
+      "blocker": "Browser startup and actual permission/voice verification",
+      "phase4": {
+        "id": "AT-03",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "public/app.mjs; public/capture-audio.mjs; api/sarvam.mjs",
+        "tests": "phase4-functional.test.mjs; api.test.mjs; browser-check.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Prior denied microphone and local WAV browser result.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering. Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Test granted/denied/discard/re-arm and actual supported local codecs; approved novel multilingual STT separately.",
+        "localEvidence": "Type-first and local bounded WAV fallback; denial path in expanded Chromium harness"
+      },
+      "phase5": {
+        "id": "AT-03",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "public/app.mjs; public/capture-audio.mjs; api/sarvam.mjs",
+        "tests": "phase4-functional.test.mjs; api.test.mjs; browser-check.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Prior denied microphone and local WAV browser result. Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual malformed WAV rejected before provider, valid WAV admission and cancel/re-arm; previous genuine denied-mic recorded; actual device/other codecs separate. Corrected Windows denied microphone recovery, typed alternative, exact local WAV bytes/download/discard passed; prior actual malformed WAV rejection and cancellation. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded code work; physical codec/device matrix separate.",
+        "required": "No provider credentials for local denial/admission gate. Physical QA separately.",
+        "next": "Retain local malformed/denied/typed/audio regressions; verify physical devices on availability.",
+        "localEvidence": "Type-first and local bounded WAV fallback; denial path in expanded Chromium harness; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual malformed WAV rejected before provider, valid WAV admission and cancel/re-arm; previous genuine denied-mic recorded; actual device/other codecs separate."
+      }
     },
     {
       "id": "AT-04",
@@ -1568,7 +1634,29 @@
       "requirements": "FR-002,009,012; NFR-06,10",
       "status": "Partially implemented",
       "evidence": "Local outage recovery; cloud provider shared quota, stopped switch, preserved workspace",
-      "blocker": "Actual provider and browser error recovery"
+      "blocker": "Actual provider and browser error recovery",
+      "phase4": {
+        "id": "AT-04",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "public/app.mjs; api/sarvam.mjs; cloud/provider.mjs",
+        "tests": "api.test.mjs; cloud.test.mjs; phase3-ui.test.mjs; browser-check.mjs",
+        "liveEvidence": "Prior genuine browser synthetic recovery and actual rejected provider response.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering.",
+        "next": "Test synthetic timeout, 429, quota denial and transcript preservation.",
+        "localEvidence": "Local outage recovery; cloud provider shared quota, stopped switch, preserved workspace"
+      },
+      "phase5": {
+        "id": "AT-04",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "public/app.mjs; api/sarvam.mjs; cloud/provider.mjs; scripts/browser-fixture.mjs",
+        "tests": "api.test.mjs; cloud.test.mjs; phase3-ui.test.mjs; browser-check.mjs; tests/login-browser-fixture.test.mjs",
+        "liveEvidence": "Prior genuine browser synthetic recovery and actual rejected provider response. Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual fixture HTTP synthetic truncated response rejected, valid retry with dependency accepted, third quota request denied; zero external calls. Corrected browser extraction rerun blocked before rendering. Corrected Windows synthetic 390px truncated/schema error, preserved capture, no automatic retry, explicit valid retry, focus/replan passed (two fixture calls, zero paid). Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded local code work; actual novel live failures are not simulated receipts.",
+        "required": "None for bounded synthetic acceptance.",
+        "next": "Keep synthetic timeout/429/quota and review recovery tests without consuming credits.",
+        "localEvidence": "Local outage recovery; cloud provider shared quota, stopped switch, preserved workspace; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-05",
@@ -1576,7 +1664,29 @@
       "requirements": "FR-003",
       "status": "Partially implemented",
       "evidence": "Actual 105B smoke six accuracy checks, 375 tokens; two-task live STT-linked extraction HTTP 200, 419 tokens, schema validated; prior task values not retained; docs/evidence/core-release-resume.md; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed",
-      "blocker": "Hindi/Telugu and code-mixed names/dates/fidelity, real hosted interaction pending"
+      "blocker": "Hindi/Telugu and code-mixed names/dates/fidelity, real hosted interaction pending",
+      "phase4": {
+        "id": "AT-05",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/task-extraction.mjs; api/sarvam.mjs; src/domain.mjs",
+        "tests": "task-extraction.test.mjs; flagship-checkpoint.test.mjs; phase4-functional.test.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Hindi/Telugu/code-mix human review.",
+        "next": "Run distinct new multilingual golden inputs only with approval.",
+        "localEvidence": "Actual 105B smoke six accuracy checks, 375 tokens; two-task live STT-linked extraction HTTP 200, 419 tokens, schema validated; prior task values not retained; docs/evidence/core-release-resume.md; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed"
+      },
+      "phase5": {
+        "id": "AT-05",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/task-extraction.mjs; api/sarvam.mjs; src/domain.mjs",
+        "tests": "task-extraction.test.mjs; flagship-checkpoint.test.mjs; phase4-functional.test.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Hindi/Telugu/code-mix human review.",
+        "next": "Run distinct new multilingual golden inputs only with approval.",
+        "localEvidence": "Actual 105B smoke six accuracy checks, 375 tokens; two-task live STT-linked extraction HTTP 200, 419 tokens, schema validated; prior task values not retained; docs/evidence/core-release-resume.md; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-06",
@@ -1584,7 +1694,29 @@
       "requirements": "FR-003,004",
       "status": "Implemented and verified",
       "evidence": "domain.test.mjs/orchestration.test.mjs: deterministic IST, explicit regional durations, missing duration not scheduled; no assumed appointment",
-      "blocker": ""
+      "blocker": "",
+      "phase4": {
+        "id": "AT-06",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "src/domain.mjs; src/orchestration.mjs; public/app.mjs",
+        "tests": "domain.test.mjs; orchestration.test.mjs; phase4-functional.test.mjs; source-ports.test.mjs",
+        "liveEvidence": "Deterministic local requirements; no external provider needed.",
+        "remainingCode": "None for bounded local gate.",
+        "required": "None for domain tests.",
+        "next": "Retain DAG, explicit duration/deadline, reverse plan and timeline recommendation regressions.",
+        "localEvidence": "domain.test.mjs/orchestration.test.mjs: deterministic IST, explicit regional durations, missing duration not scheduled; no assumed appointment"
+      },
+      "phase5": {
+        "id": "AT-06",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "src/domain.mjs; src/orchestration.mjs; public/app.mjs",
+        "tests": "domain.test.mjs; orchestration.test.mjs; phase4-functional.test.mjs; source-ports.test.mjs",
+        "liveEvidence": "Deterministic local requirements; no external provider needed.",
+        "remainingCode": "None for bounded local gate.",
+        "required": "None for domain tests.",
+        "next": "Retain DAG, explicit duration/deadline, reverse plan and timeline recommendation regressions.",
+        "localEvidence": "domain.test.mjs/orchestration.test.mjs: deterministic IST, explicit regional durations, missing duration not scheduled; no assumed appointment; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-07",
@@ -1592,7 +1724,29 @@
       "requirements": "FR-005",
       "status": "Implemented and verified",
       "evidence": "domain.test.mjs/orchestration.test.mjs: DAG unknown/cycle/readiness, deterministic scheduler, branch/merge layers; goals draft local",
-      "blocker": ""
+      "blocker": "",
+      "phase4": {
+        "id": "AT-07",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "src/domain.mjs; src/orchestration.mjs; public/app.mjs",
+        "tests": "domain.test.mjs; orchestration.test.mjs; phase4-functional.test.mjs; source-ports.test.mjs",
+        "liveEvidence": "Deterministic local requirements; no external provider needed.",
+        "remainingCode": "None for bounded local gate.",
+        "required": "None for domain tests.",
+        "next": "Retain DAG, explicit duration/deadline, reverse plan and timeline recommendation regressions.",
+        "localEvidence": "domain.test.mjs/orchestration.test.mjs: DAG unknown/cycle/readiness, deterministic scheduler, branch/merge layers; goals draft local"
+      },
+      "phase5": {
+        "id": "AT-07",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "src/domain.mjs; src/orchestration.mjs; public/app.mjs",
+        "tests": "domain.test.mjs; orchestration.test.mjs; phase4-functional.test.mjs; source-ports.test.mjs",
+        "liveEvidence": "Deterministic local requirements; no external provider needed.",
+        "remainingCode": "None for bounded local gate.",
+        "required": "None for domain tests.",
+        "next": "Retain DAG, explicit duration/deadline, reverse plan and timeline recommendation regressions.",
+        "localEvidence": "domain.test.mjs/orchestration.test.mjs: DAG unknown/cycle/readiness, deterministic scheduler, branch/merge layers; goals draft local; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-08",
@@ -1600,7 +1754,29 @@
       "requirements": "FR-004",
       "status": "Partially implemented",
       "evidence": "Deterministic scheduling, 100 DAG schedules, Chromium review/replan and synthetic recovery passed; docs/evidence/core-release-resume.md",
-      "blocker": "Real mobile/browser visible unscheduled reasons"
+      "blocker": "Real mobile/browser visible unscheduled reasons",
+      "phase4": {
+        "id": "AT-08",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "src/domain.mjs; src/orchestration.mjs; public/app.mjs; public/review-inputs.mjs",
+        "tests": "domain.test.mjs; phase4-functional.test.mjs; phase3-ui.test.mjs; browser-check.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Earlier synthetic desktop/mobile review/replan passed.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering.",
+        "next": "Run current capture-review-focus-completion-replan plus pause/reload/stale and rejected draft.",
+        "localEvidence": "Deterministic scheduling, 100 DAG schedules, Chromium review/replan and synthetic recovery passed; docs/evidence/core-release-resume.md"
+      },
+      "phase5": {
+        "id": "AT-08",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "src/domain.mjs; src/orchestration.mjs; public/app.mjs; public/review-inputs.mjs",
+        "tests": "domain.test.mjs; phase4-functional.test.mjs; phase3-ui.test.mjs; browser-check.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Earlier synthetic desktop/mobile review/replan passed. Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual dependent 21-minute prerequisite then 30-minute task scheduled sequentially; public sample indicated unscheduled work. Fixed/overflow contracts in local tests. Corrected Windows real browser review, dependency edit, stale candidate invalidation, approved plan and adaptive replan passed; landing schedule demo and existing fixed/backlog corpus retained. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded deterministic code work.",
+        "required": "None for local workflow.",
+        "next": "Retain fixed/backlog/DAG corpus and current browser receipt.",
+        "localEvidence": "Deterministic scheduling, 100 DAG schedules, Chromium review/replan and synthetic recovery passed; docs/evidence/core-release-resume.md; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual dependent 21-minute prerequisite then 30-minute task scheduled sequentially; public sample indicated unscheduled work. Fixed/overflow contracts in local tests."
+      }
     },
     {
       "id": "AT-09",
@@ -1608,7 +1784,29 @@
       "requirements": "FR-006,010",
       "status": "Partially implemented",
       "evidence": "Actual real Chromium desktop/mobile-width review and extraction recovery, keyboard and stale-plan fixtures passed; docs/evidence/core-release-resume.md; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed",
-      "blocker": "Real phone touch and stale approval/edited-plan hosted browser drill"
+      "blocker": "Real phone touch and stale approval/edited-plan hosted browser drill",
+      "phase4": {
+        "id": "AT-09",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "src/domain.mjs; src/orchestration.mjs; public/app.mjs; public/review-inputs.mjs",
+        "tests": "domain.test.mjs; phase4-functional.test.mjs; phase3-ui.test.mjs; browser-check.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Earlier synthetic desktop/mobile review/replan passed.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering.",
+        "next": "Run current capture-review-focus-completion-replan plus pause/reload/stale and rejected draft.",
+        "localEvidence": "Actual real Chromium desktop/mobile-width review and extraction recovery, keyboard and stale-plan fixtures passed; docs/evidence/core-release-resume.md; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed"
+      },
+      "phase5": {
+        "id": "AT-09",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "src/domain.mjs; src/orchestration.mjs; public/app.mjs; public/review-inputs.mjs",
+        "tests": "domain.test.mjs; phase4-functional.test.mjs; phase3-ui.test.mjs; browser-check.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Earlier synthetic desktop/mobile review/replan passed. Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual editable dependency and duration, stale confirm disabled after edit, preview/confirm, source/family/goal review and reject; completed accepted work retained.",
+        "remainingCode": "None for bounded locally verified gate. Physical/hosted or external provider acceptance tracked separately.",
+        "required": "No credentials for tested local workflow; normal Windows full harness and physical/hosted acceptance separate.",
+        "next": "Retain nonbillable regression and complete independent Windows/hosted gates without repeating paid evidence.",
+        "localEvidence": "Actual real Chromium desktop/mobile-width review and extraction recovery, keyboard and stale-plan fixtures passed; docs/evidence/core-release-resume.md; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual editable dependency and duration, stale confirm disabled after edit, preview/confirm, source/family/goal review and reject; completed accepted work retained."
+      }
     },
     {
       "id": "AT-10",
@@ -1616,7 +1814,29 @@
       "requirements": "FR-006,011",
       "status": "Partially implemented",
       "evidence": "Actual Supabase isolation/duplicate/lease and reviewed Notion durable create replay passed; hosted lost-response drill pending; docs/evidence/core-release-resume.md",
-      "blocker": "Hosted lost-response browser drill and actual reviewed external receipt"
+      "blocker": "Hosted lost-response browser drill and actual reviewed external receipt",
+      "phase4": {
+        "id": "AT-10",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "cloud/store.mjs; cloud/handler.mjs; public/cloud-client.mjs; src/domain.mjs",
+        "tests": "cloud.test.mjs; phase3-ui.test.mjs; release-closure.test.mjs; preview-release.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27).",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering. Existing protected hosted runtime/Auth/Supabase; owner defers deployment.",
+        "next": "Local reload/export/import/reset; later authorized hosted lost-response/backup/privacy drill.",
+        "localEvidence": "Actual Supabase isolation/duplicate/lease and reviewed Notion durable create replay passed; hosted lost-response drill pending; docs/evidence/core-release-resume.md"
+      },
+      "phase5": {
+        "id": "AT-10",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "cloud/store.mjs; cloud/handler.mjs; public/cloud-client.mjs; src/domain.mjs",
+        "tests": "cloud.test.mjs; phase3-ui.test.mjs; release-closure.test.mjs; preview-release.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Corrected workspace approval and stale denial passed; prior database/Notion durable replay genuine, hosted lost-response drill pending. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded local code work; hosted lost-response acceptance pending.",
+        "required": "Protected hosted candidate and existing private Supabase after owner authorization.",
+        "next": "Run protected two-user and exact lost-response/replay acceptance after authorized preview.",
+        "localEvidence": "Actual Supabase isolation/duplicate/lease and reviewed Notion durable create replay passed; hosted lost-response drill pending; docs/evidence/core-release-resume.md; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-11",
@@ -1624,7 +1844,29 @@
       "requirements": "FR-007",
       "status": "Partially implemented",
       "evidence": "Actual Chromium focus, completion and replanning, local timing/readiness and reload fixtures passed; docs/evidence/core-release-resume.md; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed",
-      "blocker": "Browser reload/background timing"
+      "blocker": "Browser reload/background timing",
+      "phase4": {
+        "id": "AT-11",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "src/domain.mjs; src/orchestration.mjs; public/app.mjs; public/review-inputs.mjs",
+        "tests": "domain.test.mjs; phase4-functional.test.mjs; phase3-ui.test.mjs; browser-check.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Earlier synthetic desktop/mobile review/replan passed.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering.",
+        "next": "Run current capture-review-focus-completion-replan plus pause/reload/stale and rejected draft.",
+        "localEvidence": "Actual Chromium focus, completion and replanning, local timing/readiness and reload fixtures passed; docs/evidence/core-release-resume.md; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed"
+      },
+      "phase5": {
+        "id": "AT-11",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "src/domain.mjs; src/orchestration.mjs; public/app.mjs; public/review-inputs.mjs",
+        "tests": "domain.test.mjs; phase4-functional.test.mjs; phase3-ui.test.mjs; browser-check.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Earlier synthetic desktop/mobile review/replan passed. Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual focus start and complete then dependent task ready; timer reload/pause/resume scope remains local tests/older evidence. Corrected Windows actual focus, completion, next-action and replan; local timestamp/pause/resume and reload tests and prior English live CLI retained. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded local code work; physical background timing separately unverified.",
+        "required": "None for local; physical device/background timing later.",
+        "next": "Retain focus timing/refresh regressions and perform physical device timing later.",
+        "localEvidence": "Actual Chromium focus, completion and replanning, local timing/readiness and reload fixtures passed; docs/evidence/core-release-resume.md; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual focus start and complete then dependent task ready; timer reload/pause/resume scope remains local tests/older evidence."
+      }
     },
     {
       "id": "AT-12",
@@ -1632,7 +1874,29 @@
       "requirements": "FR-008",
       "status": "Partially implemented",
       "evidence": "Actual Chromium completion and revised plan review passed; checkpoints locally verified; real-device/rejection drill remains; docs/evidence/core-release-resume.md; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed",
-      "blocker": "Real device and rejected-plan diff verification"
+      "blocker": "Real device and rejected-plan diff verification",
+      "phase4": {
+        "id": "AT-12",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "src/domain.mjs; src/orchestration.mjs; public/app.mjs; public/review-inputs.mjs",
+        "tests": "domain.test.mjs; phase4-functional.test.mjs; phase3-ui.test.mjs; browser-check.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Earlier synthetic desktop/mobile review/replan passed.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering.",
+        "next": "Run current capture-review-focus-completion-replan plus pause/reload/stale and rejected draft.",
+        "localEvidence": "Actual Chromium completion and revised plan review passed; checkpoints locally verified; real-device/rejection drill remains; docs/evidence/core-release-resume.md; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed"
+      },
+      "phase5": {
+        "id": "AT-12",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "src/domain.mjs; src/orchestration.mjs; public/app.mjs; public/review-inputs.mjs",
+        "tests": "domain.test.mjs; phase4-functional.test.mjs; phase3-ui.test.mjs; browser-check.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Earlier synthetic desktop/mobile review/replan passed. Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual completion replan with elapsed window denied, next-day window accepted, previous completed work retained; stale warning cleared; no automatic approval. Corrected Windows completion replan including approved next-day window, stale candidate denial, reviewed candidate; prior actual elapsed-window rejection and completion preservation. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded local code work.",
+        "required": "None for local.",
+        "next": "Retain approved-vs-rejected revision, immutable completed/fixed and future-window tests.",
+        "localEvidence": "Actual Chromium completion and revised plan review passed; checkpoints locally verified; real-device/rejection drill remains; docs/evidence/core-release-resume.md; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual completion replan with elapsed window denied, next-day window accepted, previous completed work retained; stale warning cleared; no automatic approval."
+      }
     },
     {
       "id": "AT-13",
@@ -1640,7 +1904,29 @@
       "requirements": "FR-011",
       "status": "Partially implemented",
       "evidence": "Cloud CAS persistence, conflict freeze/export, login/reset scope; cloud.test.mjs",
-      "blocker": "Real DB, browser restore and schema migration"
+      "blocker": "Real DB, browser restore and schema migration",
+      "phase4": {
+        "id": "AT-13",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "cloud/store.mjs; cloud/handler.mjs; public/cloud-client.mjs; src/domain.mjs",
+        "tests": "cloud.test.mjs; phase3-ui.test.mjs; release-closure.test.mjs; preview-release.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27).",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering. Existing protected hosted runtime/Auth/Supabase; owner defers deployment.",
+        "next": "Local reload/export/import/reset; later authorized hosted lost-response/backup/privacy drill.",
+        "localEvidence": "Cloud CAS persistence, conflict freeze/export, login/reset scope; cloud.test.mjs"
+      },
+      "phase5": {
+        "id": "AT-13",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "cloud/store.mjs; cloud/handler.mjs; public/cloud-client.mjs; src/domain.mjs",
+        "tests": "cloud.test.mjs; phase3-ui.test.mjs; release-closure.test.mjs; preview-release.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual source survives reload; JSON export downloaded, memory deletion absent in UI, context clear preserves tasks, synthetic reset succeeded; import roundtrip separate. Corrected browser reload, source persistence, removed memory absent from JSON export; previous clear/reset and malformed import test. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded local code work; full cloud restore/migration acceptance pending.",
+        "required": "Protected hosted candidate/existing Supabase for cloud restore/retention.",
+        "next": "Run authorized synthetic hosted export/import, tenant isolation, scope cleanup and restore checks.",
+        "localEvidence": "Cloud CAS persistence, conflict freeze/export, login/reset scope; cloud.test.mjs; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual source survives reload; JSON export downloaded, memory deletion absent in UI, context clear preserves tasks, synthetic reset succeeded; import roundtrip separate."
+      }
     },
     {
       "id": "AT-14",
@@ -1648,7 +1934,29 @@
       "requirements": "FR-009, SV-03",
       "status": "Partially implemented",
       "evidence": "Bulbul REST WAV fixture, language/voice and playback controls; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed",
-      "blocker": "Genuine English Bulbul WAV and operator listening passed; actual browser playback and stop, multilingual audio, hosted acceptance remain"
+      "blocker": "Genuine English Bulbul WAV and operator listening passed; actual browser playback and stop, multilingual audio, hosted acceptance remain",
+      "phase4": {
+        "id": "AT-14",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/app.mjs; public/workflows.mjs",
+        "tests": "api.test.mjs; core-release.test.mjs; podcast-audio.test.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering.",
+        "next": "Preserve English proof; verify playback/stop and novel language/pace only if approved.",
+        "localEvidence": "Bulbul REST WAV fixture, language/voice and playback controls; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed"
+      },
+      "phase5": {
+        "id": "AT-14",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/app.mjs; public/workflows.mjs",
+        "tests": "api.test.mjs; core-release.test.mjs; podcast-audio.test.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering.",
+        "next": "Preserve English proof; verify playback/stop and novel language/pace only if approved.",
+        "localEvidence": "Bulbul REST WAV fixture, language/voice and playback controls; genuine resumed English CLI flagship with actual 105B and Bulbul, reviewed plan, focus completion and approved replan passed; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-15",
@@ -1656,7 +1964,29 @@
       "requirements": "FR-002,003,009,013",
       "status": "Partially implemented",
       "evidence": "DEV-02 Hindi/Telugu static action, confirmation, realtime and document labels, status/error-code mapping, locale selection, date/currency; explicit script tests",
-      "blocker": "UI literal and shared domain validation inventories, composed goal/memory/recall and common dynamic provider codes covered; upstream content intentionally original; native human/device fidelity pending"
+      "blocker": "UI literal and shared domain validation inventories, composed goal/memory/recall and common dynamic provider codes covered; upstream content intentionally original; native human/device fidelity pending",
+      "phase4": {
+        "id": "AT-15",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "public/i18n.mjs; public/styles.css; public/app.mjs; public/login.mjs",
+        "tests": "rtc-closure.test.mjs; mobile.test.mjs; phase3-ui.test.mjs; ui-browser-acceptance.mjs",
+        "liveEvidence": "Earlier real Chromium desktop and mobile-width native keyboard acceptance; current launch blocked.",
+        "remainingCode": "Human review may identify dynamic wording/device defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering.",
+        "next": "Run six-width acceptance and human native-language and screen-reader/mobile checks.",
+        "localEvidence": "DEV-02 Hindi/Telugu static action, confirmation, realtime and document labels, status/error-code mapping, locale selection, date/currency; explicit script tests"
+      },
+      "phase5": {
+        "id": "AT-15",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "public/i18n.mjs; public/styles.css; public/app.mjs; public/login.mjs; public/login.html; scripts/browser-fixture.mjs",
+        "tests": "rtc-closure.test.mjs; mobile.test.mjs; phase3-ui.test.mjs; ui-browser-acceptance.mjs; tests/login-browser-fixture.test.mjs",
+        "liveEvidence": "Earlier real Chromium desktop and mobile-width native keyboard acceptance; earlier isolated launch blocked. Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual three interface selections, Hindi/Telugu ten route sweeps at 390; multilingual speech/extraction not reverified. Owner Windows failure was login test module 404, not workspace settings. Exact assets and actual handler VM verify Hindi/Telugu/English, session preference, and localized denial. Browser rerun pending. Corrected Windows Hindi/Telugu ten-route sweep, English restoration and login locale change/persist/reload; all UI language assertions passed. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded locale defect observed. Novel speech/translation/code-mix human fidelity not established.",
+        "required": "Original Hindi/Telugu audio, approved remaining Sarvam allowance, human/device review.",
+        "next": "Verify novel regional speech and translation with human names/dates and code-mix golden cases.",
+        "localEvidence": "DEV-02 Hindi/Telugu static action, confirmation, realtime and document labels, status/error-code mapping, locale selection, date/currency; explicit script tests; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual three interface selections, Hindi/Telugu ten route sweeps at 390; multilingual speech/extraction not reverified."
+      }
     },
     {
       "id": "AT-16",
@@ -1664,7 +1994,29 @@
       "requirements": "FR-001,012",
       "status": "Partially implemented",
       "evidence": "Actual desktop/mobile-width Chromium layout, native keyboard focus, WAV download, extraction error recovery and reviewed plan/focus/replan; synthetic provider separate from live CLI; docs/evidence/core-release-resume.md",
-      "blocker": "Real Android/iOS touch, granted microphone/audio and hosted HTTPS/error/loading acceptance"
+      "blocker": "Real Android/iOS touch, granted microphone/audio and hosted HTTPS/error/loading acceptance",
+      "phase4": {
+        "id": "AT-16",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "public/i18n.mjs; public/styles.css; public/app.mjs; public/login.mjs",
+        "tests": "rtc-closure.test.mjs; mobile.test.mjs; phase3-ui.test.mjs; ui-browser-acceptance.mjs",
+        "liveEvidence": "Earlier real Chromium desktop and mobile-width native keyboard acceptance; current launch blocked.",
+        "remainingCode": "Human review may identify dynamic wording/device defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering.",
+        "next": "Run six-width acceptance and human native-language and screen-reader/mobile checks.",
+        "localEvidence": "Actual desktop/mobile-width Chromium layout, native keyboard focus, WAV download, extraction error recovery and reviewed plan/focus/replan; synthetic provider separate from live CLI; docs/evidence/core-release-resume.md"
+      },
+      "phase5": {
+        "id": "AT-16",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "public/i18n.mjs; public/styles.css; public/app.mjs; public/login.mjs; scripts/browser-check.mjs; public/login.html; scripts/browser-fixture.mjs",
+        "tests": "rtc-closure.test.mjs; mobile.test.mjs; phase3-ui.test.mjs; ui-browser-acceptance.mjs; tests/login-browser-fixture.test.mjs",
+        "liveEvidence": "Earlier real Chromium desktop and mobile-width native keyboard acceptance; earlier isolated launch blocked. Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual in-app 60 route layout checks across six widths, 50 mobile touch target checks, native Escape focus restored and 20 Hindi/Telugu route checks; zero reported console errors. Windows CDP/login-fixture/synthetic extraction final suite and physical accessibility separate. Login fixture now serves the exact actual module and uses bounded readiness; controls disabled until initialization. Corrected browser rerun blocked before rendering. Corrected Windows all six workspace widths and all ten workspaces, native Escape/keyboard/focus, 43px touch target gate, no runtime exceptions, login and recovery passed. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No further browser code gap identified. Physical screen readers, touch hardware and PWA installation separate NFR evidence.",
+        "required": "None for accepted Chromium. Physical-accessibility device QA separate.",
+        "next": "Preserve exact browser gate; physically test when hardware/assistive environment available.",
+        "localEvidence": "Actual desktop/mobile-width Chromium layout, native keyboard focus, WAV download, extraction error recovery and reviewed plan/focus/replan; synthetic provider separate from live CLI; docs/evidence/core-release-resume.md; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual in-app 60 route layout checks across six widths, 50 mobile touch target checks, native Escape focus restored and 20 Hindi/Telugu route checks; zero reported console errors. Windows CDP/login-fixture/synthetic extraction final suite and physical accessibility separate."
+      }
     },
     {
       "id": "AT-17",
@@ -1672,7 +2024,29 @@
       "requirements": "FR-013, SV-04",
       "status": "Implemented but awaiting live verification",
       "evidence": "Text translation plus documented transliteration and language identification; original/generated/reviewed version stored explicitly and deleted on privacy reset",
-      "blocker": "Human-reviewed multilingual accuracy and genuine responses"
+      "blocker": "Human-reviewed multilingual accuracy and genuine responses",
+      "phase4": {
+        "id": "AT-17",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/app.mjs; public/workflows.mjs",
+        "tests": "api.test.mjs; development.test.mjs; intelligence.test.mjs",
+        "liveEvidence": "No genuine Translate/LID/transliteration response.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Review distinct Mayura and Sarvam Translate, LID/transliteration as consent permits.",
+        "localEvidence": "Text translation plus documented transliteration and language identification; original/generated/reviewed version stored explicitly and deleted on privacy reset"
+      },
+      "phase5": {
+        "id": "AT-17",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/app.mjs; public/workflows.mjs",
+        "tests": "api.test.mjs; development.test.mjs; intelligence.test.mjs",
+        "liveEvidence": "No genuine Translate/LID/transliteration response.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Review distinct Mayura and Sarvam Translate, LID/transliteration as consent permits.",
+        "localEvidence": "Text translation plus documented transliteration and language identification; original/generated/reviewed version stored explicitly and deleted on privacy reset; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-18",
@@ -1680,7 +2054,29 @@
       "requirements": "FR-022, SV-08",
       "status": "Implemented but awaiting live verification",
       "evidence": "Dictate raw/cleaned fixture; no send route",
-      "blocker": "Actual consented speech, browser review"
+      "blocker": "Actual consented speech, browser review",
+      "phase4": {
+        "id": "AT-18",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/app.mjs",
+        "tests": "api.test.mjs; phase4-functional.test.mjs",
+        "liveEvidence": "No actual Dictate response.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Approve one short correction note; compare raw/cleaned, no send.",
+        "localEvidence": "Dictate raw/cleaned fixture; no send route"
+      },
+      "phase5": {
+        "id": "AT-18",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/app.mjs",
+        "tests": "api.test.mjs; phase4-functional.test.mjs",
+        "liveEvidence": "No actual Dictate response.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Approve one short correction note; compare raw/cleaned, no send.",
+        "localEvidence": "Dictate raw/cleaned fixture; no send route; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-19",
@@ -1688,7 +2084,29 @@
       "requirements": "FR-021, SV-06",
       "status": "Partially implemented",
       "evidence": "Prism confidence/abstention fixture; no auto action",
-      "blocker": "Entitlement, labeled human evaluation"
+      "blocker": "Entitlement, labeled human evaluation",
+      "phase4": {
+        "id": "AT-19",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/app.mjs; src/orchestration.mjs",
+        "tests": "api.test.mjs; development.test.mjs",
+        "liveEvidence": "No actual Prism result.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Confirm availability and run labeled intent/abstention evaluation.",
+        "localEvidence": "Prism confidence/abstention fixture; no auto action"
+      },
+      "phase5": {
+        "id": "AT-19",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/app.mjs; src/orchestration.mjs",
+        "tests": "api.test.mjs; development.test.mjs",
+        "liveEvidence": "No actual Prism result.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Confirm availability and run labeled intent/abstention evaluation.",
+        "localEvidence": "Prism confidence/abstention fixture; no auto action; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-20",
@@ -1696,7 +2114,29 @@
       "requirements": "FR-014, SV-05",
       "status": "Implemented but awaiting live verification",
       "evidence": "DEV-03 admitted PNG/JPEG/TIFF/static PDF and canonical PNG/JPEG page ZIP (max 5 pages/1 MB); reading-order/bbox map and safe inert tables; ZIP/provider fixtures",
-      "blocker": "Live actual per-format OCR/page evidence; trusted offline PDFium/LibreOffice conversion and real Pillow TIFF path; actual native two-page PDFium rendering and unittest passed; optional LibreOffice unverified; no raw DOCX"
+      "blocker": "Live actual per-format OCR/page evidence; trusted offline PDFium/LibreOffice conversion and real Pillow TIFF path; actual native two-page PDFium rendering and unittest passed; optional LibreOffice unverified; no raw DOCX",
+      "phase4": {
+        "id": "AT-20",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; src/pdf-admission.mjs; src/image-admission.mjs; src/page-zip.mjs; public/document-preview.mjs; integrations/prepare_document.py",
+        "tests": "pdf.test.mjs; document-mutations.test.mjs; closure.test.mjs",
+        "liveEvidence": "Genuine PDFium two-page render and Pillow runtime evidence; no actual OCR job.",
+        "remainingCode": "Raw arbitrary/complex Office/PDF excluded; trusted offline conversion only.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Optional LibreOffice for DOCX; owner PDFium runtime installed.",
+        "next": "Verify one admitted synthetic assignment/receipt OCR/page/table and review action, format errors/cancel.",
+        "localEvidence": "DEV-03 admitted PNG/JPEG/TIFF/static PDF and canonical PNG/JPEG page ZIP (max 5 pages/1 MB); reading-order/bbox map and safe inert tables; ZIP/provider fixtures"
+      },
+      "phase5": {
+        "id": "AT-20",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; src/pdf-admission.mjs; src/image-admission.mjs; src/page-zip.mjs; public/document-preview.mjs; integrations/prepare_document.py",
+        "tests": "pdf.test.mjs; document-mutations.test.mjs; closure.test.mjs",
+        "liveEvidence": "Genuine PDFium two-page render and Pillow runtime evidence; no actual OCR job.",
+        "remainingCode": "Raw arbitrary/complex Office/PDF excluded; trusted offline conversion only.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Optional LibreOffice for DOCX; owner PDFium runtime installed.",
+        "next": "Verify one admitted synthetic assignment/receipt OCR/page/table and review action, format errors/cancel.",
+        "localEvidence": "DEV-03 admitted PNG/JPEG/TIFF/static PDF and canonical PNG/JPEG page ZIP (max 5 pages/1 MB); reading-order/bbox map and safe inert tables; ZIP/provider fixtures; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-21",
@@ -1704,7 +2144,29 @@
       "requirements": "FR-014,015",
       "status": "Partially implemented",
       "evidence": "DEV-03 structural admission, bounded image/page pixels, no JPEG metadata/TIFF overlap, PDF constraints, ZIP CRC/location/metadata/pixel restrictions and 500+ deterministic malformed PDF/ZIP mutation checks",
-      "blocker": "Native PDFium render/test passed; independent file security review and optional LibreOffice remain; raw arbitrary PDF/Office not accepted"
+      "blocker": "Native PDFium render/test passed; independent file security review and optional LibreOffice remain; raw arbitrary PDF/Office not accepted",
+      "phase4": {
+        "id": "AT-21",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; src/pdf-admission.mjs; src/image-admission.mjs; src/page-zip.mjs; public/document-preview.mjs; integrations/prepare_document.py",
+        "tests": "pdf.test.mjs; document-mutations.test.mjs; closure.test.mjs",
+        "liveEvidence": "Genuine PDFium two-page render and Pillow runtime evidence; no actual OCR job.",
+        "remainingCode": "Raw arbitrary/complex Office/PDF excluded; trusted offline conversion only.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Optional LibreOffice for DOCX; owner PDFium runtime installed.",
+        "next": "Verify one admitted synthetic assignment/receipt OCR/page/table and review action, format errors/cancel.",
+        "localEvidence": "DEV-03 structural admission, bounded image/page pixels, no JPEG metadata/TIFF overlap, PDF constraints, ZIP CRC/location/metadata/pixel restrictions and 500+ deterministic malformed PDF/ZIP mutation checks"
+      },
+      "phase5": {
+        "id": "AT-21",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; src/pdf-admission.mjs; src/image-admission.mjs; src/page-zip.mjs; public/document-preview.mjs; integrations/prepare_document.py",
+        "tests": "pdf.test.mjs; document-mutations.test.mjs; closure.test.mjs",
+        "liveEvidence": "Genuine PDFium two-page render and Pillow runtime evidence; no actual OCR job.",
+        "remainingCode": "Raw arbitrary/complex Office/PDF excluded; trusted offline conversion only.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Optional LibreOffice for DOCX; owner PDFium runtime installed.",
+        "next": "Verify one admitted synthetic assignment/receipt OCR/page/table and review action, format errors/cancel.",
+        "localEvidence": "DEV-03 structural admission, bounded image/page pixels, no JPEG metadata/TIFF overlap, PDF constraints, ZIP CRC/location/metadata/pixel restrictions and 500+ deterministic malformed PDF/ZIP mutation checks; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-22",
@@ -1712,7 +2174,29 @@
       "requirements": "FR-015",
       "status": "Partially implemented",
       "evidence": "Exact retrieval/abstention/deletion, RAGFlow scope fixture, private source references",
-      "blocker": "Actual remote retrieval/deletion and browser"
+      "blocker": "Actual remote retrieval/deletion and browser",
+      "phase4": {
+        "id": "AT-22",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "src/intelligence.mjs; public/workflows.mjs; public/app.mjs; api/ragflow.mjs",
+        "tests": "intelligence.test.mjs; closure.test.mjs; orchestration.test.mjs",
+        "liveEvidence": "Local extraction/citations and deletion tests; no actual RAGFlow service.",
+        "remainingCode": "External PDF page locator only with verified local mapping.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Dedicated RAGFlow dataset if enabled.",
+        "next": "Check local relevance/abstention/delete; optional remote dataset later.",
+        "localEvidence": "Exact retrieval/abstention/deletion, RAGFlow scope fixture, private source references"
+      },
+      "phase5": {
+        "id": "AT-22",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "src/intelligence.mjs; public/workflows.mjs; public/app.mjs; api/ragflow.mjs",
+        "tests": "intelligence.test.mjs; closure.test.mjs; orchestration.test.mjs",
+        "liveEvidence": "Local extraction/citations and deletion tests; no actual RAGFlow service.",
+        "remainingCode": "External PDF page locator only with verified local mapping.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Dedicated RAGFlow dataset if enabled.",
+        "next": "Check local relevance/abstention/delete; optional remote dataset later.",
+        "localEvidence": "Exact retrieval/abstention/deletion, RAGFlow scope fixture, private source references; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-23",
@@ -1720,7 +2204,29 @@
       "requirements": "FR-016",
       "status": "Implemented but awaiting live verification",
       "evidence": "Grounded semantic assessment 105B adapter and exact reference/response quote guards; explicit apply, local rubric fallback",
-      "blocker": "Actual semantic assessment, human rubric and browser review; external Tutor Starter not adopted"
+      "blocker": "Actual semantic assessment, human rubric and browser review; external Tutor Starter not adopted",
+      "phase4": {
+        "id": "AT-23",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "src/intelligence.mjs; public/workflows.mjs; src/orchestration.mjs",
+        "tests": "intelligence.test.mjs; phase4-functional.test.mjs; orchestration.test.mjs",
+        "liveEvidence": "No actual semantic tutor result; Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27).",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Human rubric/browser.",
+        "next": "Build/replay practice; exact reference/answer review, adaptive recall, memory edit/delete.",
+        "localEvidence": "Grounded semantic assessment 105B adapter and exact reference/response quote guards; explicit apply, local rubric fallback"
+      },
+      "phase5": {
+        "id": "AT-23",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "src/intelligence.mjs; public/workflows.mjs; src/orchestration.mjs",
+        "tests": "intelligence.test.mjs; phase4-functional.test.mjs; orchestration.test.mjs",
+        "liveEvidence": "No actual semantic tutor result; Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). Actual source practice and one exact-answer keyword assessment 100%, next recall date advanced two days. No claim of semantic live assessment.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Human rubric/browser.",
+        "next": "Build/replay practice; exact reference/answer review, adaptive recall, memory edit/delete.",
+        "localEvidence": "Grounded semantic assessment 105B adapter and exact reference/response quote guards; explicit apply, local rubric fallback; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual source practice and one exact-answer keyword assessment 100%, next recall date advanced two days. No claim of semantic live assessment."
+      }
     },
     {
       "id": "AT-24",
@@ -1728,7 +2234,29 @@
       "requirements": "FR-019",
       "status": "Partially implemented",
       "evidence": "Memory preference edit/delete and tenant-scoped durable workspace contract fixtures",
-      "blocker": "Actual DB persistence, browser and retention verification"
+      "blocker": "Actual DB persistence, browser and retention verification",
+      "phase4": {
+        "id": "AT-24",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "src/intelligence.mjs; public/workflows.mjs; src/orchestration.mjs",
+        "tests": "intelligence.test.mjs; phase4-functional.test.mjs; orchestration.test.mjs",
+        "liveEvidence": "No actual semantic tutor result; Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27).",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Human rubric/browser.",
+        "next": "Build/replay practice; exact reference/answer review, adaptive recall, memory edit/delete.",
+        "localEvidence": "Memory preference edit/delete and tenant-scoped durable workspace contract fixtures"
+      },
+      "phase5": {
+        "id": "AT-24",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "src/intelligence.mjs; public/workflows.mjs; src/orchestration.mjs",
+        "tests": "intelligence.test.mjs; phase4-functional.test.mjs; orchestration.test.mjs",
+        "liveEvidence": "No actual semantic tutor result; Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27).",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Human rubric/browser.",
+        "next": "Build/replay practice; exact reference/answer review, adaptive recall, memory edit/delete.",
+        "localEvidence": "Memory preference edit/delete and tenant-scoped durable workspace contract fixtures; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-25",
@@ -1736,7 +2264,29 @@
       "requirements": "FR-023",
       "status": "Implemented but awaiting live verification",
       "evidence": "DEV-04 cookbook dialogue/preset/WAV component ports; 105B reviewed quote-bound script then explicit Bulbul segments; source-linked recall",
-      "blocker": "Actual model/voice entitlements, audio listening and learning recall; no automatic Inngest/storage"
+      "blocker": "Actual model/voice entitlements, audio listening and learning recall; no automatic Inngest/storage",
+      "phase4": {
+        "id": "AT-25",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "public/workflows.mjs; src/podcast-audio.mjs; src/intelligence.mjs",
+        "tests": "podcast-audio.test.mjs; intelligence.test.mjs; source-ports.test.mjs",
+        "liveEvidence": "Official cookbook source port and WAV fixtures; no live source podcast.",
+        "remainingCode": "Full background service/storage not adopted; bounded reviewed path exists.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Review two source turns, individually approve segments, listen and queue recall.",
+        "localEvidence": "DEV-04 cookbook dialogue/preset/WAV component ports; 105B reviewed quote-bound script then explicit Bulbul segments; source-linked recall"
+      },
+      "phase5": {
+        "id": "AT-25",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "public/workflows.mjs; src/podcast-audio.mjs; src/intelligence.mjs",
+        "tests": "podcast-audio.test.mjs; intelligence.test.mjs; source-ports.test.mjs",
+        "liveEvidence": "Official cookbook source port and WAV fixtures; no live source podcast.",
+        "remainingCode": "Full background service/storage not adopted; bounded reviewed path exists.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Review two source turns, individually approve segments, listen and queue recall.",
+        "localEvidence": "DEV-04 cookbook dialogue/preset/WAV component ports; 105B reviewed quote-bound script then explicit Bulbul segments; source-linked recall; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-26",
@@ -1744,7 +2294,29 @@
       "requirements": "FR-017",
       "status": "Implemented but awaiting live verification",
       "evidence": "Local reminder, editable translated draft, task inbox; Translate fixture",
-      "blocker": "Live language fidelity, recipient review browser; not external FamilyBridge"
+      "blocker": "Live language fidelity, recipient review browser; not external FamilyBridge",
+      "phase4": {
+        "id": "AT-26",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "public/workflows.mjs; src/orchestration.mjs; cloud/family.mjs",
+        "tests": "intelligence.test.mjs; orchestration.test.mjs; cloud.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). No genuine multilingual draft.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Authorized two identities for hosted test.",
+        "next": "Review alias, language/edits/recipient, share/revoke separately; no external message.",
+        "localEvidence": "Local reminder, editable translated draft, task inbox; Translate fixture"
+      },
+      "phase5": {
+        "id": "AT-26",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "public/workflows.mjs; src/orchestration.mjs; cloud/family.mjs",
+        "tests": "intelligence.test.mjs; orchestration.test.mjs; cloud.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). No genuine multilingual draft.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Authorized two identities for hosted test.",
+        "next": "Review alias, language/edits/recipient, share/revoke separately; no external message.",
+        "localEvidence": "Local reminder, editable translated draft, task inbox; Translate fixture; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-27",
@@ -1752,7 +2324,29 @@
       "requirements": "FR-017,019",
       "status": "Partially implemented",
       "evidence": "Saved draft revisions with original and user-reviewed text, decline/revise, no delivery; source-change guard and privacy deletion",
-      "blocker": "Real browser and recipient/wording test"
+      "blocker": "Real browser and recipient/wording test",
+      "phase4": {
+        "id": "AT-27",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "public/workflows.mjs; src/orchestration.mjs; cloud/family.mjs",
+        "tests": "intelligence.test.mjs; orchestration.test.mjs; cloud.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). No genuine multilingual draft.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Authorized two identities for hosted test.",
+        "next": "Review alias, language/edits/recipient, share/revoke separately; no external message.",
+        "localEvidence": "Saved draft revisions with original and user-reviewed text, decline/revise, no delivery; source-change guard and privacy deletion"
+      },
+      "phase5": {
+        "id": "AT-27",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "public/workflows.mjs; src/orchestration.mjs; cloud/family.mjs",
+        "tests": "intelligence.test.mjs; orchestration.test.mjs; cloud.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). No genuine multilingual draft.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Authorized two identities for hosted test.",
+        "next": "Review alias, language/edits/recipient, share/revoke separately; no external message.",
+        "localEvidence": "Saved draft revisions with original and user-reviewed text, decline/revise, no delivery; source-change guard and privacy deletion; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-28",
@@ -1760,7 +2354,29 @@
       "requirements": "FR-018",
       "status": "Partially implemented",
       "evidence": "Integer paise, monthly limits, expense correction and follow-up tests",
-      "blocker": "Exact confirmed sequence in browser"
+      "blocker": "Exact confirmed sequence in browser",
+      "phase4": {
+        "id": "AT-28",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "src/intelligence.mjs; public/app.mjs; public/workflows.mjs",
+        "tests": "domain.test.mjs; intelligence.test.mjs; phase4-functional.test.mjs",
+        "liveEvidence": "Exact paise fixtures; no live OCR.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering. Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. only for OCR/narration.",
+        "next": "Synthetic INR 500/200, correction/reversal/duplicate, limits and weekly summary; no funds moved.",
+        "localEvidence": "Integer paise, monthly limits, expense correction and follow-up tests"
+      },
+      "phase5": {
+        "id": "AT-28",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "src/intelligence.mjs; public/app.mjs; public/workflows.mjs",
+        "tests": "domain.test.mjs; intelligence.test.mjs; phase4-functional.test.mjs",
+        "liveEvidence": "Exact paise fixtures; no live OCR. Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual INR 50.25 expense confirmation, INR 100 limit and INR 49.75 remaining, no payments; requested 500+200 scenario remains domain tests. Corrected Windows real budget workflow expense confirmation, limit/remaining and prior exact paise corpus including 500+200; no funds moved. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded local ledger code work.",
+        "required": "None for local entry/limit. OCR/Actual separate.",
+        "next": "Retain exact integer arithmetic/confirmation/correction regressions.",
+        "localEvidence": "Integer paise, monthly limits, expense correction and follow-up tests; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual INR 50.25 expense confirmation, INR 100 limit and INR 49.75 remaining, no payments; requested 500+200 scenario remains domain tests."
+      }
     },
     {
       "id": "AT-29",
@@ -1768,7 +2384,29 @@
       "requirements": "FR-018",
       "status": "Partially implemented",
       "evidence": "Reviewed source receipt draft only for unambiguous explicit INR totals; cites exact page/line, editable amount/category and explicit existing confirmation; fixture regression",
-      "blocker": "Actual Document AI OCR and real browser correction/reversal sequence"
+      "blocker": "Actual Document AI OCR and real browser correction/reversal sequence",
+      "phase4": {
+        "id": "AT-29",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "src/intelligence.mjs; public/app.mjs; public/workflows.mjs",
+        "tests": "domain.test.mjs; intelligence.test.mjs; phase4-functional.test.mjs",
+        "liveEvidence": "Exact paise fixtures; no live OCR.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering. Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. only for OCR/narration.",
+        "next": "Synthetic INR 500/200, correction/reversal/duplicate, limits and weekly summary; no funds moved.",
+        "localEvidence": "Reviewed source receipt draft only for unambiguous explicit INR totals; cites exact page/line, editable amount/category and explicit existing confirmation; fixture regression"
+      },
+      "phase5": {
+        "id": "AT-29",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "src/intelligence.mjs; public/app.mjs; public/workflows.mjs",
+        "tests": "domain.test.mjs; intelligence.test.mjs; phase4-functional.test.mjs",
+        "liveEvidence": "Exact paise fixtures; no live OCR. Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Corrected Windows reviewed expense flow; actual receipt OCR via Document AI not newly exercised. Existing exact source amount and editable correction/receipt tests pass. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded code defect identified for admitted reviewed receipt; arbitrary format excluded.",
+        "required": "Document AI ordinary access, approved allowance and original synthetic receipt for genuine OCR.",
+        "next": "Verify a novel OCR receipt and human correction before confirming ledger.",
+        "localEvidence": "Reviewed source receipt draft only for unambiguous explicit INR totals; cites exact page/line, editable amount/category and explicit existing confirmation; fixture regression; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-30",
@@ -1776,7 +2414,29 @@
       "requirements": "EXT-06",
       "status": "Implemented but awaiting live verification",
       "evidence": "DEV-06 official SDK account/category/payee mapping and read-only monthly transaction review, stable identity/duplicate and split handling, signed worker fixture",
-      "blocker": "Actual SDK/install/account/worker host and source reconciliation; selected expense imports only"
+      "blocker": "Actual SDK/install/account/worker host and source reconciliation; selected expense imports only",
+      "phase4": {
+        "id": "AT-30",
+        "status": "EXTERNAL RUNTIME REQUIRED",
+        "implementation": "api/actual-budget.mjs; api/actual-worker.mjs; services; cloud/actual-service-client.mjs",
+        "tests": "actual-service.test.mjs; intelligence.test.mjs; closure.test.mjs",
+        "liveEvidence": "No actual SDK account reconciliation.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Compatible Actual SDK/runtime and dedicated synthetic INR budget/account; hosted signed worker if required.",
+        "next": "Read scoped transactions; compare paise, approve selected import and CSV.",
+        "localEvidence": "DEV-06 official SDK account/category/payee mapping and read-only monthly transaction review, stable identity/duplicate and split handling, signed worker fixture"
+      },
+      "phase5": {
+        "id": "AT-30",
+        "status": "EXTERNAL RUNTIME REQUIRED",
+        "implementation": "api/actual-budget.mjs; api/actual-worker.mjs; services; cloud/actual-service-client.mjs",
+        "tests": "actual-service.test.mjs; intelligence.test.mjs; closure.test.mjs",
+        "liveEvidence": "No actual SDK account reconciliation.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Compatible Actual SDK/runtime and dedicated synthetic INR budget/account; hosted signed worker if required.",
+        "next": "Read scoped transactions; compare paise, approve selected import and CSV.",
+        "localEvidence": "DEV-06 official SDK account/category/payee mapping and read-only monthly transaction review, stable identity/duplicate and split handling, signed worker fixture; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-31",
@@ -1784,7 +2444,29 @@
       "requirements": "FR-020",
       "status": "Partially implemented",
       "evidence": "Actual authenticated Notion reviewed create, scoped read, durable replay (duplicate prevention), update, incoming reconciliation and exact synthetic cleanup passed; docs/evidence/core-release-resume.md",
-      "blocker": "Notion connected acceptance verified; Google Calendar deferred, hosted browser and local .ics end-to-end acceptance remain; no continuous synchronization"
+      "blocker": "Notion connected acceptance verified; Google Calendar deferred, hosted browser and local .ics end-to-end acceptance remain; no continuous synchronization",
+      "phase4": {
+        "id": "AT-31",
+        "status": "CREDENTIALS REQUIRED",
+        "implementation": "api/connectors.mjs; api/calendar-auth.mjs; scripts/calendar-oauth-setup.mjs; cloud/connectors.mjs; public/workflows.mjs",
+        "tests": "core-release.test.mjs; phase4-functional.test.mjs; development.test.mjs",
+        "liveEvidence": "Actual Notion reviewed create/read/replay/update/reconciliation/exact cleanup PASS (2026-12-27). Calendar not connected.",
+        "remainingCode": "Desktop PKCE OAuth added; background sync/delete intentionally excluded.",
+        "required": "Google Calendar API, desktop OAuth client ID/secret, dedicated Calendar ID and blank refresh-token assignment.",
+        "next": "Run npm run calendar:authorize -- --confirm-calendar-oauth privately; review connector reads/create/PATCH only if separately approved.",
+        "localEvidence": "Actual authenticated Notion reviewed create, scoped read, durable replay (duplicate prevention), update, incoming reconciliation and exact synthetic cleanup passed; docs/evidence/core-release-resume.md"
+      },
+      "phase5": {
+        "id": "AT-31",
+        "status": "CREDENTIALS REQUIRED",
+        "implementation": "api/connectors.mjs; api/calendar-auth.mjs; scripts/calendar-oauth-setup.mjs; cloud/connectors.mjs; public/workflows.mjs",
+        "tests": "core-release.test.mjs; phase4-functional.test.mjs; development.test.mjs",
+        "liveEvidence": "Actual Notion reviewed create/read/replay/update/reconciliation/exact cleanup PASS (2026-12-27). Calendar not connected.",
+        "remainingCode": "Desktop PKCE OAuth added; background sync/delete intentionally excluded.",
+        "required": "Google Calendar API, desktop OAuth client ID/secret, dedicated Calendar ID and blank refresh-token assignment.",
+        "next": "Run npm run calendar:authorize -- --confirm-calendar-oauth privately; review connector reads/create/PATCH only if separately approved.",
+        "localEvidence": "Actual authenticated Notion reviewed create, scoped read, durable replay (duplicate prevention), update, incoming reconciliation and exact synthetic cleanup passed; docs/evidence/core-release-resume.md; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-32",
@@ -1792,7 +2474,29 @@
       "requirements": "FR-028",
       "status": "Implemented but awaiting live verification",
       "evidence": "DEV-08 accepted task-only recipient-scoped hosted sharing, explicit preview, expiry, revoke and inbox import; migrations 004/005 and scope fixture",
-      "blocker": "Owner-operated normal Windows activation report: genuine Supabase two-account auth, recipient revocation, persistence/isolation and exact cleanup passed; hosted browser acceptance remains; imported copies cannot be recalled"
+      "blocker": "Owner-operated normal Windows activation report: genuine Supabase two-account auth, recipient revocation, persistence/isolation and exact cleanup passed; hosted browser acceptance remains; imported copies cannot be recalled",
+      "phase4": {
+        "id": "AT-32",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "cloud/family.mjs; public/workflows.mjs; deployment/supabase",
+        "tests": "cloud.test.mjs; preview-release.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27).",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Existing protected hosted runtime/Auth/Supabase; owner defers deployment.",
+        "next": "Verify two protected authenticated browsers when owner releases hold.",
+        "localEvidence": "DEV-08 accepted task-only recipient-scoped hosted sharing, explicit preview, expiry, revoke and inbox import; migrations 004/005 and scope fixture"
+      },
+      "phase5": {
+        "id": "AT-32",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "cloud/family.mjs; public/workflows.mjs; deployment/supabase",
+        "tests": "cloud.test.mjs; preview-release.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). Actual family reminder proposal and rejection; no messaging/share dispatch. Previous genuine scoped hosted-schema receipt preserved; protected hosted browser not tested. Corrected Windows family review/reject passed; prior scoped DB family revoke retained. Hosted recipient/browser route separate. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded local code gap; no public collaboration claim.",
+        "required": "Protected actual hosted authorized two members; owner approves.",
+        "next": "Verify isolated hosted recipient import/revocation.",
+        "localEvidence": "DEV-08 accepted task-only recipient-scoped hosted sharing, explicit preview, expiry, revoke and inbox import; migrations 004/005 and scope fixture; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual family reminder proposal and rejection; no messaging/share dispatch. Previous genuine scoped hosted-schema receipt preserved; protected hosted browser not tested."
+      }
     },
     {
       "id": "AT-33",
@@ -1800,7 +2504,29 @@
       "requirements": "FR-025,EXT-02/08",
       "status": "Partially implemented",
       "evidence": "DEV-01 shared realtime SDK adapter, Pipecat/LiveKit capture/cancel, owner-scoped hosted session and durable atomic quota; fixture tests",
-      "blocker": "Both embedded browser clients and signed gateway contracts; actual SDK/worker health and Supabase database checks passed; LiveKit actual 401 disabled, live media/RTC pending"
+      "blocker": "Both embedded browser clients and signed gateway contracts; actual SDK/worker health and Supabase database checks passed; LiveKit actual 401 disabled, live media/RTC pending",
+      "phase4": {
+        "id": "AT-33",
+        "status": "EXTERNAL RUNTIME REQUIRED",
+        "implementation": "integrations/pipecat_webrtc.py; integrations/livekit_gateway.py; public/rtc-client.mjs; public/livekit-client.mjs; cloud/rtc.mjs; cloud/livekit.mjs",
+        "tests": "rtc-closure.test.mjs; livekit-conversation.test.mjs; integrations/test_rtc_gateway.py; integrations/test_livekit_gateway.py",
+        "liveEvidence": "Actual Pipecat and LiveKit pinned SDK/resolver/worker health and unsigned denial PASS; LiveKit HTTP 401, no room/session.",
+        "remainingCode": "No autonomous duplex/tool execution; bounded reviewed path.",
+        "required": "Entitled Saaras realtime, reachable worker, ICE/TURN; corrected matching LiveKit credentials.",
+        "next": "Use installed SDKs; read-only credential verification then separately budgeted media session per transport.",
+        "localEvidence": "DEV-01 shared realtime SDK adapter, Pipecat/LiveKit capture/cancel, owner-scoped hosted session and durable atomic quota; fixture tests"
+      },
+      "phase5": {
+        "id": "AT-33",
+        "status": "EXTERNAL RUNTIME REQUIRED",
+        "implementation": "integrations/pipecat_webrtc.py; integrations/livekit_gateway.py; public/rtc-client.mjs; public/livekit-client.mjs; cloud/rtc.mjs; cloud/livekit.mjs",
+        "tests": "rtc-closure.test.mjs; livekit-conversation.test.mjs; integrations/test_rtc_gateway.py; integrations/test_livekit_gateway.py",
+        "liveEvidence": "Actual Pipecat and LiveKit pinned SDK/resolver/worker health and unsigned denial PASS; LiveKit HTTP 401, no room/session.",
+        "remainingCode": "No autonomous duplex/tool execution; bounded reviewed path.",
+        "required": "Entitled Saaras realtime, reachable worker, ICE/TURN; corrected matching LiveKit credentials.",
+        "next": "Use installed SDKs; read-only credential verification then separately budgeted media session per transport.",
+        "localEvidence": "DEV-01 shared realtime SDK adapter, Pipecat/LiveKit capture/cancel, owner-scoped hosted session and durable atomic quota; fixture tests; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-34",
@@ -1808,7 +2534,29 @@
       "requirements": "FR-025",
       "status": "Partially implemented",
       "evidence": "DEV-01 partial/final event fixture, session.end required, preconnect cancel and connection loss terminate without final; worker heartbeat revocation and proof; typed fallback and review",
-      "blocker": "Browser interruption/cancellation fixtures; real media, supported host/device, and hosted DB/worker workflow"
+      "blocker": "Browser interruption/cancellation fixtures; real media, supported host/device, and hosted DB/worker workflow",
+      "phase4": {
+        "id": "AT-34",
+        "status": "EXTERNAL RUNTIME REQUIRED",
+        "implementation": "integrations/pipecat_webrtc.py; integrations/livekit_gateway.py; public/rtc-client.mjs; public/livekit-client.mjs; cloud/rtc.mjs; cloud/livekit.mjs",
+        "tests": "rtc-closure.test.mjs; livekit-conversation.test.mjs; integrations/test_rtc_gateway.py; integrations/test_livekit_gateway.py",
+        "liveEvidence": "Actual Pipecat and LiveKit pinned SDK/resolver/worker health and unsigned denial PASS; LiveKit HTTP 401, no room/session.",
+        "remainingCode": "No autonomous duplex/tool execution; bounded reviewed path.",
+        "required": "Entitled Saaras realtime, reachable worker, ICE/TURN; corrected matching LiveKit credentials.",
+        "next": "Use installed SDKs; read-only credential verification then separately budgeted media session per transport.",
+        "localEvidence": "DEV-01 partial/final event fixture, session.end required, preconnect cancel and connection loss terminate without final; worker heartbeat revocation and proof; typed fallback and review"
+      },
+      "phase5": {
+        "id": "AT-34",
+        "status": "EXTERNAL RUNTIME REQUIRED",
+        "implementation": "integrations/pipecat_webrtc.py; integrations/livekit_gateway.py; public/rtc-client.mjs; public/livekit-client.mjs; cloud/rtc.mjs; cloud/livekit.mjs",
+        "tests": "rtc-closure.test.mjs; livekit-conversation.test.mjs; integrations/test_rtc_gateway.py; integrations/test_livekit_gateway.py",
+        "liveEvidence": "Actual Pipecat and LiveKit pinned SDK/resolver/worker health and unsigned denial PASS; LiveKit HTTP 401, no room/session.",
+        "remainingCode": "No autonomous duplex/tool execution; bounded reviewed path.",
+        "required": "Entitled Saaras realtime, reachable worker, ICE/TURN; corrected matching LiveKit credentials.",
+        "next": "Use installed SDKs; read-only credential verification then separately budgeted media session per transport.",
+        "localEvidence": "DEV-01 partial/final event fixture, session.end required, preconnect cancel and connection loss terminate without final; worker heartbeat revocation and proof; typed fallback and review; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-35",
@@ -1816,7 +2564,29 @@
       "requirements": "FR-026,EXT-05",
       "status": "Partially implemented",
       "evidence": "Browser-Use exact HTTPS origin and pinned public CONNECT proxy, nonroot isolated Docker bridge, deny default route and direct egress, restricted fresh profile; proxy/route fixtures and Compose syntax verified",
-      "blocker": "Docker Linux engine, supported isolated gateway mode, Chromium sandbox and actual approved-page/egress verification pending; no arbitrary agent action"
+      "blocker": "Docker Linux engine, supported isolated gateway mode, Chromium sandbox and actual approved-page/egress verification pending; no arbitrary agent action",
+      "phase4": {
+        "id": "AT-35",
+        "status": "EXTERNAL RUNTIME REQUIRED",
+        "implementation": "integrations/browser_review.py; integrations/browser_proxy.py; services/browser.compose.yml; scripts/Run-IsolatedBrowser.ps1",
+        "tests": "integrations/test_bridge.py; closure.test.mjs; source-ports.test.mjs",
+        "liveEvidence": "No actual isolated Browser-Use snapshot; Compose and unit fixtures.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Docker Linux engine, pinned Browser-Use/Chromium, DNS and restricted proxy/egress proof.",
+        "next": "Run approved public-page capture; separately approve model extraction.",
+        "localEvidence": "Browser-Use exact HTTPS origin and pinned public CONNECT proxy, nonroot isolated Docker bridge, deny default route and direct egress, restricted fresh profile; proxy/route fixtures and Compose syntax verified"
+      },
+      "phase5": {
+        "id": "AT-35",
+        "status": "EXTERNAL RUNTIME REQUIRED",
+        "implementation": "integrations/browser_review.py; integrations/browser_proxy.py; services/browser.compose.yml; scripts/Run-IsolatedBrowser.ps1",
+        "tests": "integrations/test_bridge.py; closure.test.mjs; source-ports.test.mjs",
+        "liveEvidence": "No actual isolated Browser-Use snapshot; Compose and unit fixtures.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Docker Linux engine, pinned Browser-Use/Chromium, DNS and restricted proxy/egress proof.",
+        "next": "Run approved public-page capture; separately approve model extraction.",
+        "localEvidence": "Browser-Use exact HTTPS origin and pinned public CONNECT proxy, nonroot isolated Docker bridge, deny default route and direct egress, restricted fresh profile; proxy/route fixtures and Compose syntax verified; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-36",
@@ -1824,7 +2594,29 @@
       "requirements": "FR-015,EXT-07",
       "status": "Partially implemented",
       "evidence": "DEV-05 dedicated RAGFlow retrieval plus review/plaintext ingestion, parsing, scoped index status/delete and persistent receipts; fixture",
-      "blocker": "Exact reviewed local page mapping, one explicit failed-index retry and exact original-byte uncertain-upload recovery plus absence-confirmed delete; real dataset/account/service and migration 003/005; external PDF page refs without reviewed page remain"
+      "blocker": "Exact reviewed local page mapping, one explicit failed-index retry and exact original-byte uncertain-upload recovery plus absence-confirmed delete; real dataset/account/service and migration 003/005; external PDF page refs without reviewed page remain",
+      "phase4": {
+        "id": "AT-36",
+        "status": "CREDENTIALS REQUIRED",
+        "implementation": "api/ragflow.mjs; cloud/connectors.mjs; public/workflows.mjs",
+        "tests": "closure.test.mjs; cloud.test.mjs; intelligence.test.mjs",
+        "liveEvidence": "No genuine RAGFlow dataset lifecycle.",
+        "remainingCode": "General external PDF page locator mapping remains unsupported; verified local mapping only.",
+        "required": "Dedicated service/dataset ID/API key; optional mutation gate/migration.",
+        "next": "Read known dataset; review synthetic upload/parse/status/retrieve/delete receipt.",
+        "localEvidence": "DEV-05 dedicated RAGFlow retrieval plus review/plaintext ingestion, parsing, scoped index status/delete and persistent receipts; fixture"
+      },
+      "phase5": {
+        "id": "AT-36",
+        "status": "CREDENTIALS REQUIRED",
+        "implementation": "api/ragflow.mjs; cloud/connectors.mjs; public/workflows.mjs",
+        "tests": "closure.test.mjs; cloud.test.mjs; intelligence.test.mjs",
+        "liveEvidence": "No genuine RAGFlow dataset lifecycle.",
+        "remainingCode": "General external PDF page locator mapping remains unsupported; verified local mapping only.",
+        "required": "Dedicated service/dataset ID/API key; optional mutation gate/migration.",
+        "next": "Read known dataset; review synthetic upload/parse/status/retrieve/delete receipt.",
+        "localEvidence": "DEV-05 dedicated RAGFlow retrieval plus review/plaintext ingestion, parsing, scoped index status/delete and persistent receipts; fixture; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-37",
@@ -1832,7 +2624,29 @@
       "requirements": "SV-07",
       "status": "Implemented but awaiting live verification",
       "evidence": "Documented EmbeddingGemma-2 in model catalog and bounded selected-source semantic ranking with exact 768-dimensional indexed vector validation; comparison with local lexical retrieval",
-      "blocker": "Live entitlement, real ranking quality/usage and review"
+      "blocker": "Live entitlement, real ranking quality/usage and review",
+      "phase4": {
+        "id": "AT-37",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/workflows.mjs",
+        "tests": "development.test.mjs; intelligence.test.mjs; task-extraction.test.mjs",
+        "liveEvidence": "Public catalog HTTP 200 and genuine 105B; no embedding comparison.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Run selected model/embedding role against lexical baseline.",
+        "localEvidence": "Documented EmbeddingGemma-2 in model catalog and bounded selected-source semantic ranking with exact 768-dimensional indexed vector validation; comparison with local lexical retrieval"
+      },
+      "phase5": {
+        "id": "AT-37",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/workflows.mjs",
+        "tests": "development.test.mjs; intelligence.test.mjs; task-extraction.test.mjs",
+        "liveEvidence": "Public catalog HTTP 200 and genuine 105B; no embedding comparison.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Run selected model/embedding role against lexical baseline.",
+        "localEvidence": "Documented EmbeddingGemma-2 in model catalog and bounded selected-source semantic ranking with exact 768-dimensional indexed vector validation; comparison with local lexical retrieval; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-38",
@@ -1840,7 +2654,29 @@
       "requirements": "FR-027,SV-09",
       "status": "Implemented but awaiting live verification",
       "evidence": "Documented managed Python SDK one bounded, pinned version, headless session with separate opt-in, daily reservation, no-tools precheck and private user transcript import; existing distinct deployment GET",
-      "blocker": "Install SDK and verify entitled tool-free committed test agent, real interaction and transcript; no hosted browser stream"
+      "blocker": "Install SDK and verify entitled tool-free committed test agent, real interaction and transcript; no hosted browser stream",
+      "phase4": {
+        "id": "AT-38",
+        "status": "ENTITLEMENT REQUIRED",
+        "implementation": "api/connectors.mjs; integrations/managed_voice.py; scripts/verify-managed-voice.mjs; public/workflows.mjs",
+        "tests": "creative.test.mjs; integrations/test_managed_voice.py",
+        "liveEvidence": "No actual managed session.",
+        "remainingCode": "No embedded managed-agent browser stream; private operator SDK and transcript import.",
+        "required": "Managed API/SDK entitlement, credentials, pinned authorized tool-free app/version, compatible Python.",
+        "next": "Read permitted deployment status then bounded headless session and review transcript.",
+        "localEvidence": "Documented managed Python SDK one bounded, pinned version, headless session with separate opt-in, daily reservation, no-tools precheck and private user transcript import; existing distinct deployment GET"
+      },
+      "phase5": {
+        "id": "AT-38",
+        "status": "ENTITLEMENT REQUIRED",
+        "implementation": "api/connectors.mjs; integrations/managed_voice.py; scripts/verify-managed-voice.mjs; public/workflows.mjs",
+        "tests": "creative.test.mjs; integrations/test_managed_voice.py",
+        "liveEvidence": "No actual managed session.",
+        "remainingCode": "No embedded managed-agent browser stream; private operator SDK and transcript import.",
+        "required": "Managed API/SDK entitlement, credentials, pinned authorized tool-free app/version, compatible Python.",
+        "next": "Read permitted deployment status then bounded headless session and review transcript.",
+        "localEvidence": "Documented managed Python SDK one bounded, pinned version, headless session with separate opt-in, daily reservation, no-tools precheck and private user transcript import; existing distinct deployment GET; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-39",
@@ -1848,7 +2684,29 @@
       "requirements": "FR-027,SV-10",
       "status": "Implemented but awaiting live verification",
       "evidence": "Separate Content Studio dubbing job/upload/poll/export/media fixture; rights consent, no cloning",
-      "blocker": "Dubbing entitlement and independent gate; actual authorized result"
+      "blocker": "Dubbing entitlement and independent gate; actual authorized result",
+      "phase4": {
+        "id": "AT-39",
+        "status": "ENTITLEMENT REQUIRED",
+        "implementation": "api/sarvam.mjs; public/workflows.mjs; cloud/provider.mjs",
+        "tests": "creative.test.mjs; intelligence.test.mjs",
+        "liveEvidence": "No genuine Content Studio dubbing job.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Separate dubbing product authorization, credits, explicit enable flag and single-speaker original audio rights.",
+        "next": "Preset-only one-target 1–10-second job, poll/listen after explicit approval.",
+        "localEvidence": "Separate Content Studio dubbing job/upload/poll/export/media fixture; rights consent, no cloning"
+      },
+      "phase5": {
+        "id": "AT-39",
+        "status": "ENTITLEMENT REQUIRED",
+        "implementation": "api/sarvam.mjs; public/workflows.mjs; cloud/provider.mjs",
+        "tests": "creative.test.mjs; intelligence.test.mjs",
+        "liveEvidence": "No genuine Content Studio dubbing job.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Separate dubbing product authorization, credits, explicit enable flag and single-speaker original audio rights.",
+        "next": "Preset-only one-target 1–10-second job, poll/listen after explicit approval.",
+        "localEvidence": "Separate Content Studio dubbing job/upload/poll/export/media fixture; rights consent, no cloning; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-40",
@@ -1856,7 +2714,29 @@
       "requirements": "FR-030,SV-12",
       "status": "Blocked with a specific prerequisite",
       "evidence": "Private beta default denied, no restricted identifiers exposed",
-      "blocker": "Explicit entitlement and documented permitted evidence"
+      "blocker": "Explicit entitlement and documented permitted evidence",
+      "phase4": {
+        "id": "AT-40",
+        "status": "ENTITLEMENT REQUIRED",
+        "implementation": "No entitled code",
+        "tests": "Not applicable",
+        "liveEvidence": "None.",
+        "remainingCode": "Conditional private beta; no invented endpoint.",
+        "required": "Explicit authorized entitlement and permitted private docs.",
+        "next": "Request only if owner chooses conditional beta scope.",
+        "localEvidence": "Private beta default denied, no restricted identifiers exposed"
+      },
+      "phase5": {
+        "id": "AT-40",
+        "status": "ENTITLEMENT REQUIRED",
+        "implementation": "No entitled code",
+        "tests": "Not applicable",
+        "liveEvidence": "None.",
+        "remainingCode": "Conditional private beta; no invented endpoint.",
+        "required": "Explicit authorized entitlement and permitted private docs.",
+        "next": "Request only if owner chooses conditional beta scope.",
+        "localEvidence": "Private beta default denied, no restricted identifiers exposed; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-41",
@@ -1864,7 +2744,29 @@
       "requirements": "NFR-04,10,16",
       "status": "Partially implemented",
       "evidence": "Durable local quota and cloud reservations/kill switch fixtures plus automated synthetic admin/production-handler verification for real DB, concurrent duplicate exclusion, unpaid admission denial and job persistence",
-      "blocker": "Owner-operated Windows report: actual concurrent duplicate/lease, unpaid reservation denial and job persistence passed; positive global/user cap and kill-switch rollback SQL tests 002/007 and provider balance reconciliation still required"
+      "blocker": "Owner-operated Windows report: actual concurrent duplicate/lease, unpaid reservation denial and job persistence passed; positive global/user cap and kill-switch rollback SQL tests 002/007 and provider balance reconciliation still required",
+      "phase4": {
+        "id": "AT-41",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; cloud/provider.mjs; cloud/handler.mjs; deployment/supabase",
+        "tests": "api.test.mjs; cloud.test.mjs; activation.test.mjs; release-closure.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). Prior flagship reservation 6/6 daily and 4/4 original session.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Existing DB, authorized rollback tests; provider balance reconciliation.",
+        "next": "Keep review nonbillable; later positive cap/rollback and independent adversarial verification.",
+        "localEvidence": "Durable local quota and cloud reservations/kill switch fixtures plus automated synthetic admin/production-handler verification for real DB, concurrent duplicate exclusion, unpaid admission denial and job persistence"
+      },
+      "phase5": {
+        "id": "AT-41",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; cloud/provider.mjs; cloud/handler.mjs; deployment/supabase; cloud/store.mjs; scripts/reviewer-account.mjs; scripts/New-ReviewerAccount.ps1",
+        "tests": "api.test.mjs; cloud.test.mjs; activation.test.mjs; release-closure.test.mjs; reviewer-account.test.mjs; cloud.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). Prior flagship reservation 6/6 daily and 4/4 original session.",
+        "remainingCode": "No new bounded code gap identified; actual hosted reviewer provisioning and security acceptance pending owner authorization.",
+        "required": "Existing DB, authorized rollback tests; provider balance reconciliation.",
+        "next": "Keep review nonbillable; later positive cap/rollback and independent adversarial verification.",
+        "localEvidence": "Durable local quota and cloud reservations/kill switch fixtures plus automated synthetic admin/production-handler verification for real DB, concurrent duplicate exclusion, unpaid admission denial and job persistence; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Reviewer fixture verifies admin marker and expiry, per-account private state, provider/connector/worker/share deny before admission, exact scoped create/revoke and no password in journal."
+      }
     },
     {
       "id": "AT-42",
@@ -1872,7 +2774,29 @@
       "requirements": "SEC-01–10, NFR-03,04,13",
       "status": "Partially implemented",
       "evidence": "DEV-01 through DEV-08 request bounds, source/review/owner scopes, explicit actions and fixtures plus existing security checks",
-      "blocker": "Real Supabase migrations, isolation and denial verified; LiveKit 401 fail closed before room/quota; independent security tests and live media pending"
+      "blocker": "Real Supabase migrations, isolation and denial verified; LiveKit 401 fail closed before room/quota; independent security tests and live media pending",
+      "phase4": {
+        "id": "AT-42",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; cloud/provider.mjs; cloud/handler.mjs; deployment/supabase",
+        "tests": "api.test.mjs; cloud.test.mjs; activation.test.mjs; release-closure.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). Prior flagship reservation 6/6 daily and 4/4 original session.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Existing DB, authorized rollback tests; provider balance reconciliation.",
+        "next": "Keep review nonbillable; later positive cap/rollback and independent adversarial verification.",
+        "localEvidence": "DEV-01 through DEV-08 request bounds, source/review/owner scopes, explicit actions and fixtures plus existing security checks"
+      },
+      "phase5": {
+        "id": "AT-42",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; cloud/provider.mjs; cloud/handler.mjs; deployment/supabase; cloud/store.mjs; scripts/reviewer-account.mjs; scripts/New-ReviewerAccount.ps1",
+        "tests": "api.test.mjs; cloud.test.mjs; activation.test.mjs; release-closure.test.mjs; reviewer-account.test.mjs; cloud.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). Prior flagship reservation 6/6 daily and 4/4 original session.",
+        "remainingCode": "No new bounded code gap identified; actual hosted reviewer provisioning and security acceptance pending owner authorization.",
+        "required": "Existing DB, authorized rollback tests; provider balance reconciliation.",
+        "next": "Keep review nonbillable; later positive cap/rollback and independent adversarial verification.",
+        "localEvidence": "DEV-01 through DEV-08 request bounds, source/review/owner scopes, explicit actions and fixtures plus existing security checks; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Reviewer fixture verifies admin marker and expiry, per-account private state, provider/connector/worker/share deny before admission, exact scoped create/revoke and no password in journal."
+      }
     },
     {
       "id": "AT-43",
@@ -1880,7 +2804,29 @@
       "requirements": "FR-012,NFR-17,18",
       "status": "Partially implemented",
       "evidence": "Updated Vercel static/function artifact, public icon and service worker path verification",
-      "blocker": "Remote Vercel project/DB/account and actual deployment/rollback"
+      "blocker": "Remote Vercel project/DB/account and actual deployment/rollback",
+      "phase4": {
+        "id": "AT-43",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "server.mjs; scripts/build-vercel.mjs; cloud/handler.mjs; deployment/supabase",
+        "tests": "release-closure.test.mjs; preview-release.test.mjs; npm run release:check; npm run release:vercel",
+        "liveEvidence": "Local artifact; earlier hosted health/login route only.",
+        "remainingCode": "Hosted release/security/final license/event review outstanding.",
+        "required": "Existing protected hosted runtime/Auth/Supabase; owner defers deployment. Organizer clearance.",
+        "next": "Do not push/deploy; later protected preview after owner authorization.",
+        "localEvidence": "Updated Vercel static/function artifact, public icon and service worker path verification"
+      },
+      "phase5": {
+        "id": "AT-43",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "server.mjs; scripts/build-vercel.mjs; cloud/handler.mjs; deployment/supabase; cloud/store.mjs; scripts/reviewer-account.mjs; scripts/New-ReviewerAccount.ps1; scripts/check-vercel-output.mjs",
+        "tests": "release-closure.test.mjs; preview-release.test.mjs; npm run release:check; npm run release:vercel; reviewer-account.test.mjs; cloud.test.mjs; tests/login-browser-fixture.test.mjs",
+        "liveEvidence": "Local artifact; earlier hosted health/login route only. Vercel actual login/i18n artifact bytes match source, fixture excluded and unconfigured protected routes fail closed; no hosted release. Corrected Windows all browser stages passed and protected artifact local checks passed; no candidate commit or deployment. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No known bounded release artifact code gap; actual hosted and rollback acceptance pending.",
+        "required": "Owner GitHub publication, protected existing Vercel/Supabase and authorization.",
+        "next": "Use README manual branch and preview sequence after explicit approval.",
+        "localEvidence": "Updated Vercel static/function artifact, public icon and service worker path verification; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Reviewer fixture verifies admin marker and expiry, per-account private state, provider/connector/worker/share deny before admission, exact scoped create/revoke and no password in journal."
+      }
     },
     {
       "id": "AT-44",
@@ -1888,7 +2834,29 @@
       "requirements": "FR-024,NFR-16,22",
       "status": "Partially implemented",
       "evidence": "Actual accepted 105B receipt: 330 prompt, 45 completion, 375 total, 262ms, stop, reasoning 0, six checks; prior rejected 1627-token receipt retained; redacted finish/stage/reason diagnostics",
-      "blocker": "Flagship, provider dashboard balance reconciliation and actual hosted usage panel acceptance"
+      "blocker": "Flagship, provider dashboard balance reconciliation and actual hosted usage panel acceptance",
+      "phase4": {
+        "id": "AT-44",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; scripts/verify-flagship.mjs; src/domain.mjs",
+        "tests": "flagship-checkpoint.test.mjs; release-closure.test.mjs; domain.test.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Historical scheduler and provider timings; no invented savings.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Human device comparison.",
+        "next": "Reconcile dashboard, retain actual evidence, measure new comparison only if approved.",
+        "localEvidence": "Actual accepted 105B receipt: 330 prompt, 45 completion, 375 total, 262ms, stop, reasoning 0, six checks; prior rejected 1627-token receipt retained; redacted finish/stage/reason diagnostics"
+      },
+      "phase5": {
+        "id": "AT-44",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; scripts/verify-flagship.mjs; src/domain.mjs",
+        "tests": "flagship-checkpoint.test.mjs; release-closure.test.mjs; domain.test.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Historical scheduler and provider timings; no invented savings.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Human device comparison.",
+        "next": "Reconcile dashboard, retain actual evidence, measure new comparison only if approved.",
+        "localEvidence": "Actual accepted 105B receipt: 330 prompt, 45 completion, 375 total, 262ms, stop, reasoning 0, six checks; prior rejected 1627-token receipt retained; redacted finish/stage/reason diagnostics; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-45",
@@ -1896,7 +2864,29 @@
       "requirements": "all, NFR-20,21",
       "status": "Blocked with a specific prerequisite",
       "evidence": "Flagship demo, deployment and submission checklist, protected artifact",
-      "blocker": "Actual live voice-to-action, organizer clearance, secure deployment and browser"
+      "blocker": "Actual live voice-to-action, organizer clearance, secure deployment and browser",
+      "phase4": {
+        "id": "AT-45",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "server.mjs; scripts/build-vercel.mjs; cloud/handler.mjs; deployment/supabase",
+        "tests": "release-closure.test.mjs; preview-release.test.mjs; npm run release:check; npm run release:vercel",
+        "liveEvidence": "Local artifact; earlier hosted health/login route only.",
+        "remainingCode": "Hosted release/security/final license/event review outstanding.",
+        "required": "Existing protected hosted runtime/Auth/Supabase; owner defers deployment. Organizer clearance.",
+        "next": "Do not push/deploy; later protected preview after owner authorization.",
+        "localEvidence": "Flagship demo, deployment and submission checklist, protected artifact"
+      },
+      "phase5": {
+        "id": "AT-45",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "server.mjs; scripts/build-vercel.mjs; cloud/handler.mjs; deployment/supabase; scripts/check-vercel-output.mjs",
+        "tests": "release-closure.test.mjs; preview-release.test.mjs; npm run release:check; npm run release:vercel; tests/login-browser-fixture.test.mjs",
+        "liveEvidence": "Local artifact; earlier hosted health/login route only. Owner Windows landing PASS; corrected full browser gate pending, README distinguishes actual vs synthetic. Corrected Windows landing/workspace/recovery PASS, current README and source attribution explicit, no new paid evidence or hosted release. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "Formal license/eligibility review and hosted launch gate remain.",
+        "required": "Owner organizer/redistribution clearance and actual protected hosted candidate.",
+        "next": "Verify wording/eligibility and exact hosted reviewer access after owner approval.",
+        "localEvidence": "Flagship demo, deployment and submission checklist, protected artifact; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-46",
@@ -1904,7 +2894,29 @@
       "requirements": "NFR-06,12,18",
       "status": "Partially implemented",
       "evidence": "Scoped CAS conflict freeze, export/reset, revocable grant, fixture recovery",
-      "blocker": "Actual DB/browser backup/restore drill, retained provider data"
+      "blocker": "Actual DB/browser backup/restore drill, retained provider data",
+      "phase4": {
+        "id": "AT-46",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "cloud/store.mjs; cloud/handler.mjs; public/cloud-client.mjs; src/domain.mjs",
+        "tests": "cloud.test.mjs; phase3-ui.test.mjs; release-closure.test.mjs; preview-release.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27).",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering. Existing protected hosted runtime/Auth/Supabase; owner defers deployment.",
+        "next": "Local reload/export/import/reset; later authorized hosted lost-response/backup/privacy drill.",
+        "localEvidence": "Scoped CAS conflict freeze, export/reset, revocable grant, fixture recovery"
+      },
+      "phase5": {
+        "id": "AT-46",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "cloud/store.mjs; cloud/handler.mjs; public/cloud-client.mjs; src/domain.mjs",
+        "tests": "cloud.test.mjs; phase3-ui.test.mjs; release-closure.test.mjs; preview-release.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Corrected browser synthetic provider failure/recovery and local export/reload passed. Prior scoped CAS/fixture reset recovery retained; hosted restore/DR unmeasured. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "No bounded local code gap; actual hosted dependency and measured restore gate pending.",
+        "required": "Owner-authorized protected hosted access and synthetic restore drill.",
+        "next": "Measure hosted recovery/restore using approved private synthetic state only.",
+        "localEvidence": "Scoped CAS conflict freeze, export/reset, revocable grant, fixture recovery; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-47",
@@ -1912,7 +2924,29 @@
       "requirements": "FR-011,019,NFR-13",
       "status": "Partially implemented",
       "evidence": "DEV-08 privacy reset atomically revokes hosted share payloads in SQL; prior local context clearing; expiry purge RPC",
-      "blocker": "Actual two-user family revoke passed in owner-operated report; privacy reset and rollback test with real identities remain; external retention not recalled"
+      "blocker": "Actual two-user family revoke passed in owner-operated report; privacy reset and rollback test with real identities remain; external retention not recalled",
+      "phase4": {
+        "id": "AT-47",
+        "status": "BLOCKED BY ENVIRONMENT",
+        "implementation": "cloud/store.mjs; cloud/handler.mjs; public/cloud-client.mjs; src/domain.mjs",
+        "tests": "cloud.test.mjs; phase3-ui.test.mjs; release-closure.test.mjs; preview-release.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27).",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering. Existing protected hosted runtime/Auth/Supabase; owner defers deployment.",
+        "next": "Local reload/export/import/reset; later authorized hosted lost-response/backup/privacy drill.",
+        "localEvidence": "DEV-08 privacy reset atomically revokes hosted share payloads in SQL; prior local context clearing; expiry purge RPC"
+      },
+      "phase5": {
+        "id": "AT-47",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "cloud/store.mjs; cloud/handler.mjs; public/cloud-client.mjs; src/domain.mjs",
+        "tests": "cloud.test.mjs; phase3-ui.test.mjs; release-closure.test.mjs; preview-release.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). Earlier owner Windows run rendered but failed landing test invalid numeric CSS selector and workspace Escape focus restore; both fixed. Isolated rerun exited 4294930433 / Crashpad 0x6D before rendering, no new browser pass. Actual memory save/delete, local export, clear knowledge/memory removes source and preserves task, reset synthetic workspace, typed capture and all live/external locked.",
+        "remainingCode": "None for bounded locally verified gate. Physical/hosted or external provider acceptance tracked separately.",
+        "required": "No credentials for tested local workflow; normal Windows full harness and physical/hosted acceptance separate.",
+        "next": "Retain nonbillable regression and complete independent Windows/hosted gates without repeating paid evidence.",
+        "localEvidence": "DEV-08 privacy reset atomically revokes hosted share payloads in SQL; prior local context clearing; expiry purge RPC; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Actual memory save/delete, local export, clear knowledge/memory removes source and preserves task, reset synthetic workspace, typed capture and all live/external locked."
+      }
     },
     {
       "id": "AT-48",
@@ -1920,7 +2954,29 @@
       "requirements": "FR-029,SV-01,NFR-10",
       "status": "Implemented but awaiting live verification",
       "evidence": "Scoped 31-60s batch STT job fixtures, signed-link bounds and segment review",
-      "blocker": "Authorized longer audio actual transcript and usage"
+      "blocker": "Authorized longer audio actual transcript and usage",
+      "phase4": {
+        "id": "AT-48",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/workflows.mjs",
+        "tests": "development.test.mjs; intelligence.test.mjs",
+        "liveEvidence": "No actual batch transcript.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Review one authorized canonical 31–60 second WAV batch.",
+        "localEvidence": "Scoped 31-60s batch STT job fixtures, signed-link bounds and segment review"
+      },
+      "phase5": {
+        "id": "AT-48",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/workflows.mjs",
+        "tests": "development.test.mjs; intelligence.test.mjs",
+        "liveEvidence": "No actual batch transcript.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Review one authorized canonical 31–60 second WAV batch.",
+        "localEvidence": "Scoped 31-60s batch STT job fixtures, signed-link bounds and segment review; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-49",
@@ -1928,7 +2984,29 @@
       "requirements": "FR-029,SV-05,NFR-05",
       "status": "Implemented but awaiting live verification",
       "evidence": "Short text and statically admitted 1-5 page PDF translation, scoped signed export and page-count safety, reviewed private download, fixture contracts",
-      "blocker": "Genuine export and human layout/name/number comparison; complex PDFs rejected by safety policy"
+      "blocker": "Genuine export and human layout/name/number comparison; complex PDFs rejected by safety policy",
+      "phase4": {
+        "id": "AT-49",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/workflows.mjs; src/pdf-admission.mjs",
+        "tests": "development.test.mjs; phase4-functional.test.mjs; pdf.test.mjs",
+        "liveEvidence": "No actual Document Translation export.",
+        "remainingCode": "Trusted offline conversion boundary; raw Office excluded. Reviewed text export and inbox follow-up wired.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Run bounded TXT/static PDF translation, compare original/result, edit text and queue follow-up.",
+        "localEvidence": "Short text and statically admitted 1-5 page PDF translation, scoped signed export and page-count safety, reviewed private download, fixture contracts"
+      },
+      "phase5": {
+        "id": "AT-49",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/workflows.mjs; src/pdf-admission.mjs",
+        "tests": "development.test.mjs; phase4-functional.test.mjs; pdf.test.mjs",
+        "liveEvidence": "No actual Document Translation export.",
+        "remainingCode": "Trusted offline conversion boundary; raw Office excluded. Reviewed text export and inbox follow-up wired.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Run bounded TXT/static PDF translation, compare original/result, edit text and queue follow-up.",
+        "localEvidence": "Short text and statically admitted 1-5 page PDF translation, scoped signed export and page-count safety, reviewed private download, fixture contracts; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-50",
@@ -1936,7 +3014,29 @@
       "requirements": "FR-029,FR-009,SV-03,NFR-11",
       "status": "Implemented but awaiting live verification",
       "evidence": "Compatible TTS pace/voice settings, validation fixture",
-      "blocker": "Live variant audibility, human fidelity, playback/stop"
+      "blocker": "Live variant audibility, human fidelity, playback/stop",
+      "phase4": {
+        "id": "AT-50",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/app.mjs; public/workflows.mjs",
+        "tests": "api.test.mjs; core-release.test.mjs; podcast-audio.test.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering.",
+        "next": "Preserve English proof; verify playback/stop and novel language/pace only if approved.",
+        "localEvidence": "Compatible TTS pace/voice settings, validation fixture"
+      },
+      "phase5": {
+        "id": "AT-50",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/app.mjs; public/workflows.mjs",
+        "tests": "api.test.mjs; core-release.test.mjs; podcast-audio.test.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Normal Windows Chromium then physical phone/assistive technology; current isolated browser launch fails before rendering.",
+        "next": "Preserve English proof; verify playback/stop and novel language/pace only if approved.",
+        "localEvidence": "Compatible TTS pace/voice settings, validation fixture; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-51",
@@ -1944,7 +3044,29 @@
       "requirements": "FR-029,SV-07,NFR-10",
       "status": "Implemented but awaiting live verification",
       "evidence": "Secondary embedding role implemented, fixed documented model with task prefixes and one batch, returns only passage indices and scores",
-      "blocker": "Live bounded role comparison against local lexical baseline; quality and provider units"
+      "blocker": "Live bounded role comparison against local lexical baseline; quality and provider units",
+      "phase4": {
+        "id": "AT-51",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/workflows.mjs",
+        "tests": "development.test.mjs; intelligence.test.mjs; task-extraction.test.mjs",
+        "liveEvidence": "Public catalog HTTP 200 and genuine 105B; no embedding comparison.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Run selected model/embedding role against lexical baseline.",
+        "localEvidence": "Secondary embedding role implemented, fixed documented model with task prefixes and one batch, returns only passage indices and scores"
+      },
+      "phase5": {
+        "id": "AT-51",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; public/workflows.mjs",
+        "tests": "development.test.mjs; intelligence.test.mjs; task-extraction.test.mjs",
+        "liveEvidence": "Public catalog HTTP 200 and genuine 105B; no embedding comparison.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized.",
+        "next": "Run selected model/embedding role against lexical baseline.",
+        "localEvidence": "Secondary embedding role implemented, fixed documented model with task prefixes and one batch, returns only passage indices and scores; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-52",
@@ -1952,7 +3074,29 @@
       "requirements": "FR-027,SV-11,NFR-19",
       "status": "Blocked with a specific prerequisite",
       "evidence": "Manual exact reviewed task JSON export, no Cowork call or remote write; documented Cowork web/Slack workflow distinct from Managed Agents API",
-      "blocker": "Cowork account plus documented supported external handoff interface/receipt; no fabricated endpoint"
+      "blocker": "Cowork account plus documented supported external handoff interface/receipt; no fabricated endpoint",
+      "phase4": {
+        "id": "AT-52",
+        "status": "ENTITLEMENT REQUIRED",
+        "implementation": "public/workflows.mjs; src/orchestration.mjs",
+        "tests": "creative.test.mjs; orchestration.test.mjs",
+        "liveEvidence": "No Cowork interoperability receipt.",
+        "remainingCode": "Manual reviewed JSON handoff only; no established supported external action interface.",
+        "required": "Cowork entitlement and official supported handoff/API contract.",
+        "next": "Obtain authorized documented interface; do not equate native export with integration.",
+        "localEvidence": "Manual exact reviewed task JSON export, no Cowork call or remote write; documented Cowork web/Slack workflow distinct from Managed Agents API"
+      },
+      "phase5": {
+        "id": "AT-52",
+        "status": "ENTITLEMENT REQUIRED",
+        "implementation": "public/workflows.mjs; src/orchestration.mjs",
+        "tests": "creative.test.mjs; orchestration.test.mjs",
+        "liveEvidence": "No Cowork interoperability receipt.",
+        "remainingCode": "Manual reviewed JSON handoff only; no established supported external action interface.",
+        "required": "Cowork entitlement and official supported handoff/API contract.",
+        "next": "Obtain authorized documented interface; do not equate native export with integration.",
+        "localEvidence": "Manual exact reviewed task JSON export, no Cowork call or remote write; documented Cowork web/Slack workflow distinct from Managed Agents API; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-53",
@@ -1960,7 +3104,29 @@
       "requirements": "NFR-08,09,22,FR-024",
       "status": "Partially implemented",
       "evidence": "50-task 20-run scheduler measurement plus 100 generated plan invariant corpus",
-      "blocker": "Actual capture-to-draft timing, language and manual comparison on device"
+      "blocker": "Actual capture-to-draft timing, language and manual comparison on device",
+      "phase4": {
+        "id": "AT-53",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; scripts/verify-flagship.mjs; src/domain.mjs",
+        "tests": "flagship-checkpoint.test.mjs; release-closure.test.mjs; domain.test.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Historical scheduler and provider timings; no invented savings.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Human device comparison.",
+        "next": "Reconcile dashboard, retain actual evidence, measure new comparison only if approved.",
+        "localEvidence": "50-task 20-run scheduler measurement plus 100 generated plan invariant corpus"
+      },
+      "phase5": {
+        "id": "AT-53",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "api/sarvam.mjs; scripts/verify-flagship.mjs; src/domain.mjs",
+        "tests": "flagship-checkpoint.test.mjs; release-closure.test.mjs; domain.test.mjs",
+        "liveEvidence": "Actual 2026-12-27 English operator flagship: Saaras v4 HTTP 200/300ms; 105B two valid tasks, HTTP 200/419 tokens/332ms; Bulbul HTTP 200/351ms/45,202-byte WAV listened; approved post-completion revision 5. Historical scheduler and provider timings; no invented savings.",
+        "remainingCode": "No additional code identified for the bounded path; actual acceptance may reveal defects.",
+        "required": "Operator consent and reconciled current balance/unchanged request limits; no paid call authorized. Human device comparison.",
+        "next": "Reconcile dashboard, retain actual evidence, measure new comparison only if approved.",
+        "localEvidence": "50-task 20-run scheduler measurement plus 100 generated plan invariant corpus; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-54",
@@ -1968,7 +3134,29 @@
       "requirements": "NFR-21",
       "status": "Partially implemented",
       "evidence": "49-section architecture index + milestone 4 as-built, DB/auth/deploy docs, all matrices regenerated",
-      "blocker": "Detailed rubric, actual rollout evidence and operational metrics"
+      "blocker": "Detailed rubric, actual rollout evidence and operational metrics",
+      "phase4": {
+        "id": "AT-54",
+        "status": "IMPLEMENTATION INCOMPLETE",
+        "implementation": "docs/DEEP_TECHNICAL_ARCHITECTURE.md; docs/RELEASE_READINESS.md; docs/TRACEABILITY.md",
+        "tests": "scripts/generate-docs.mjs; scripts/release-source-check.mjs",
+        "liveEvidence": "No final rollout metrics.",
+        "remainingCode": "Full Part II 37-question component-level architecture/operations assessment and rollout evidence incomplete.",
+        "required": "Existing protected hosted runtime/Auth/Supabase; owner defers deployment. Actual measurement.",
+        "next": "Complete evidenced rubric; do not fabricate technical or operational metrics.",
+        "localEvidence": "49-section architecture index + milestone 4 as-built, DB/auth/deploy docs, all matrices regenerated"
+      },
+      "phase5": {
+        "id": "AT-54",
+        "status": "CODE COMPLETE — LIVE VERIFICATION REQUIRED",
+        "implementation": "docs/DEEP_TECHNICAL_ARCHITECTURE.md; docs/RELEASE_READINESS.md; docs/TRACEABILITY.md",
+        "tests": "scripts/generate-docs.mjs; scripts/release-source-check.mjs; tests/release-docs.test.mjs",
+        "liveEvidence": "No final rollout metrics. 49 actual sections, 218 numbered subsections, 10 appendices and 37 question rubric now source-linked, governance IDs and hashes verified by read-only automated tests. Concrete remaining operational metrics explicitly unverified. Receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json.",
+        "remainingCode": "Documentation mapping complete for numbered local as-built index; no remaining identified local implementation defect. Hosted readiness/operational metrics and formal review not verified.",
+        "required": "Owner-authorized hosted environment/actual operational measurements, not invented values.",
+        "next": "Complete actual hosted latency/backup/restore/retention/alerting and review when authorized.",
+        "localEvidence": "49-section architecture index + milestone 4 as-built, DB/auth/deploy docs, all matrices regenerated; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths. Component checklist appended to existing DEEP_TECHNICAL_ARCHITECTURE.md; no measured production SLA/capacity asserted."
+      }
     },
     {
       "id": "AT-55",
@@ -1976,7 +3164,29 @@
       "requirements": "NFR-20,EXT-01",
       "status": "Implemented and verified",
       "evidence": "Local provenance gate: all four owner source ports and actual Apache cookbook module mapped to pinned blobs and tested; exact MIT/Apache licenses retained, owner confirms reuse and organizer discussion, public event FAQ checked with no conflicting rule identified",
-      "blocker": null
+      "blocker": null,
+      "phase4": {
+        "id": "AT-55",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "docs/SOURCE_REUSE.md; THIRD_PARTY_NOTICES.md; src/domain.mjs; src/podcast-audio.mjs",
+        "tests": "source-ports.test.mjs; scripts/release-source-check.mjs",
+        "liveEvidence": "Selected owner-authorized pinned source ports verified previously.",
+        "remainingCode": "None for selective ports; formal transitive license/eligibility review before distribution.",
+        "required": "Organizer clearance before publishing.",
+        "next": "Preserve exact attribution and owner repository boundaries.",
+        "localEvidence": "Local provenance gate: all four owner source ports and actual Apache cookbook module mapped to pinned blobs and tested; exact MIT/Apache licenses retained, owner confirms reuse and organizer discussion, public event FAQ checked with no conflicting rule identified"
+      },
+      "phase5": {
+        "id": "AT-55",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "docs/SOURCE_REUSE.md; THIRD_PARTY_NOTICES.md; src/domain.mjs; src/podcast-audio.mjs",
+        "tests": "source-ports.test.mjs; scripts/release-source-check.mjs",
+        "liveEvidence": "Selected owner-authorized pinned source ports verified previously.",
+        "remainingCode": "None for selective ports; formal transitive license/eligibility review before distribution.",
+        "required": "Organizer clearance before publishing.",
+        "next": "Preserve exact attribution and owner repository boundaries.",
+        "localEvidence": "Local provenance gate: all four owner source ports and actual Apache cookbook module mapped to pinned blobs and tested; exact MIT/Apache licenses retained, owner confirms reuse and organizer discussion, public event FAQ checked with no conflicting rule identified; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     },
     {
       "id": "AT-56",
@@ -1984,7 +3194,29 @@
       "requirements": "FR-028,NFR-19",
       "status": "Partially implemented",
       "evidence": "DEV-08 optional approved private recipient task shares and action inbox, translation/review retained",
-      "blocker": "Hosted DB, two identities; community-scale collaboration not implemented"
+      "blocker": "Hosted DB, two identities; community-scale collaboration not implemented",
+      "phase4": {
+        "id": "AT-56",
+        "status": "IMPLEMENTATION INCOMPLETE",
+        "implementation": "src/intelligence.mjs; public/workflows.mjs; cloud/family.mjs; src/orchestration.mjs",
+        "tests": "phase4-functional.test.mjs; orchestration.test.mjs; cloud.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). Local reviewed knowledge-summary export fixture.",
+        "remainingCode": "Community-scale collaboration not implemented; local summary export and recipient-specific task share only.",
+        "required": "Explicit scope/privacy and hosted runtime if broader collaboration desired.",
+        "next": "Verify local redacted summary/private sharing; decide broader community scope.",
+        "localEvidence": "DEV-08 optional approved private recipient task shares and action inbox, translation/review retained"
+      },
+      "phase5": {
+        "id": "AT-56",
+        "status": "CODE COMPLETE AND VERIFIED",
+        "implementation": "src/intelligence.mjs; public/workflows.mjs; cloud/family.mjs; src/orchestration.mjs",
+        "tests": "phase4-functional.test.mjs; orchestration.test.mjs; cloud.test.mjs",
+        "liveEvidence": "Actual Supabase 13-table schema, two identities, CAS, quota denial, family revoke and exact cleanup PASS (2026-12-27). Local reviewed knowledge-summary export fixture.",
+        "remainingCode": "None for exact bounded AT-56 local-review/export scope: permission, destination, language, attribution, exact state revision, explicit confirmation and discard. No live community network or revocation of exported copies; broader network is a distinct unimplemented optional scope.",
+        "required": "No service for reviewed local export. Hosted private task sharing separately AT-32; broader knowledge network would require design, privacy/permission and owner authorization.",
+        "next": "Review local browser export when Windows runs. Never represent local file export as an external share/receipt.",
+        "localEvidence": "DEV-08 optional approved private recipient task shares and action inbox, translation/review retained; Phase 5 consolidated: 257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths."
+      }
     }
   ],
   "sec": [
@@ -2257,5 +3489,155 @@
     "Implemented and verified": 2,
     "Partially implemented": 18,
     "Implemented but awaiting live verification": 4
+  },
+  "phase4": {
+    "date": "2026-12-29 IST",
+    "scope": "Bounded localhost candidate; not full release certification",
+    "localRegression": "245/245 JS including actual-handler permission epoch regression; 111 modules; 27 static/7 denied; 68 artifact files; 231 candidate source files",
+    "browser": "Isolated Chromium exited 4294930433 / Crashpad 0x6D before rendering; prior owner-reported landing PASS retained.",
+    "live": "No new paid or external calls; historical actual English flagship, Notion, Supabase, Pipecat/LiveKit SDK and native PDFium evidence retained.",
+    "specHashes": {
+      "v3": "6c5a662854ec0b3a5db87182403e44ba3ec8e6d13ae0226600aeb6491a8c25fb",
+      "mobile": "1efa474113f756f4be0f4f6ae93d4e9cb08cf3c46dc1bb0817516bdac8e957b7"
+    },
+    "acceptanceCounts": {
+      "BLOCKED BY ENVIRONMENT": 19,
+      "CODE COMPLETE — LIVE VERIFICATION REQUIRED": 22,
+      "CODE COMPLETE AND VERIFIED": 3,
+      "EXTERNAL RUNTIME REQUIRED": 4,
+      "CREDENTIALS REQUIRED": 2,
+      "ENTITLEMENT REQUIRED": 4,
+      "IMPLEMENTATION INCOMPLETE": 2
+    }
+  },
+  "phase5": {
+    "date": "2026-12-29 IST",
+    "scope": "Phase 5 functional candidate; source baseline matches GitHub main; uncommitted Phase 4 and Phase 5 changes preserved",
+    "baseline": "300e12e1e76f97fa324530644bde5bbe48d0d82f",
+    "localRegression": "257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths.",
+    "browser": "Actual owner Windows Chromium direct-loopback harness PASS, all three stages, 22.201 s; private receipt ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json; current exact fingerprint 8916860c357787ad9bad9c6d6ba5ee3d73e5c10c4c247e81b691591cca8abc44 independently reproduced across 53 files; source unchanged; 0 paid calls. Landing 1440/768/390/320, workspace 1280/768/430/390/360/320, ten workspaces, Hindi/Telugu route sweep and login Hindi persistence/Telugu/English restore, synthetic denied login, capture audio denial/local WAV, review/dependencies, focus/completion/replan, knowledge/learning/family/budget/privacy. Synthetic extraction at 390px rejected truncated schema, explicit retry accepted, two mocked requests, focus and replan passed. This is real browser execution with synthetic Auth/provider only, not new genuine provider or hosted verification. Prior evidence: Owner Windows receipt ui-acceptance-859796b6-b125-43a8-b8bd-5b4308d09144.json: landing PASS, workspace FAIL at login document.lang (en vs hi-IN), synthetic extraction not run, 0 paid calls, source unchanged. Exact cause: the test-only login HTML requested /login.mjs, but the normal localhost allowlist intentionally excludes that module (404); the module and language handlers never ran. The workspace settings locale is independently persisted. Corrected exact fixture asset routing without opening production routes; login readiness marker, initially disabled form controls, bounded navigation/language/reload checks, Hindi/Telugu/English and login session persistence assertions. Targeted 11/11 local tests include exact HTTP fixture assets, actual module handlers in JS VM and truncated/valid/dependency extraction and denied third request. These are synthetic, not a genuine browser or provider result. Both corrected CDP invocations exited 4294930433 / Crashpad 0x6D before rendering; in-app browser could not reach isolated fixture port. Owner normal-Windows corrected full harness pending; previous real landing/workspace/manual-device evidence retained. Earlier Phase 5 evidence: Owner Windows initial failure: invalid numeric CSS selector and Escape focus restore, corrected. Isolated CDP rerun 4294930433 / Crashpad 0x6D before rendering. Genuine in-app browser nonbillable local acceptance: landing nav/demo/language/backtrack 320/390/768/1440, 10 routes at 320/360/390/430/768/1280, 50 mobile route touch-target checks, all ten Hindi and Telugu routes at 390, actual Escape focus restoration, zero reported browser errors. Actual manual capture/dependency/stale-denial/focus/completion/replan, malformed and admitted silent WAV, pending cancel and granted-record discard, learning assessment and quoted script, knowledge citation/reject, reverse goals, family review/reject, expenses/limit, memory delete/export/reload/clear/reset. After subsequent defect fixes reloaded browser verified discard status, past completion window denied and new next-day plan approved with completion preserved. Full Windows three-part harness, physical device/assistive QA and synthetic extraction/login fixture rerun remain separate, not passed here.",
+    "live": "Prior genuine English flagship, Notion lifecycle, Supabase two-user isolation, SDK health/PDFium retained; no new paid or external mutations, hosted reviewer not provisioned.",
+    "acceptanceCounts": {
+      "CODE COMPLETE AND VERIFIED": 14,
+      "CODE COMPLETE — LIVE VERIFICATION REQUIRED": 26,
+      "BLOCKED BY ENVIRONMENT": 6,
+      "EXTERNAL RUNTIME REQUIRED": 4,
+      "CREDENTIALS REQUIRED": 2,
+      "ENTITLEMENT REQUIRED": 4
+    },
+    "sourceScan": {
+      "candidateFiles": 237,
+      "scanned": 237,
+      "violations": 0,
+      "privateTrackedPresent": 0,
+      "remoteMatches": true,
+      "passed": true
+    },
+    "specHashes": {
+      "v3": "6c5a662854ec0b3a5db87182403e44ba3ec8e6d13ae0226600aeb6491a8c25fb",
+      "mobile": "1efa474113f756f4be0f4f6ae93d4e9cb08cf3c46dc1bb0817516bdac8e957b7"
+    },
+    "browserReceipt": {
+      "sourceFingerprint": "8916860c357787ad9bad9c6d6ba5ee3d73e5c10c4c247e81b691591cca8abc44",
+      "passed": true,
+      "sourceUnchanged": true,
+      "paidCalls": 0,
+      "scope": "owner Windows direct Chromium; landing/workspace-login/synthetic extraction PASS; fingerprint independently recomputed",
+      "receipt": "ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json"
+    },
+    "manualBrowser": {
+      "date": "2026-12-29 IST",
+      "scope": "Genuine in-app browser manual checks, nonbillable local review; not full isolated Windows CDP acceptance or actual provider/Auth",
+      "landing": {
+        "widths": [
+          320,
+          390,
+          768,
+          1440
+        ],
+        "navLinksVisible": 23,
+        "overflow": false,
+        "languageSelection": true,
+        "completedDemo": true,
+        "backtrackInvalidatesLater": true
+      },
+      "workspace": {
+        "widths": [
+          320,
+          360,
+          390,
+          430,
+          768,
+          1280
+        ],
+        "routes": 10,
+        "layoutChecks": 60,
+        "mobileTouchTargetChecks": 50,
+        "hindiRoutes": 10,
+        "teluguRoutes": 10,
+        "escapeClosedAndRestoredFocus": true,
+        "sourcePersistence": true,
+        "journey": [
+          "manual capture",
+          "dependency ordering",
+          "stale candidate rejected",
+          "focus start and completion",
+          "elapsed completion window rejected",
+          "new window approved",
+          "knowledge evidence",
+          "shared action review/reject",
+          "reverse goal draft",
+          "learning 100% keyword assessment (one attempt)",
+          "source-audio script, live audio disabled",
+          "family review/reject",
+          "expense INR 50.25 and limit INR 100 (INR 49.75 remaining)",
+          "memory save/delete",
+          "JSON export",
+          "privacy clear preserves tasks",
+          "synthetic workspace reset",
+          "malformed WAV denied",
+          "valid silent WAV admitted",
+          "pending mic cancel and granted mic discard",
+          "post-fix discard notice"
+        ]
+      },
+      "providerCalls": 0,
+      "consoleErrors": 0,
+      "limitations": [
+        "Full dedicated Windows harness rerun not returned",
+        "No live provider or hosted Auth test",
+        "Physical device, screen reader and codecs beyond WAV not reverified"
+      ],
+      "postFixSourceHashes": {
+        "src/domain.mjs": "88643f5a692dbbf6e962337ace9b14943e1207fbf6b03c6c8831ad01135f6f11",
+        "public/app.mjs": "ec0a86a77de73889fbbc32f3e338ce008a45566dacad46c690eb5f65d17cccbb",
+        "public/i18n.mjs": "b5459d1bcc4f6d1b2bd800de6a1a8a09de62fc9b622e58ed61659f59dd52eb46",
+        "scripts/browser-check.mjs": "1d95c98ed28f4e0850e7cc17c51d2b7f1db800c32c9f258a6c2ebe972edb8b19"
+      }
+    },
+    "finalBrowserClosure": {
+      "ownerReceipt": "ui-acceptance-859796b6-b125-43a8-b8bd-5b4308d09144.json",
+      "ownerReceiptFingerprint": "ab3e38ac0a3cc28c92df3b7d7f96f3ee00ccaa4b46dfbdfd38f7f49370420263",
+      "landing": true,
+      "workspace": false,
+      "syntheticExtraction": "not run",
+      "paidCalls": 0,
+      "correctedBrowserResult": "PASS - complete owner Windows three-stage run; exact current source fingerprint independently matched",
+      "targetedLocalTests": "11/11",
+      "regression": "257/257 JavaScript tests; 116 modules; loopback 27 static/7 denied, 18.803 ms, zero external requests; 68-file protected Vercel artifact PASS; 237 source candidates scanned, zero violations/private tracked paths.",
+      "security": "No new paid or external requests, credential/limit changes, reviewer account creation, source publication or hosted deployment. Exact login/i18n bytes checked in Vercel artifact; test fixture routes and scripts excluded. Local production /login.html still redirects to /app; hosted Auth behavior is not verified by fixture.",
+      "correctedReceipt": "ui-acceptance-1905ceb3-7cea-41ba-8a26-63a81598a01b.json",
+      "correctedFingerprint": "8916860c357787ad9bad9c6d6ba5ee3d73e5c10c4c247e81b691591cca8abc44",
+      "correctedResults": {
+        "landing": true,
+        "workspace": true,
+        "syntheticExtraction": true,
+        "passed": true,
+        "paidCalls": 0,
+        "sourceUnchanged": true
+      },
+      "coveredFiles": 53,
+      "architecture": "49 top sections, 218 numbered subsections, 10 appendices, 37-question significant-component rubric; exact original/current hashes, all requirement IDs and local source/evidence links tested. Documentation regeneration tested in a temporary isolated copy; reviewed architecture and phase5 receipt metadata preserved."
+    }
   }
 }
