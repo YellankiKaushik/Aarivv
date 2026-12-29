@@ -24,6 +24,14 @@ export function receiptDraft(doc){
 }
 export function sourceDigest(doc){require(doc&&typeof doc.text==='string','Choose a source');const lines=doc.text.split(/\r?\n/).map((quote,i)=>({quote:quote.trim(),line:i+1})).filter(x=>x.quote.length>=15&&x.quote.length<=350).slice(0,4);require(lines.length,'No suitable source passages. Add notes with readable lines.');return {sourceId:doc.id,name:doc.name,lines,script:lines.map(l=>l.quote).join(' ').slice(0,600)};}
 export function createPractice(doc,objective,day=isoDay()) {require(typeof objective==='string'&&objective.trim()&&objective.length<=500,'Enter a learning objective');const digest=sourceDigest(doc);return digest.lines.map(l=>({id:uid(),sourceId:doc.id,objective:objective.trim(),question:`Recall the key point from ${doc.name}, line ${l.line}: ${l.quote.split(/\s+/).slice(0,3).join(' ')} …`,answer:l.quote,due:day,line:l.line,attempts:0,streak:0,history:[]}));}
+// Repeat practice creation is idempotent for the same source, goal and exact
+// passage. Existing review history is never replaced by a new card.
+export function addPractice(cards,doc,objective,day=isoDay()){
+ const proposed=createPractice(doc,objective,day),seen=new Set(cards.map(r=>JSON.stringify([r.sourceId,r.objective,r.line,r.answer])));
+ const added=proposed.filter(r=>!seen.has(JSON.stringify([r.sourceId,r.objective,r.line,r.answer])));
+ require(cards.length+added.length<=1000,'Recall card limit reached.');
+ return {cards:added.length?[...cards,...added]:cards,added:added.length};
+}
 export function assessRecall(card,response,day=isoDay()){require(typeof response==='string'&&response.trim()&&response.length<=5000,'Write your response');const expected=terms(card.answer);const actual=new Set(terms(response));const matched=expected.filter(t=>actual.has(t));const score=expected.length?Math.round(100*matched.length/expected.length):0;const streak=score>=80?(card.streak||0)+1:0;const interval=score>=80?Math.min(30,2**Math.min(streak,5)):score>=50?2:1;
   return {...card,attempts:(card.attempts||0)+1,streak,due:dayAfter(day,interval),history:[...(card.history||[]),{day,score,matched:matched.length,total:expected.length}].slice(-30)};
 }
