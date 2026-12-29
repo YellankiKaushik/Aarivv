@@ -3,6 +3,15 @@
 .aariv-data
 .git
 .vercel
+# Owner-provided specifications are intentionally private, even in build context.
+AARIV_CODEX_MASTER_BUILD_PROMPT_V3_FINAL.md
+AARIV_CODEX_MOBILE_FIRST_INTEGRATION_AND_RELEASE_PLAN.md
+**/credentials.json
+**/service-account*.json
+**/secrets.json
+**/*.local.json
+**/*.local.yaml
+**/*.local.yml
 node_modules
 **/__pycache__
 *.log

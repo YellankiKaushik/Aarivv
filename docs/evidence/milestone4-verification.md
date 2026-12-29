@@ -14,7 +14,7 @@
 | Deterministic scheduler | 50 tasks × 20 runs, Node 24.16.0, this Windows host: min 0.1788 ms, median 0.4072 ms, max 2.0737 ms. Local timing only; no user efficiency or provider latency claim |
 | Browser | `npm run test:browser` exit 1: isolated Chromium exit 4294930433, Crashpad `TransactNamedPipe: The pipe has been ended (0x6D)`, crash server failed to launch. No actual desktop/mobile/mic/audio/keyboard visual acceptance |
 | Nonbillable connectivity | `npm run connectivity:check` exit 1: DNS ENOTFOUND for `api.sarvam.ai`, `api.vercel.com`, `registry.npmjs.org`; TLS and HTTP not attempted. paidProbe=false each |
-| Source specification | Actual checked unchanged SHA-256 `6c5a662854ec0b3a5db87182403e44ba3ec8e6d13ae0226600aeb6491a8c25fb` — see actual machine-generated hash in `docs/traceability.json` and release gate output. |
+| Source specification | Actual checked unchanged SHA-256 `6c5a662854ec0b3a5db87182403e44ba3ec8e6d13ae0226600aeb6491a8c25fb` — see actual machine-generated hash in `docs/development/traceability.json` and release gate output. |
 
 ## Verification boundary by feature
 

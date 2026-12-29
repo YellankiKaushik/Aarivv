@@ -1,6 +1,6 @@
 # Separate Aariv runtimes (not Vercel Functions)
 
-No infrastructure is provisioned here. Optional SDK installation and Docker builds were blocked by network/daemon access. Do not use an incompatible serverless runtime for WebRTC, LiveKit dispatches, Chromium or Actual SDK cache. All configuration remains private.
+No new infrastructure is provisioned here. Earlier evidence includes installed Pipecat/LiveKit SDK/import and worker health, plus native PDFium preparation; actual media, Docker egress, account access and other optional service gates remain separate. See [current owner activation](../docs/release/OWNER_ACTIVATION.md). Do not use an incompatible serverless runtime for WebRTC, LiveKit dispatches, Chromium or Actual SDK cache. All configuration remains private.
 
 ## Actual Budget read-only service
 
@@ -15,7 +15,7 @@ Fill the Actual section of `.env` privately; set owner-authorized account and in
 
 ## Pipecat and LiveKit one-turn voice
 
-Use the Windows installation scripts in root README, or build `services/voice.Dockerfile` with `COMPONENT=pipecat` or `livekit` and the exact SDK version you verified. The image does not automatically connect to media rooms or call Sarvam. Use the existing one-use arming files for local recording/approved named LiveKit room; mount a **private** transport directory if using a container (bundle outputs remain private). LiveKit agent needs private LIVEKIT credentials. Pipecat WebRTC dev runner must stay localhost/private; do not publicly expose it. No production streaming/RTC acceptance until real SDK and permissions are tested.
+Use the Windows installation scripts in the [owner activation guide](../docs/release/OWNER_ACTIVATION.md), or build `services/voice.Dockerfile` with `COMPONENT=pipecat` or `livekit` and the exact SDK version you verified. The image does not automatically connect to media rooms or call Sarvam. Use the existing one-use arming files for local recording/approved named LiveKit room; mount a **private** transport directory if using a container (bundle outputs remain private). LiveKit agent needs private LIVEKIT credentials. Pipecat WebRTC dev runner must stay localhost/private; do not publicly expose it. No production streaming/RTC acceptance until real SDK and permissions are tested.
 
 On a protected Aariv Vercel preview, sign in as an allowed paid member. Capture → Separate voice and browser runtime → choose voice or browser, exact language, consent, optionally spoken prompt → Arm one worker turn. Copy the displayed token privately into `AARIV_WORKER_TOKEN` and set `AARIV_WORKER_URL` to exact HTTPS preview origin in the separate worker's environment. Do not copy a session cookie or Sarvam key. Grant expires in four minutes and permits only ordered transcribe → extract → optional speak, or a single browser extract; each request still needs persistent global/per-user reservation. Worker grants can be revoked; logout or privacy clear revokes. No unreviewed task mutation. In-flight provider work cannot be recalled. Import the resulting private JSON bundle in Capture; review/approve. The same Python client chooses localhost when worker env variables are absent. No external worker executed here.
 

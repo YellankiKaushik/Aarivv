@@ -1,14 +1,17 @@
-# Aariv engineering documentation
+# Aariv documentation
 
-1. [Status](STATUS.md), [roadmap](IMPLEMENTATION_ROADMAP.md), [release readiness](RELEASE_READINESS.md).
-2. [PRD](MASTER_PRD.md), [traceability](TRACEABILITY.md), machine-readable `traceability.json`.
-3. [Deep architecture](DEEP_TECHNICAL_ARCHITECTURE.md), [data contracts](SYSTEM_DATA_CONTRACTS.md), [UX](UX_FLOW_SPEC.md), [ADRs](adr/DECISIONS.md).
-4. [Source audit and provenance](REPOSITORY_AUDIT.md), [integration register](INTEGRATION_REGISTER.md), [Sarvam spec](SARVAM_INTEGRATION_SPEC.md), [capability matrix](SARVAM_CAPABILITY_MATRIX.md).
-5. [Security/privacy](SECURITY_AND_PRIVACY.md), [evaluation](TESTING_AND_EVALUATION.md), [NFR/SLO](NFR_SLO_REGISTER.md), [operational runbooks](runbooks/OPERATIONS.md), [diagrams](diagrams/ARCHITECTURE.md).
-6. [Evidence manifest](evidence/manifest.md), [submission checklist](HACKATHON_SUBMISSION_CHECKLIST.md), root implementation ledger.
+Start at the [root README](../README.md). Current release facts live in the [status](release/STATUS.md), [56-requirement closure register](release/DEVELOPMENT_CLOSURE_REGISTER.md), and definitive [owner activation checklist](release/OWNER_ACTIVATION.md). Historical reports provide evidence, not current instructions.
 
-V3 is the authoritative target; docs describe current implementation separately. No release or live-provider claim until evidence exists.
+| Subject | Authoritative reference |
+|---|---|
+| Product | [Requirements](product/MASTER_PRD.md), [UX flow](product/UX_FLOW_SPEC.md), [normative metadata](product/spec-contract.json) |
+| Architecture | [Detailed 49-section architecture](architecture/DEEP_TECHNICAL_ARCHITECTURE.md), [data and API contracts](architecture/SYSTEM_DATA_CONTRACTS.md), [diagrams](diagrams/ARCHITECTURE.md), [decisions](adr/DECISIONS.md) |
+| Guides | [Demo](guides/DEMO.md), [configuration variables](guides/CREDENTIALS.md) |
+| Integration | [Sarvam capability matrix](integrations/sarvam/SARVAM_CAPABILITY_MATRIX.md), [Sarvam API contracts](integrations/sarvam/SARVAM_INTEGRATION_SPEC.md), [external ecosystem](integrations/external/INTEGRATION_REGISTER.md) |
+| Platform | [Vercel and Supabase](deployment/VERCEL_DEPLOYMENT.md), [security/privacy](security/SECURITY_AND_PRIVACY.md), [operations](runbooks/OPERATIONS.md) |
+| Development | [Crosswalk](development/TRACEABILITY.md), [machine register](development/traceability.json), [repository audit](development/REPOSITORY_AUDIT.md), [migration map](development/MIGRATION_MAP.md), [source reuse](SOURCE_REUSE.md) |
+| Testing | [Verification](testing/TESTING_AND_EVALUATION.md), [NFR/SLO measures](testing/NFR_SLO_REGISTER.md), [evidence index](evidence/manifest.md), [ledger](evidence/IMPLEMENTATION_VERIFICATION_LEDGER.md) |
+| Release | [Current status](release/STATUS.md), [closure register](release/DEVELOPMENT_CLOSURE_REGISTER.md), [owner activation](release/OWNER_ACTIVATION.md) |
+| Historical | [Archive index](archive/README.md) — superseded narratives preserved with original dates |
 
-Current milestone 4: [as-built](FOURTH_MILESTONE_AS_BUILT.md), [measured verification](evidence/milestone4-verification.md), [Vercel deployment](../VERCEL_DEPLOYMENT.md), [separate runtimes](../services/README.md). Hosted durable backend selection deferred; no public production release or successful live provider result.
-
-Current phase: [source reuse and license provenance](SOURCE_REUSE.md), [actual measured evidence](evidence/execution-phase-verification.md), [V3 traceability](TRACEABILITY.md).
+The private owner specifications are unchanged and deliberately untracked. Public normative metadata contains only already-published headings/IDs and hashes; original hash/structure is checked when available.

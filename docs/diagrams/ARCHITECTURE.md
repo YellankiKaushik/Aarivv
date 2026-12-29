@@ -1,4 +1,4 @@
-# Architecture diagrams — current local implementation
+# Architecture diagrams — local and protected hosted boundaries
 
 ```mermaid
 flowchart LR
@@ -8,6 +8,11 @@ flowchart LR
   Http --> Adapter[Sarvam REST adapter]
   Adapter -->|HTTPS / fixed paths / private key| Sarvam[Sarvam APIs]
   Adapter --> Quota[Local reservation ledger]
+  Browser -->|HTTPS member session| Cloud[Protected Vercel Node function]
+  Cloud --> Auth[Supabase Auth and private RPC]
+  Auth --> Store[Versioned workspace and scoped receipts]
+  Cloud --> Adapter
+  Cloud --> Worker[Separate signed worker grants]
 ```
 
 ```mermaid
@@ -80,4 +85,4 @@ erDiagram
   WORKSPACE ||--o{ MEMORY : opts_in
 ```
 
-Diagrams are source only; rendering not verified in environment. Deploy topology currently loopback on owner machine (no public deployment, cloud DB, worker, queue or multi-instance admission).
+Diagrams describe as-built bounded local paths and the protected hosted artifact. Existing Supabase and public Vercel landing evidence are distinct from current candidate hosted verification; optional workers must run separately. No broker, autonomous paid background job or production capacity claim. Mermaid source is intended for GitHub; renderer availability is recorded in final verification.

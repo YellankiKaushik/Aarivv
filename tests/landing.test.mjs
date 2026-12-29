@@ -53,7 +53,7 @@ test('Actual HTTP root and workspace routes remain separate; public sample creat
   for(const path of ['/app','/app/','/app.html']){const r=await fetch(base+path);assert.equal(r.status,200);const body=await r.text();assert.match(body,/name="aariv-runtime" content="local"/);assert.match(body,/id="view"/);}
   const login=await fetch(base+'/login.html',{redirect:'manual'});assert.equal(login.status,302);assert.equal(login.headers.get('location'),'/app');
   for(const asset of ['/landing.css','/landing.mjs','/landing-demo.mjs','/src/domain.mjs','/showcase/today.png','/showcase/review.png','/showcase/desktop.png','/showcase/everyday.png','/manifest.webmanifest','/sw.mjs']){const r=await fetch(base+asset);assert.equal(r.status,200,asset);assert.ok((await r.arrayBuffer()).byteLength>0,asset);}
-  for(const path of ['/.env','/.aariv-data/verification/activation.json','/docs/CREDENTIALS.md','/server.mjs'])assert.equal((await fetch(base+path)).status,404,path);
+  for(const path of ['/.env','/.aariv-data/verification/activation.json','/docs/guides/CREDENTIALS.md','/server.mjs'])assert.equal((await fetch(base+path)).status,404,path);
   assert.equal((await fetch(base+'/api/plan/extract',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"consent":true}'})).status,403);
   assert.equal(calls,0);
  }finally{await new Promise(r=>server.close(r));}

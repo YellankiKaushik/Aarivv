@@ -61,7 +61,7 @@ export const atStatus={
 };
 export const impStatus={
  0:item(V,'Workspace and AGENTS preflight, V3 hash, pinned source review, independent code decision'),
- 1:item(P,'docs/REPOSITORY_AUDIT.md, THIRD_PARTY_NOTICES.md, pinned refs','Organizer permission and full dependency audit'),
+ 1:item(P,'docs/development/REPOSITORY_AUDIT.md, THIRD_PARTY_NOTICES.md, pinned refs','Organizer permission and full dependency audit'),
  2:item(P,'Official REST and SDK contracts, gated credit plan, single failed smoke','DNS/actual entitlements/catalog'),
  3:item(P,'PRD, traceability, 49-section architecture index','Detailed technical rubric and human golden cases'),
  4:item(V,'Offline npm ci, build and base module tests, lockfile, private config and HTTP guard'),

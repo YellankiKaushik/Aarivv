@@ -1,0 +1,7 @@
+# Verification and evaluation
+
+> Historical snapshot from the previously published baseline. The [current documentation index](../README.md), [release status](../release/STATUS.md) and [owner activation](../release/OWNER_ACTIVATION.md) supersede old instructions. Do not execute historical paid commands.
+
+Run `npm ci --offline --ignore-scripts --no-audit --no-fund`, `npm run build`, `npm test`. Contract tests substitute synthetic HTTP responses and never use vendor credentials; actual local HTTP tests use an in-process listener, verify CSP/CSRF/consent and missing key behavior. See `tests/domain.test.mjs`, `tests/api.test.mjs` and `evidence/manifest.md`. AT identifiers are subset tests, not blanket acceptance.
+
+Golden fixture basis: fixed reference day 2026-12-26 IST. EN: `Read for 30 minutes; Call tomorrow` → two rows, first 30 minutes, second unknown, due 2026-12-27. TE: `చదవాలి` regression is synthetic adapter response only. HI: `नमस्ते` is synthetic translated response only. Code-mix, noise, actual audio, names, numbers, human corrections and date accuracy evaluation not yet run. No WER/CER, human language scores, time-saving or provider latency claims. No real private user content in fixtures. AT-53 scheduler 50 tasks ×20 measured local runs (see evidence), not real user/time-to-draft timing. Validate browser journeys and complete mobile, keyboard, microphone permission/denied, audio and reload acceptance on a reachable local browser.

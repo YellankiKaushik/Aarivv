@@ -1,7 +1,7 @@
 // Redacted configuration inventory only. Never print env values or make calls.
 import {readFileSync,existsSync,writeFileSync} from 'node:fs';
 import {parseEnv} from 'node:util';
-const path='docs/CREDENTIALS.md';
+const path='docs/guides/CREDENTIALS.md';
 const source=readFileSync(path,'utf8'), template=parseEnv(readFileSync('.env.example','utf8'));
 const local=existsSync('.env')?parseEnv(readFileSync('.env','utf8')):{};
 const processValue=k=>Object.entries(process.env).find(([name])=>name.toUpperCase()===k)?.[1];

@@ -23,7 +23,7 @@ Additional actual owner ports:
 
 Hazlo upstream MIT license (blob `b9408637c3d83c652a383ad9fbca05147e42abaa`) is retained unmodified in `licenses/Hazlo-MIT.txt`. The inspected trees of the other three repositories did not expose a top-level LICENSE/NOTICE; selective reuse of owner-authored material is based on the owner's explicit authorization. No third-party component redistribution rights inferred. Publication license and remote release remain separate gates.
 
-All four GitHub repository links are documented in V3 and the supplemental plan. No upstream repositories were modified, no Git push, and no public deployment was performed.
+All four GitHub repository links are documented in the unchanged V3 and supplemental plan. No upstream repositories were modified during the source-port phase. That phase did not push/deploy; the user subsequently published Aariv. Current acceptance and publication boundaries are in [release status](release/STATUS.md).
 
 ## Official Sarvam Podcast Generator
 
