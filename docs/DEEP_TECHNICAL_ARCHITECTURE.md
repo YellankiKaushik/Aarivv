@@ -7,7 +7,7 @@ All numbered template sections and numbered subsection headings below are derive
 
 # 0. Document Governance
 
-**Current:** Draft as-built index, owner Yellanki Kaushik. Version 0.1.0, 2026-12-26. No public release, formal review or approval.
+**Current:** Version 0.1.0, 29 Dec 2026 IST; owner controls publication. V3 and mobile specifications remain unchanged. **Source/evidence:** [AGENTS.md](../AGENTS.md); [STATUS.md](STATUS.md); [DEVELOPMENT_CLOSURE_REGISTER.md](DEVELOPMENT_CLOSURE_REGISTER.md).
 
 **Detail and evidence:** [Governance](STATUS.md).
 
@@ -15,31 +15,31 @@ All numbered template sections and numbered subsection headings below are derive
 
 ## 0.1 Document Identity
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](STATUS.md).
+Aariv 0.1.0 / owner Yellanki Kaushik / as-built evidence at 29 Dec IST. [Details](STATUS.md).
 
 ## 0.2 Document Purpose
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](STATUS.md).
+Describes current bounded product and pending release gates, not target claims. [Details](STATUS.md).
 
 ## 0.3 Intended Audience
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](STATUS.md).
+Owner/operator, reviewer, engineering and judges. [Details](STATUS.md).
 
 ## 0.4 Ownership
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](STATUS.md).
+Owner controls paid requests, publication and private accounts. [Details](STATUS.md).
 
 ## 0.5 Review and Approval
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](STATUS.md).
+No candidate hosted or formal external sign-off; saved Windows receipt verified. [Details](STATUS.md).
 
 ## 0.6 Revision History
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](STATUS.md).
+Phase 4/5 and final browser correction recorded in closure register. [Details](STATUS.md).
 
 # 1. Executive Technical Overview
 
-**Current:** Local browser + Node server and a Vercel artifact with authenticated durable-store contract; no actual cloud resources provisioned.
+**Current:** Local browser/Node and generated protected Vercel routes use one domain model. Existing Supabase infrastructure and short English flagship genuinely verified; corrected Windows browser suite passed. Hosted candidate not deployed. **Source/evidence:** [server.mjs](../server.mjs); [cloud/handler.mjs](../cloud/handler.mjs); [src/domain.mjs](../src/domain.mjs).
 
 **Detail and evidence:** [Overview](SYSTEM_DATA_CONTRACTS.md).
 
@@ -47,19 +47,19 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 1.1 System Summary
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Voice/text intake, reviewed tasks, dependency-aware plan, focus and completion, plus connected intelligence workspaces. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 1.2 One-Minute Architecture
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Public demo -> manual/private app -> reviewed domain operations -> optional gated services. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 1.3 Architecture at a Glance
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Deployment unit: local process or Vercel function/static; existing Supabase, separately run SDKs. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 # 2. Problem, Goals, Scope, and Constraints
 
-**Current:** Voice-to-action scope, local/manual and live-capable guards; no autonomous external writes.
+**Current:** Voice-to-action, intelligence workspaces and reviewed side effects; no automatic spending or external writes. Original 56 AT gates retained. **Source/evidence:** [MASTER_PRD.md](MASTER_PRD.md); [src/orchestration.mjs](../src/orchestration.mjs).
 
 **Detail and evidence:** [Goals](MASTER_PRD.md).
 
@@ -67,39 +67,39 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 2.1 Problem Statement
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](MASTER_PRD.md).
+Unstructured input needs trusted actionable tasks rather than autonomous execution. [Details](MASTER_PRD.md).
 
 ## 2.2 Business Goals
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](MASTER_PRD.md).
+Reduce entry/planning friction without unverified time-saved claims. [Details](MASTER_PRD.md).
 
 ## 2.3 Technical Goals
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](MASTER_PRD.md).
+Canonical validation, reviewed effects, recoverable state and cost caps. [Details](MASTER_PRD.md).
 
 ## 2.4 Non-Goals
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](MASTER_PRD.md).
+No autonomous sending/payment, no arbitrary hosted agent execution, no unapproved deployment. [Details](MASTER_PRD.md).
 
 ## 2.5 In Scope
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](MASTER_PRD.md).
+Landing, workspace task lifecycle, bounded knowledge/learning/family/budget and gated integrations. [Details](MASTER_PRD.md).
 
 ## 2.6 Out of Scope
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](MASTER_PRD.md).
+Unsupported raw Office, arbitrary complex PDFs, general external PDF page mapping and continuous background sync outside bounded paths. [Details](MASTER_PRD.md).
 
 ## 2.7 Assumptions
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](MASTER_PRD.md).
+Node 24; optional documented credentials and exact service scope; existing project. [Details](MASTER_PRD.md).
 
 ## 2.8 Constraints
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](MASTER_PRD.md).
+No paid calls without authorization, no quota changes, no credentials shipped. [Details](MASTER_PRD.md).
 
 # 3. Stakeholders and Architecture Drivers
 
-**Current:** Student/professional multilingual planning; traceability, source provenance and safe cost boundaries.
+**Current:** Owner, students, professionals and authorized reviewers; shared private task lifecycle with explicit approval, provenance and cost safeguards. **Source/evidence:** [public/app.mjs](../public/app.mjs); [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md).
 
 **Detail and evidence:** [Drivers](MASTER_PRD.md).
 
@@ -107,19 +107,19 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 3.1 Stakeholder Register
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](MASTER_PRD.md).
+Owner/operator, private authenticated member, restricted reviewer, anonymous demo visitor. [Details](MASTER_PRD.md).
 
 ## 3.2 Architecture Drivers
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](MASTER_PRD.md).
+Privacy, exact provenance, multilingual access, bounded request and deterministic plan logic. [Details](MASTER_PRD.md).
 
 ## 3.3 Architecture Principles
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](MASTER_PRD.md).
+Local-first, approval before change, fail-closed externally, distinguish mock from live. [Details](MASTER_PRD.md).
 
 # 4. Requirements Baseline
 
-**Current:** All V3 requirement IDs and crosswalk generated from original. No release-complete FR.
+**Current:** FR/NFR/SV/EXT/WF/LEV/AT/SEC/IMP matrices and 56 scoped acceptance outcomes retained. No full release-complete FR asserted. **Source/evidence:** [traceability.json](traceability.json); [DEVELOPMENT_CLOSURE_REGISTER.md](DEVELOPMENT_CLOSURE_REGISTER.md).
 
 **Detail and evidence:** [Requirements](TRACEABILITY.md).
 
@@ -127,23 +127,23 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 4.1 Functional Requirements
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TRACEABILITY.md).
+30 FR IDs retained; traceability JSON points to implementation and AT gates. [Details](TRACEABILITY.md).
 
 ## 4.2 Non-Functional Requirements
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TRACEABILITY.md).
+22 NFR IDs; local measurements do not establish hosted SLOs. [Details](TRACEABILITY.md).
 
 ## 4.3 Quality Attribute Scenarios
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TRACEABILITY.md).
+DAG, stale confirm, cross-user denial, outage/retry, locale/rendering fixtures and real browser. [Details](TRACEABILITY.md).
 
 ## 4.4 Requirements Traceability
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TRACEABILITY.md).
+FR/NFR/SV/EXT/WF/LEV/AT/SEC/IMP and 56 scoped AT rows preserved. [Details](TRACEABILITY.md).
 
 # 5. System Context and Boundaries
 
-**Current:** Browser, local HTTP or protected Vercel function, domain, Sarvam, separate transport workers and guarded external adapters; remote E2E pending.
+**Current:** Public demo is synthetic; app boundary is local loopback or signed/Auth-protected cloud; provider and dedicated runtime calls are gated. **Source/evidence:** [server.mjs](../server.mjs); [cloud/handler.mjs](../cloud/handler.mjs); [diagrams/ARCHITECTURE.md](diagrams/ARCHITECTURE.md).
 
 **Detail and evidence:** [Context](diagrams/ARCHITECTURE.md).
 
@@ -151,27 +151,27 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 5.1 System of Interest
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](diagrams/ARCHITECTURE.md).
+Core browser and domain, explicit local/server/cloud boundaries. [Details](diagrams/ARCHITECTURE.md).
 
 ## 5.2 Actors
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](diagrams/ARCHITECTURE.md).
+Anonymous demo, private workspace member, isolated reviewer, owner. [Details](diagrams/ARCHITECTURE.md).
 
 ## 5.3 External Systems
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](diagrams/ARCHITECTURE.md).
+Sarvam, existing Supabase, optional Calendar/Notion/RAGFlow/Actual/RTC/browser providers. [Details](diagrams/ARCHITECTURE.md).
 
 ## 5.4 System Context Diagram
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](diagrams/ARCHITECTURE.md).
+Architecture diagram in linked supplement; not actual topology proof. [Details](diagrams/ARCHITECTURE.md).
 
 ## 5.5 Trust Boundaries
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](diagrams/ARCHITECTURE.md).
+Same-origin UI/API, server-only key, authenticated DB RPC, explicitly scoped worker/external calls. [Details](diagrams/ARCHITECTURE.md).
 
 # 6. Solution Strategy
 
-**Current:** Fresh dependency-free local modular monolith; Node 24 and browser ES modules.
+**Current:** Native Node 24 and browser ES modules; selected attributed ports within the canonical domain; separate optional SDK workers. **Source/evidence:** [package.json](../package.json); [SOURCE_REUSE.md](SOURCE_REUSE.md); [adr/DECISIONS.md](adr/DECISIONS.md).
 
 **Detail and evidence:** [Strategy](adr/DECISIONS.md).
 
@@ -179,19 +179,19 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 6.1 Architectural Approach
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](adr/DECISIONS.md).
+Modular monolith in native ES modules, optional isolated runtimes. [Details](adr/DECISIONS.md).
 
 ## 6.2 Major Architecture Decisions
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](adr/DECISIONS.md).
+ADR for local-first, Vercel output, existing private DB and gated side effects. [Details](adr/DECISIONS.md).
 
 ## 6.3 Technology Stack
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](adr/DECISIONS.md).
+Node 24, native browser, optional Python/SDK/Docker; no mandatory new local dependencies. [Details](adr/DECISIONS.md).
 
 # 7. High-Level Architecture
 
-**Current:** Original frontend, pure domain module, HTTP boundary, Sarvam adapter.
+**Current:** Browser presentation, pure domain/intelligence, local HTTP/API, protected cloud and isolated runtime components. **Source/evidence:** [public/app.mjs](../public/app.mjs); [src/domain.mjs](../src/domain.mjs); [cloud/handler.mjs](../cloud/handler.mjs).
 
 **Detail and evidence:** [High level](diagrams/ARCHITECTURE.md).
 
@@ -199,27 +199,27 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 7.1 Logical Architecture
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](diagrams/ARCHITECTURE.md).
+UI -> canonical domain -> HTTP or protected backend -> allowed services. [Details](diagrams/ARCHITECTURE.md).
 
 ## 7.2 Container Architecture
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](diagrams/ARCHITECTURE.md).
+Local Node process; hosted static/function; separate SDK runtime when activated. [Details](diagrams/ARCHITECTURE.md).
 
 ## 7.3 C4 Container Diagram
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](diagrams/ARCHITECTURE.md).
+Linked C4/context representation covers actual local and intended hosted units. [Details](diagrams/ARCHITECTURE.md).
 
 ## 7.4 Dependency Map
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](diagrams/ARCHITECTURE.md).
+UI imports pure logic; cloud/store handles private persistence; provider and connector modules are boundaries. [Details](diagrams/ARCHITECTURE.md).
 
 ## 7.5 Dependency Criticality
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](diagrams/ARCHITECTURE.md).
+Domain/local browser required; providers optional with manual degradation. [Details](diagrams/ARCHITECTURE.md).
 
 # 8. Detailed Component Design
 
-**Current:** Four named actual components, responsibilities, inputs/outputs, failure boundaries and tests.
+**Current:** Five significant boundaries and 37-question component-level rubric below. Concrete implementation and external-runtime limitations are explicitly distinguished. **Source/evidence:** [SYSTEM_DATA_CONTRACTS.md](SYSTEM_DATA_CONTRACTS.md); [src/orchestration.mjs](../src/orchestration.mjs); [cloud/store.mjs](../cloud/store.mjs).
 
 **Detail and evidence:** [Components](SYSTEM_DATA_CONTRACTS.md).
 
@@ -227,7 +227,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 9. Runtime Architecture
 
-**Current:** Draft/preview/confirm, focus timestamps, local storage or cloud versioned CAS, per-user leases and reviewed action receipts.
+**Current:** Capture to draft, revision-bound preview, approval, focus timestamp, completion and adaptive replan. Cloud CAS/lease and durable receipts; local browser persistence. **Source/evidence:** [src/domain.mjs](../src/domain.mjs); [public/app.mjs](../public/app.mjs); [cloud/store.mjs](../cloud/store.mjs).
 
 **Detail and evidence:** [Runtime](SYSTEM_DATA_CONTRACTS.md).
 
@@ -235,31 +235,31 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 9.1 Runtime Model
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Loopback HTTP or hosted dispatch; async requests bounded; no background paid jobs. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 9.2 Primary Request Flow
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Capture review -> candidate -> version-checked approval -> focus -> completion -> new candidate. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 9.3 Critical Workflow Documentation
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Workspaces use central task model, source provenance and shared inbox. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 9.4 Concurrency Model
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Cloud CAS, lease and durable reservations; browser local draft invalidation. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 9.5 Transaction Boundaries
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Approved state revision and scoped durable external receipt; no silent retry across uncertain write. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 9.6 Idempotency
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Unique request IDs, stable exact confirmation, explicit duplicate denial. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 # 10. API and Interface Architecture
 
-**Current:** Exact routes, input bounds, envelope, session, CSRF and provider contracts.
+**Current:** Fixed HTTP allowlists and typed JSON; cloud authentication, CSRF, size limits, approved inputs and conditional provider/connector dispatch. **Source/evidence:** [server.mjs](../server.mjs); [cloud/handler.mjs](../cloud/handler.mjs); [api/sarvam.mjs](../api/sarvam.mjs).
 
 **Detail and evidence:** [APIs](SYSTEM_DATA_CONTRACTS.md).
 
@@ -267,31 +267,31 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 10.1 Interface Catalogue
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Static paths, session, workspace, provider, connectors and worker grants allowlisted. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 10.2 HTTP API Standards
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+JSON envelopes, exact origin, CSRF, body limits, approved task/source inputs. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 10.3 Endpoint Specification
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+See server/handler route dispatch; no arbitrary endpoint forwarding. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 10.4 Standard Error Model
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Safe typed error codes and redacted correlation IDs; no secret/provider body dump. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 10.5 API Compatibility
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Schema version 1 and validated state; no general public compatibility SLA. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 10.6 Contract Testing
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+API/cloud fixture tests and actual local health/deny checks; genuine vendor subset distinguished. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 # 11. Event-Driven and Messaging Architecture `[CONDITIONAL]`
 
-**Current:** N/A broker/topics/messaging: no event infrastructure; local version receipts/history only.
+**Current:** No external event bus, brokers, queues or DLQ; bounded in-process operations, durable explicit request/job receipts, no autonomous retry. **Source/evidence:** [cloud/provider.mjs](../cloud/provider.mjs); [cloud/store.mjs](../cloud/store.mjs).
 
 **Detail and evidence:** [Events](SYSTEM_DATA_CONTRACTS.md).
 
@@ -299,35 +299,35 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 11.1 Messaging Overview
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+No external message infrastructure; local event handlers and stored receipts only. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 11.2 Topic/Queue Catalogue
 
-Not deployed; consult milestone 4 as-built for any prepared cloud component. [Details](SYSTEM_DATA_CONTRACTS.md).
+N/A: no topic/queue broker deployed. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 11.3 Event Contract
 
-Not deployed; consult milestone 4 as-built for any prepared cloud component. [Details](SYSTEM_DATA_CONTRACTS.md).
+Internal draft revisions and job/request records, not a public message bus. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 11.4 Delivery Semantics
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+N/A broker delivery; explicit request/receipt and duplicate admission. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 11.5 Retry Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+No automatic paid retry; explicit retry after known rejection, known-job polling only. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 11.6 Dead-Letter Handling
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+N/A DLQ; uncertain request and typed exception retained instead. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 11.7 Schema Evolution
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Versioned state validator; not an event-stream schema registry. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 # 12. Data Architecture
 
-**Current:** Schema 1 local records plus private relational cloud schema/CAS and durable global/user quota SQL; actual DB not provisioned. Data contracts, migration and export validation.
+**Current:** Canonical versioned JSON and private Supabase SQL/RPC. Previous actual migration, two-member isolation, quota/job/family revocation and cleanup verified; hosted candidate and restore not yet accepted. **Source/evidence:** [src/domain.mjs](../src/domain.mjs); [cloud/store.mjs](../cloud/store.mjs); [deployment/supabase/001_aariv_production.sql](../deployment/supabase/001_aariv_production.sql).
 
 **Detail and evidence:** [Data](SYSTEM_DATA_CONTRACTS.md).
 
@@ -335,63 +335,63 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 12.1 Data Architecture Overview
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Local versioned snapshot or private per-user relational metadata + canonical JSON. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.2 Data Ownership
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Member owns workspace; owner controls separate external connectors; reviewer separate scope. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.3 Conceptual Data Model
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Task graph, slots, focus, sources, memory, learning, family, ledger plus cloud members/sessions/jobs/receipts. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.4 Entity Relationship Diagram
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+See linked data contracts and actual SQL; no public DB access. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.5 Physical Database Schema
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Existing migrations 001/003/004/006 previously applied; SQL and actual prior isolation receipts. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.6 Data Dictionary
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Domain validation plus SQL schema, RPC inputs and exact types are source of truth. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.7 Transaction Model
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+CAS version / lease plus transactional quota reservation, scoped receipt. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.8 Consistency Model
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Local snapshot version, cloud CAS; no offline merge claim. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.9 Index Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Actual SQL indexes/unique constraints; no measured hosted query plans. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.10 Data Lifecycle
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Explicit export/reset/delete, scoped jobs and revoked grants; provider retention not verified. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.11 Retention Policy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Retention policy requires owner/provider/hosted confirmation; no invented duration beyond implemented expiry. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.12 Schema Migration Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Additive SQL and versioned local import; migration/rollback verification on existing database before hosted release. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.13 Data Quality
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Strict shapes, DAG, dates, integer paise, source exact quote and validated audio/doc formats. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 12.14 Data Lineage
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Stored exact selected source quote, reviewed inbox contribution and task provenance; no fabricated page mapping. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 # 13. Security Architecture
 
-**Current:** Threat boundaries, cookie/CSRF, fixed provider URL, CSP, bounds and ledger. Not public security acceptance.
+**Current:** Explicit origin and session controls, private authenticated storage, CSRF, provider consent/quotas, reviewed external actions and scoped reviewer policy. No production security certification. **Source/evidence:** [cloud/config.mjs](../cloud/config.mjs); [cloud/handler.mjs](../cloud/handler.mjs); [tests/cloud.test.mjs](../tests/cloud.test.mjs).
 
 **Detail and evidence:** [Security](SECURITY_AND_PRIVACY.md).
 
@@ -399,71 +399,71 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 13.1 Security Objectives
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Protect private workspace, consent, scope, credentials and budget. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.2 Asset Inventory
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Private state, account session, env secrets, media/document input, external receipts. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.3 Attack Surface
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Static allowlist, Auth, UI upload, provider/connector and runtime boundary. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.4 Threat Model
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Same origin, CSRF, body/format admission, typed route and private data isolation tests. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.5 Authentication
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Hosted Supabase Auth membership; fixture login is not genuine account authentication. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.6 Authorization
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Separate member/owner/paid/connector checks and expiry-bound reviewer allowlist. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.7 Session Management
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Hashed scoped session, cookie, CSRF, revocation and expiry; actual previous two-user proof. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.8 Secrets Management
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Ignored .env, build/source scans, server-only assignments. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.9 Encryption
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+HTTPS hosted required; secure cookie and private keys; no new encryption-at-rest claim. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.10 Input Security
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Exact validation of task data, JSON bounds, image/PDF/audio admission, registered routes. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.11 Audit Logging
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Redacted provider diagnostics and durable scoped receipts. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.12 Security Logging and Monitoring
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Typed errors, redacted trace and health; no production paging dashboard. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.13 Software Supply Chain Security
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Dependency-free core, pinned optional source/runtime attribution, formal transitive review before release. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.14 Vulnerability Management
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Local scans and tests; no formal vulnerability certification or production scan. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.15 Security Testing
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Actual local HTTP protected artifact tests and prior Supabase isolation; hosted gate pending. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 13.16 Security Exceptions
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Temporary fixture only in loopback; optional services off unless approved. [Details](SECURITY_AND_PRIVACY.md).
 
 # 14. Privacy and Data Protection `[CONDITIONAL]`
 
-**Current:** Consent, minimization, transient audio, local data export/deletion; provider retention unverified.
+**Current:** Selected-input minimization, private export/delete, redacted logs; user consent and retained provider/hosted retention unknown. **Source/evidence:** [src/orchestration.mjs](../src/orchestration.mjs); [cloud/family.mjs](../cloud/family.mjs); [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md).
 
 **Detail and evidence:** [Privacy](SECURITY_AND_PRIVACY.md).
 
@@ -471,27 +471,27 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 14.1 Personal Data Inventory
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Private tasks, documents, audio, memory, learning, family and budget; no personal secrets in public demo. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 14.2 Data Minimization
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Only selected required fields with explicit processing consent; separate local/hosted boundaries. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 14.3 Data Subject Operations
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Edit/delete/reset/export; hosted backup retention and subject process still to verify. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 14.4 Data Residency
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+No independent region/residency attestation; owner verify existing provider/project region. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 14.5 Sensitive Data Logging
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+No raw provider body, secrets or raw task text in diagnostic records. [Details](SECURITY_AND_PRIVACY.md).
 
 # 15. Infrastructure and Deployment Architecture
 
-**Current:** Loopback Node and Vercel Build Output API target. Separate SDK runtimes; chosen durable backend, real TLS and deployment pending. See root VERCEL_DEPLOYMENT.md.
+**Current:** Local loopback plus protected Vercel Build Output API artifact and existing Supabase. Prior hosted route health only; deployment of candidate requires owner. Separate optional worker processes. **Source/evidence:** [scripts/build-vercel.mjs](../scripts/build-vercel.mjs); [services/README.md](../services/README.md); [VERCEL_DEPLOYMENT.md](../VERCEL_DEPLOYMENT.md).
 
 **Detail and evidence:** [Infrastructure](adr/DECISIONS.md).
 
@@ -499,51 +499,51 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 15.1 Environment Matrix
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](adr/DECISIONS.md).
+Anonymous/local review, private local, protected hosted target and separate optional runtime environments. [Details](adr/DECISIONS.md).
 
 ## 15.2 Cloud/Platform Architecture
 
-Not deployed; consult milestone 4 as-built for any prepared cloud component. [Details](adr/DECISIONS.md).
+Existing Supabase and Vercel artifact; no new project or candidate deploy. [Details](adr/DECISIONS.md).
 
 ## 15.3 Deployment Diagram
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](adr/DECISIONS.md).
+See actual output and architecture diagram; not production topology proof. [Details](adr/DECISIONS.md).
 
 ## 15.4 Network Architecture
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](adr/DECISIONS.md).
+Loopback restriction, exact approved origins, hosted HTTPS, signed scoped worker route. [Details](adr/DECISIONS.md).
 
 ## 15.5 Port and Protocol Matrix
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](adr/DECISIONS.md).
+Local 4173/4174; fixture random loopback ports; hosted HTTPS; worker URL configured privately. [Details](adr/DECISIONS.md).
 
 ## 15.6 Compute Architecture
 
-Not deployed; consult milestone 4 as-built for any prepared cloud component. [Details](adr/DECISIONS.md).
+Single Node local process or Node 24 function, provider remotely optional. [Details](adr/DECISIONS.md).
 
 ## 15.7 Container Architecture
 
-Not deployed; consult milestone 4 as-built for any prepared cloud component. [Details](adr/DECISIONS.md).
+Separate Docker/Python runtimes for relevant integrations; no core container requirement. [Details](adr/DECISIONS.md).
 
 ## 15.8 Kubernetes Architecture
 
-Not deployed; consult milestone 4 as-built for any prepared cloud component. [Details](adr/DECISIONS.md).
+N/A Kubernetes: no cluster defined or provisioned. [Details](adr/DECISIONS.md).
 
 ## 15.9 Infrastructure as Code
 
-Not deployed; consult milestone 4 as-built for any prepared cloud component. [Details](adr/DECISIONS.md).
+SQL migrations and Vercel Build Output API; no Terraform or infra provisioning. [Details](adr/DECISIONS.md).
 
 ## 15.10 DNS and Certificates
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](adr/DECISIONS.md).
+Existing hosted origin, exact TLS/auth check still required for candidate. [Details](adr/DECISIONS.md).
 
 ## 15.11 Environment Configuration
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](adr/DECISIONS.md).
+Server-only keys, explicit flags, app/runtime config validation and no public credentials. [Details](adr/DECISIONS.md).
 
 # 16. Scalability and Performance Architecture
 
-**Current:** Local scheduler fixture measured; live/provider/public scalability and capacity unmeasured.
+**Current:** Local functional/health measures and deterministic graph corpus, not a production workload or capacity benchmark. **Source/evidence:** [NFR_SLO_REGISTER.md](NFR_SLO_REGISTER.md); [tests/domain.test.mjs](../tests/domain.test.mjs); [scripts/release-check.mjs](../scripts/release-check.mjs).
 
 **Detail and evidence:** [Performance](NFR_SLO_REGISTER.md).
 
@@ -551,35 +551,35 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 16.1 Workload Model
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](NFR_SLO_REGISTER.md).
+Bounded task/source/input size and one reviewed user workflow; no concurrent user benchmark. [Details](NFR_SLO_REGISTER.md).
 
 ## 16.2 Performance Targets
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](NFR_SLO_REGISTER.md).
+Deterministic feasible schedule and responsive layouts; production targets not measured. [Details](NFR_SLO_REGISTER.md).
 
 ## 16.3 Scaling Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](NFR_SLO_REGISTER.md).
+Potential stateless function/DB scale; no tested autoscaling plan. [Details](NFR_SLO_REGISTER.md).
 
 ## 16.4 Bottlenecks
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](NFR_SLO_REGISTER.md).
+Provider latency, DB/CAS and CPU-bound planning; no production profiling. [Details](NFR_SLO_REGISTER.md).
 
 ## 16.5 Connection Pools
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](NFR_SLO_REGISTER.md).
+No custom managed connection pool; Supabase HTTP/RPC boundary. [Details](NFR_SLO_REGISTER.md).
 
 ## 16.6 Cache Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](NFR_SLO_REGISTER.md).
+Service worker only public assets; no private HTML/API caching. [Details](NFR_SLO_REGISTER.md).
 
 ## 16.7 Performance Test Results
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](NFR_SLO_REGISTER.md).
+100-case DAG corpus and local release health evidence; not load results. [Details](NFR_SLO_REGISTER.md).
 
 # 17. Reliability and Resilience
 
-**Current:** Bounded provider and polling timeouts, no automatic retry, kill switch on certain errors; manual fallback remains.
+**Current:** Bounded timeouts, manual recovery, explicit reapproval and no unreviewed retries. Durable uncertainty retained. **Source/evidence:** [api/sarvam.mjs](../api/sarvam.mjs); [cloud/provider.mjs](../cloud/provider.mjs); [public/cloud-client.mjs](../public/cloud-client.mjs).
 
 **Detail and evidence:** [Resilience](runbooks/OPERATIONS.md).
 
@@ -587,51 +587,51 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 17.1 Reliability Objectives
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Preserve reviewed state, refuse stale/invalid operations, safe degradation. [Details](runbooks/OPERATIONS.md).
 
 ## 17.2 Failure Mode Catalogue
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Missing mic, invalid file, schema rejection, 401/429, unavailable service and conflicts. [Details](runbooks/OPERATIONS.md).
 
 ## 17.3 Timeout Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Bounded provider and cloud requests; finite job polling. [Details](runbooks/OPERATIONS.md).
 
 ## 17.4 Retry Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+No unattended retry; explicit retry with input retained, known job polls only. [Details](runbooks/OPERATIONS.md).
 
 ## 17.5 Circuit Breakers
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Billing denial kill-switch; no general distributed circuit breaker. [Details](runbooks/OPERATIONS.md).
 
 ## 17.6 Bulkheads
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Core manual path stays independent of optional provider and runtime. [Details](runbooks/OPERATIONS.md).
 
 ## 17.7 Backpressure
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Input limits, quota/reservation and explicit concurrency/lease guards. [Details](runbooks/OPERATIONS.md).
 
 ## 17.8 Load Shedding
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Deny invalid/overlimit/unauthorized requests; no load shedding benchmark. [Details](runbooks/OPERATIONS.md).
 
 ## 17.9 Graceful Degradation
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Manual capture/review available; explain service disabled. [Details](runbooks/OPERATIONS.md).
 
 ## 17.10 High Availability
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+No hosted HA evidence; local process single instance. [Details](runbooks/OPERATIONS.md).
 
 ## 17.11 Network Partition Behavior
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Preserve local draft/last approved and require explicit cloud conflict recovery. [Details](runbooks/OPERATIONS.md).
 
 # 18. Backup, Restore, and Disaster Recovery
 
-**Current:** Local JSON export/import; no automated backups, RPO/RTO TBD until measured restore drill.
+**Current:** Local JSON export and validation; no automatic remote backup policy verified. Actual hosted restore and recovery objectives unmeasured. **Source/evidence:** [src/domain.mjs](../src/domain.mjs); [runbooks/OPERATIONS.md](runbooks/OPERATIONS.md).
 
 **Detail and evidence:** [Recovery](runbooks/OPERATIONS.md).
 
@@ -639,27 +639,27 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 18.1 Backup Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Local private JSON export; hosted backup policy and retention not verified. [Details](runbooks/OPERATIONS.md).
 
 ## 18.2 Restore Procedure
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Import validated schema and source links; actual hosted restore drill pending. [Details](runbooks/OPERATIONS.md).
 
 ## 18.3 Disaster Scenarios
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Loss of unsaved draft/media, backend failure, conflicting revision; no silent overwrite. [Details](runbooks/OPERATIONS.md).
 
 ## 18.4 Recovery Objectives
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+No measured RPO/RTO or SLA. [Details](runbooks/OPERATIONS.md).
 
 ## 18.5 Disaster Recovery Test
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Synthetic restore/invalid import local tests; hosted drill remains owner-gated. [Details](runbooks/OPERATIONS.md).
 
 # 19. Observability Architecture
 
-**Current:** Redacted provider trace (operation, model, elapsed, status, usage if available); local health. No monitoring/alerts infrastructure.
+**Current:** Redacted timing, model, status, usage and fixed diagnostic codes; health does not invoke providers. No remote paging or monitoring stack. **Source/evidence:** [api/sarvam.mjs](../api/sarvam.mjs); [cloud/provider.mjs](../cloud/provider.mjs); [scripts/release-check.mjs](../scripts/release-check.mjs).
 
 **Detail and evidence:** [Observability](SYSTEM_DATA_CONTRACTS.md).
 
@@ -667,39 +667,39 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 19.1 Observability Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Use redacted structured diagnostic and actual health/test receipt, not full raw input. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 19.2 Logging Standard
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+No keys, transcripts or raw reasoning; fixed operation/status/timing/usage where available. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 19.3 Log-Level Policy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Typed failure/diagnostic messages; no production log-level tuning evidence. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 19.4 Metrics Catalogue
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Provider timing/usage, local health latency, counts/denials; actual hosted SLO metrics pending. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 19.5 Distributed Tracing
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+No distributed tracing system; scoped correlation ID only. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 19.6 Health Checks
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Local /api/health and protected candidate config-only health; no paid probes. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 19.7 Dashboards
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+No production dashboard; ignored private verification receipts. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 19.8 Alert Catalogue
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Provider/billing notice and test failures; automated paging not deployed. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 # 20. Service-Level Engineering
 
-**Current:** Targets only, measured local test subsets; no contractual SLA.
+**Current:** Targets / measured local subsets only, no contractual SLA or hosted error budget. **Source/evidence:** [NFR_SLO_REGISTER.md](NFR_SLO_REGISTER.md); [RELEASE_READINESS.md](RELEASE_READINESS.md).
 
 **Detail and evidence:** [SLO](NFR_SLO_REGISTER.md).
 
@@ -707,23 +707,23 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 20.1 Service-Level Indicators
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](NFR_SLO_REGISTER.md).
+Local response time/test counts, provider latency/usage receipts; hosted SLIs unmeasured. [Details](NFR_SLO_REGISTER.md).
 
 ## 20.2 Service-Level Objectives
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](NFR_SLO_REGISTER.md).
+Local targets only; no operational SLO acceptance without actual measurements. [Details](NFR_SLO_REGISTER.md).
 
 ## 20.3 Error Budget
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](NFR_SLO_REGISTER.md).
+No production error budget calculated. [Details](NFR_SLO_REGISTER.md).
 
 ## 20.4 SLA
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](NFR_SLO_REGISTER.md).
+No contractual SLA. [Details](NFR_SLO_REGISTER.md).
 
 # 21. Testing and Quality Engineering
 
-**Current:** Node built-in tests, synthetic contracts, actual local HTTP checks; live/browser evaluation blocked.
+**Current:** Node tests, synthetic contract fixtures, Windows direct Chromium landing/workspace/login/recovery PASS, prior actual English provider and scoped infrastructure receipts. Physical/hosted/novel live verification separate. **Source/evidence:** [tests/login-browser-fixture.test.mjs](../tests/login-browser-fixture.test.mjs); [scripts/ui-browser-acceptance.mjs](../scripts/ui-browser-acceptance.mjs); [evidence/manifest.md](evidence/manifest.md).
 
 **Detail and evidence:** [Testing](TESTING_AND_EVALUATION.md).
 
@@ -731,51 +731,51 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 21.1 Test Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TESTING_AND_EVALUATION.md).
+Deterministic unit, bounded adapter/contract, artifact checks and direct Chromium local. [Details](TESTING_AND_EVALUATION.md).
 
 ## 21.2 Unit Testing
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TESTING_AND_EVALUATION.md).
+Domain DAG, validation, intelligence, scheduling, provenance and expense tests. [Details](TESTING_AND_EVALUATION.md).
 
 ## 21.3 Integration Testing
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TESTING_AND_EVALUATION.md).
+HTTP fixture, cloud-store and optional runtime contracts; actual prior service receipts separate. [Details](TESTING_AND_EVALUATION.md).
 
 ## 21.4 API Contract Testing
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TESTING_AND_EVALUATION.md).
+Strict Sarvam schema, fault response, consent and request guard tests. [Details](TESTING_AND_EVALUATION.md).
 
 ## 21.5 End-to-End Testing
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TESTING_AND_EVALUATION.md).
+Windows three-stage, source-fingerprint pass; synthetic login/extraction distinct from genuine provider. [Details](TESTING_AND_EVALUATION.md).
 
 ## 21.6 Performance Testing
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TESTING_AND_EVALUATION.md).
+Named local scheduler and loopback samples only. [Details](TESTING_AND_EVALUATION.md).
 
 ## 21.7 Security Testing
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TESTING_AND_EVALUATION.md).
+Credential exclusion, route protection, isolation and denied external actions; hosted gate pending. [Details](TESTING_AND_EVALUATION.md).
 
 ## 21.8 Resilience Testing
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TESTING_AND_EVALUATION.md).
+Truncated response/retry, quota denial, preserved plan, conflict, offline manual recovery. [Details](TESTING_AND_EVALUATION.md).
 
 ## 21.9 Data Migration Testing
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TESTING_AND_EVALUATION.md).
+Schema import validator, SQL fixture and prior existing migrations; hosted rollback/restore pending. [Details](TESTING_AND_EVALUATION.md).
 
 ## 21.10 Test Data Management
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TESTING_AND_EVALUATION.md).
+Generated original silent WAV, synthetic task/doc/account, private ignored receipts. [Details](TESTING_AND_EVALUATION.md).
 
 ## 21.11 Quality Gate
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](TESTING_AND_EVALUATION.md).
+One local consolidated suite, protected artifact and actual Windows PASS; no publication until owner. [Details](TESTING_AND_EVALUATION.md).
 
 # 22. CI/CD and Release Engineering
 
-**Current:** Reproducible commands, no package dependencies; CI pipeline, release commit and deployment TBD.
+**Current:** Offline Node build/test, protected Vercel artifact check and read-only source scan. Manual reviewed branch publication; no auto CI/CD deployment. **Source/evidence:** [scripts/check.mjs](../scripts/check.mjs); [scripts/release-source-check.mjs](../scripts/release-source-check.mjs); [VERCEL_DEPLOYMENT.md](../VERCEL_DEPLOYMENT.md).
 
 **Detail and evidence:** [CI/CD](RELEASE_READINESS.md).
 
@@ -783,43 +783,43 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 22.1 Source-Control Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+Existing main SHA preserved; dirty candidate reviewed on owner-approved branch, no push done. [Details](RELEASE_READINESS.md).
 
 ## 22.2 CI Pipeline
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+No remote CI configured; use offline npm commands and local source checks. [Details](RELEASE_READINESS.md).
 
 ## 22.3 CD Pipeline
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+No automatic deployment; explicit owner approval of private preview first. [Details](RELEASE_READINESS.md).
 
 ## 22.4 Pipeline Stage Specification
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+Install offline -> test -> build -> release:check -> release:vercel -> source check; Windows browser receipt. [Details](RELEASE_READINESS.md).
 
 ## 22.5 Artifact Management
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+Generated .vercel/output ignored, 68-file scan; no private assets included. [Details](RELEASE_READINESS.md).
 
 ## 22.6 Deployment Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+Protected preview on existing project then owner verification before production. [Details](RELEASE_READINESS.md).
 
 ## 22.7 Production Verification
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+Existing prior health only; authorized synthetic protected preview verifier next. [Details](RELEASE_READINESS.md).
 
 ## 22.8 Rollback Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+Known approved source version and private backup; real hosted rollback not tested. [Details](RELEASE_READINESS.md).
 
 ## 22.9 Release Versioning
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+0.1.0 and source fingerprint; final approved publication commit not yet created. [Details](RELEASE_READINESS.md).
 
 # 23. Operations and Production Support
 
-**Current:** Local and protected preview/deployment/rollback runbooks; no production on-call, incident or hosted rollback evidence.
+**Current:** Owner controls local operation, service flags, publication and incident recovery. No production on-call or verified remote rollback yet. **Source/evidence:** [runbooks/OPERATIONS.md](runbooks/OPERATIONS.md); [README.md](../README.md).
 
 **Detail and evidence:** [Operations](runbooks/OPERATIONS.md).
 
@@ -827,31 +827,31 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 23.1 Operational Ownership
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Owner administers service configuration and authorizes publication; no shared personal credentials. [Details](runbooks/OPERATIONS.md).
 
 ## 23.2 On-Call Model
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+No staffed production on-call rotation. [Details](runbooks/OPERATIONS.md).
 
 ## 23.3 Incident Severity
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Use auth/security/data/cost gate blocker severity; no incident SLA. [Details](runbooks/OPERATIONS.md).
 
 ## 23.4 Incident Response
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Disable flags/revoke scope, preserve redacted evidence, do not retry uncertain writes. [Details](runbooks/OPERATIONS.md).
 
 ## 23.5 Runbook Template
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Use linked operations and existing Vercel instructions; record actual outcome. [Details](runbooks/OPERATIONS.md).
 
 ## 23.6 Post-Incident Review
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+No production post-incident exercise performed. [Details](runbooks/OPERATIONS.md).
 
 # 24. Scheduled and Background Processing
 
-**Current:** PNG and restricted 1–5-page PDF Document AI job, bounded manual polls, durable scoped job metadata contract. No background scheduler.
+**Current:** Document AI bounded known-job polls and durable scoped metadata; in-app due reminders; no autonomous scheduled provider jobs. **Source/evidence:** [api/sarvam.mjs](../api/sarvam.mjs); [cloud/provider.mjs](../cloud/provider.mjs); [src/orchestration.mjs](../src/orchestration.mjs).
 
 **Detail and evidence:** [Jobs](SARVAM_INTEGRATION_SPEC.md).
 
@@ -859,11 +859,11 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 24.1 Job Catalogue
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Document job starts only after consent; known ID polls bounded, private scope and no scheduled provider retries. In-app due reminder computed on render; no cron. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 # 25. External Dependencies and Integrations
 
-**Current:** All EXT/SV tracked; repository evidence partial, no imported components; live account unverified.
+**Current:** Sarvam capabilities, four owner ports and attributed podcast source; Notion verified; Calendar/RAGFlow/Actual/RTC/Browser-Use verification gated. FamilyBridge/Tutor exact identities remain unresolved. **Source/evidence:** [INTEGRATION_REGISTER.md](INTEGRATION_REGISTER.md); [SOURCE_REUSE.md](SOURCE_REUSE.md); [SARVAM_CAPABILITY_MATRIX.md](SARVAM_CAPABILITY_MATRIX.md).
 
 **Detail and evidence:** [Integrations](INTEGRATION_REGISTER.md).
 
@@ -871,19 +871,19 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 25.1 Dependency Inventory
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](INTEGRATION_REGISTER.md).
+Documented Sarvam and listed external SDK/services, actual source ports and unresolved FamilyBridge/Tutor identity. [Details](INTEGRATION_REGISTER.md).
 
 ## 25.2 Dependency Contract
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](INTEGRATION_REGISTER.md).
+Guarded exact API/runtime contracts with credential, capability and entitlement gates. [Details](INTEGRATION_REGISTER.md).
 
 ## 25.3 Vendor Failure Strategy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](INTEGRATION_REGISTER.md).
+Manual fallback, fail closed, no unreviewed retry or host fallback. [Details](INTEGRATION_REGISTER.md).
 
 # 26. Configuration Management
 
-**Current:** Private .env, opt-in flags, request-count caps, port. Fixed allowlist, no externally controllable endpoints.
+**Current:** Private ignored .env; explicit feature flags, validation, separate local/hosted/runtime configuration; no secrets in client. **Source/evidence:** [.env.example](../.env.example); [scripts/env-config.mjs](../scripts/env-config.mjs); [cloud/config.mjs](../cloud/config.mjs).
 
 **Detail and evidence:** [Configuration](SARVAM_INTEGRATION_SPEC.md).
 
@@ -891,23 +891,23 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 26.1 Configuration Catalogue
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Ignored env variables, local ports, provider/connector flags, exact origins and private worker config. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 ## 26.2 Configuration Precedence
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Explicit process/env config, local review forced nonbillable, hosted server-only configuration. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 ## 26.3 Dynamic Configuration
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+No remote dynamic config service; owner applies reviewed settings and restarts/redeploys manually. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 ## 26.4 Feature Flags
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Live, realtime, dubbing, connectors and mutation opt-in; no quota changes. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 # 27. Local Development Guide
 
-**Current:** Node 24 and npm; offline install/check/test/start; no external account required for manual path.
+**Current:** Node 24, npm ci --offline, local review mode, build/test and browser acceptance. Existing services optional. **Source/evidence:** [README.md](../README.md); [scripts/start-review.mjs](../scripts/start-review.mjs).
 
 **Detail and evidence:** [Development](../README.md).
 
@@ -915,47 +915,47 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 27.1 Prerequisites
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+Node 24/npm and Chromium for browser checks; optional SDKs only where enabled. [Details](../README.md).
 
 ## 27.2 Repository Setup
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+Existing working tree; npm ci --offline, no fresh repo or overwrite. [Details](../README.md).
 
 ## 27.3 Environment Configuration
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+Privately retain existing .env; review mode needs no provider keys. [Details](../README.md).
 
 ## 27.4 Dependency Startup
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+npm run start:review; optional worker startup documented separately. [Details](../README.md).
 
 ## 27.5 Database Initialization
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+Existing Supabase migrations retained; no new project. [Details](../README.md).
 
 ## 27.6 Build
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+npm run build; npm run release:vercel for protected artifact. [Details](../README.md).
 
 ## 27.7 Start Application
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+npm run start:review at :4174 or npm start at :4173. [Details](../README.md).
 
 ## 27.8 Verify Environment
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+npm run env:check and release:check, no paid probes. [Details](../README.md).
 
 ## 27.9 Run Tests
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+npm test; npm run test:ui-browser; source fingerprint receipt private. [Details](../README.md).
 
 ## 27.10 Common Setup Problems
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+Normal Windows Chrome if isolated Crashpad fails; exact service-specific config only when needed. [Details](../README.md).
 
 # 28. Repository and Source-Code Architecture
 
-**Current:** Actual source paths public/, src/, api/, tests/, scripts/, docs/. Git root present; working-tree changes not committed or published.
+**Current:** Original canonical modules plus selective source ports; no wholesale upstream import. Git candidate uncommitted; secrets and generated outputs excluded. **Source/evidence:** [AGENTS.md](../AGENTS.md); [.gitignore](../.gitignore); [SOURCE_REUSE.md](SOURCE_REUSE.md).
 
 **Detail and evidence:** [Repo](../README.md).
 
@@ -963,23 +963,23 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 28.1 Repository Structure
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+public/, src/, api/, cloud/, services/, integrations/, tests/, scripts/, docs/, deployment/. [Details](../README.md).
 
 ## 28.2 Dependency Rules
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+Pure domain independent of network; adapters bounded and optional. [Details](../README.md).
 
 ## 28.3 Coding Standards
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+Native ES modules, maintained source attribution and typed guards; no new core dependency. [Details](../README.md).
 
 ## 28.4 Development Workflow
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](../README.md).
+Implement -> targeted test -> verify -> register; final nonbillable regression. [Details](../README.md).
 
 # 29. Architecture Decision Records
 
-**Current:** ADR-001 through ADR-019 recorded. No retroactive proof or prior import.
+**Current:** Recorded architecture decisions in ADR register; owner approves publication and paid/remote actions. **Source/evidence:** [adr/DECISIONS.md](adr/DECISIONS.md); [AGENTS.md](../AGENTS.md).
 
 **Detail and evidence:** [Decisions](adr/DECISIONS.md).
 
@@ -987,7 +987,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 30. Risks, Limitations, and Technical Debt
 
-**Current:** Critical risks DNS, optional credentials/SDKs, browser acceptance, reuse permission, public security and scope.
+**Current:** Hosted/device/entitlement and service runtime gates, supported format boundaries and license eligibility; final Windows browser suite passed. **Source/evidence:** [DEVELOPMENT_CLOSURE_REGISTER.md](DEVELOPMENT_CLOSURE_REGISTER.md); [RELEASE_READINESS.md](RELEASE_READINESS.md).
 
 **Detail and evidence:** [Risk](RELEASE_READINESS.md).
 
@@ -995,23 +995,23 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 30.1 Risk Register
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+Actual physical/hosted/provider/runtime and entitlement gate risks in register. [Details](RELEASE_READINESS.md).
 
 ## 30.2 Technical Debt Register
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+Supported-input limits, optional runtime and detailed hosted measurement debt. [Details](RELEASE_READINESS.md).
 
 ## 30.3 Known Limitations
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+Unsupported arbitrary complex docs, continuous remote sync, autonomous agents and unknown APIs not claimed. [Details](RELEASE_READINESS.md).
 
 ## 30.4 Architecture Exceptions
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](RELEASE_READINESS.md).
+Fixture test route isolated, review provider off, no production exception granted. [Details](RELEASE_READINESS.md).
 
 # 31. Capacity and Cost Engineering
 
-**Current:** No measured Sarvam cost or actual balance; conservative request caps, not credit units.
+**Current:** Request count caps, genuine prior provider usage receipts, no independently reconciled current monetary balance or measured production economics. **Source/evidence:** [SARVAM_CAPABILITY_MATRIX.md](SARVAM_CAPABILITY_MATRIX.md); [cloud/provider.mjs](../cloud/provider.mjs).
 
 **Detail and evidence:** [Cost](SARVAM_INTEGRATION_SPEC.md).
 
@@ -1019,23 +1019,23 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 31.1 Capacity Model
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Bounded local input and request counts; no current production capacity estimate. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 ## 31.2 Capacity Forecast
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+No real user-load forecast; require measurement before scale decisions. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 ## 31.3 Cost Drivers
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Actual model tokens/audio/document jobs and separate external hosting, not request count equals rupees. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 ## 31.4 Unit Economics
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Prior genuine usage receipts retained; real remaining balance and price reconciliation owner action. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 # 32. Migration and Upgrade Strategy `[CONDITIONAL]`
 
-**Current:** Schema 1 export validation; N/A previous production migration, no legacy import.
+**Current:** Versioned state export/import, additive SQL migrations on existing project; no claim of deployed new candidate migration or rollback. **Source/evidence:** [src/domain.mjs](../src/domain.mjs); [deployment/supabase/001_aariv_production.sql](../deployment/supabase/001_aariv_production.sql); [VERCEL_DEPLOYMENT.md](../VERCEL_DEPLOYMENT.md).
 
 **Detail and evidence:** [Migration](SYSTEM_DATA_CONTRACTS.md).
 
@@ -1043,27 +1043,27 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 32.1 Current State
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Local canonical schema plus existing private DB migration receipts. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 32.2 Target State
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Same schema and guarded hosted candidate; no new project. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 32.3 Migration Phases
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Review backup/config and migrations, protected preview, owner approval then publication. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 32.4 Data Migration
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Validated JSON import; SQL migration scripts; hosted restore changes require approval. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 ## 32.5 Cutover Plan
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SYSTEM_DATA_CONTRACTS.md).
+Existing origin and exact fingerprint; rollback to prior known release, no candidate cutover done. [Details](SYSTEM_DATA_CONTRACTS.md).
 
 # 33. Decommissioning Strategy
 
-**Current:** Disable live, revoke credentials privately, export/reset local data. No deployed resources to decommission.
+**Current:** Disable live/connector flags, revoke scoped reviewer/grants, export/delete private data with owner review. Existing project not destroyed; no decommission performed. **Source/evidence:** [scripts/reviewer-account.mjs](../scripts/reviewer-account.mjs); [runbooks/OPERATIONS.md](runbooks/OPERATIONS.md).
 
 **Detail and evidence:** [Decommission](runbooks/OPERATIONS.md).
 
@@ -1071,7 +1071,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 34. AI/ML Architecture Extension `[CONDITIONAL]`
 
-**Current:** 105B extraction, Saaras, Bulbul, Mayura, Prism, Dictate, PNG Document AI guarded REST; Token Factory catalog, managed deployment read and separate dubbing also implemented; one 105B network failure before response, no live verification. No tool execution.
+**Current:** English Saaras, 105B and Bulbul flagship genuinely verified. Other documented API adapters bounded; further live and entitlement checks remain. No invented endpoints or autonomous tool execution. **Source/evidence:** [api/task-extraction.mjs](../api/task-extraction.mjs); [api/sarvam.mjs](../api/sarvam.mjs); [SARVAM_CAPABILITY_MATRIX.md](SARVAM_CAPABILITY_MATRIX.md).
 
 **Detail and evidence:** [AI](SARVAM_INTEGRATION_SPEC.md).
 
@@ -1079,35 +1079,35 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 34.1 AI Capability
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+105B, Saaras, Bulbul short English verified; other provider features conditional verification. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 ## 34.2 Model Architecture
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Documented model IDs and exact interfaces in capability matrix; no unsupported endpoint. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 ## 34.3 Prompt Architecture
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Task extraction strict schema/instructions including adapted timetable rules; source evidence and clarification. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 ## 34.4 Retrieval Architecture
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Local exact source retrieval, optional selected-source semantic/RAGFlow adapter, citations guarded. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 ## 34.5 AI Evaluation
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Local schema and adverse fixtures; genuine short English and human listening retained, new language goldens pending. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 ## 34.6 Model Failure Handling
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Preserve raw capture, deny schema/timeout/budget error, explicit review/retry. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 ## 34.7 Model Observability
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SARVAM_INTEGRATION_SPEC.md).
+Redacted model, elapsed, usage, finish/validation class; no raw reasoning or credentials. [Details](SARVAM_INTEGRATION_SPEC.md).
 
 # 35. Multi-Tenant SaaS Extension `[CONDITIONAL]`
 
-**Current:** Local profile and separate demo key; N/A multi-tenant SaaS, no shared DB. Public auth TBD.
+**Current:** Private tenant membership, session and CAS/RPC per-user storage; previous actual two-user isolation. Reviewer expiry and private-only allowlist locally tested; full protected hosted candidate pending. **Source/evidence:** [cloud/handler.mjs](../cloud/handler.mjs); [cloud/store.mjs](../cloud/store.mjs); [scripts/reviewer-account.mjs](../scripts/reviewer-account.mjs).
 
 **Detail and evidence:** [Tenancy](SECURITY_AND_PRIVACY.md).
 
@@ -1115,27 +1115,27 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 35.1 Tenant Model
 
-Not deployed; consult milestone 4 as-built for any prepared cloud component. [Details](SECURITY_AND_PRIVACY.md).
+Private member scope, role and expiry markers; anonymous synthetic demo isolated. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 35.2 Tenant Isolation
 
-Not deployed; consult milestone 4 as-built for any prepared cloud component. [Details](SECURITY_AND_PRIVACY.md).
+Per-user session, workspace CAS and scoped RPC, prior actual two-user proof. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 35.3 Tenant Provisioning
 
-Not deployed; consult milestone 4 as-built for any prepared cloud component. [Details](SECURITY_AND_PRIVACY.md).
+Admin-authorized separate member/reviewer, no open paid access. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 35.4 Tenant Deletion
 
-Not deployed; consult milestone 4 as-built for any prepared cloud component. [Details](SECURITY_AND_PRIVACY.md).
+Scoped revoke, clear private data; owner-approved exact cleanup. [Details](SECURITY_AND_PRIVACY.md).
 
 ## 35.5 Noisy-Neighbor Protection
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](SECURITY_AND_PRIVACY.md).
+Global/user reservations, lease/size guards; production noisy-neighbor benchmark not measured. [Details](SECURITY_AND_PRIVACY.md).
 
 # 36. Frontend Architecture Extension `[CONDITIONAL]`
 
-**Current:** Original responsive HTML/CSS/ES modules, client state and local browser storage. Browser acceptance blocked.
+**Current:** Original responsive HTML/CSS and ES modules; three interface languages; authentic Windows browser suite passed at six app widths and four landing widths. Mock login is not live Auth. **Source/evidence:** [public/index.html](../public/index.html); [public/app.mjs](../public/app.mjs); [public/login.mjs](../public/login.mjs).
 
 **Detail and evidence:** [Frontend](UX_FLOW_SPEC.md).
 
@@ -1143,27 +1143,27 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 36.1 Frontend Architecture
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](UX_FLOW_SPEC.md).
+Static semantic markup, browser modules, stylesheet, three locale interfaces. [Details](UX_FLOW_SPEC.md).
 
 ## 36.2 Component Hierarchy
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](UX_FLOW_SPEC.md).
+Ten workspaces plus five primary tabs, workspace sheet, login and shared UI controls. [Details](UX_FLOW_SPEC.md).
 
 ## 36.3 Client-Side State
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](UX_FLOW_SPEC.md).
+Editable draft and canonical state; stale approval invalidated, completion/replan explicit. [Details](UX_FLOW_SPEC.md).
 
 ## 36.4 Browser Storage
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](UX_FLOW_SPEC.md).
+Local JSON state in browser; cloud private snapshot with CAS and no private API cache; login locale sessionStorage separate. [Details](UX_FLOW_SPEC.md).
 
 ## 36.5 Frontend Security
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](UX_FLOW_SPEC.md).
+Escaped rendered input, CSP, same-origin, no provider key; actual login fixture module rendered then enables controls. [Details](UX_FLOW_SPEC.md).
 
 # 37. Mobile Architecture Extension `[CONDITIONAL]`
 
-**Current:** Responsive web CSS and manifest; N/A native app, mobile layout not browser verified.
+**Current:** Responsive browser/PWA, five primary tabs and workspace sheet, permissions/cancel, local persistence or cloud sync. Install, physical codecs and screen reader, OS background delivery not certified. **Source/evidence:** [public/manifest.webmanifest](../public/manifest.webmanifest); [public/capture-audio.mjs](../public/capture-audio.mjs); [public/sw.mjs](../public/sw.mjs).
 
 **Detail and evidence:** [Mobile](UX_FLOW_SPEC.md).
 
@@ -1171,7 +1171,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 38. Data Platform Extension `[CONDITIONAL]`
 
-**Current:** N/A ETL/warehouse/data lake; local text documents and literal retrieval.
+**Current:** Private typed state, bounded documents and exact source evidence, optional selected-source RAGFlow. No warehouse/lakehouse or ETL platform. **Source/evidence:** [src/intelligence.mjs](../src/intelligence.mjs); [api/ragflow.mjs](../api/ragflow.mjs).
 
 **Detail and evidence:** [Data platform](SYSTEM_DATA_CONTRACTS.md).
 
@@ -1179,7 +1179,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 39. Compliance and Control Mapping `[CONDITIONAL]`
 
-**Current:** Security control mapping only; no legal/compliance certification.
+**Current:** Security/control mapping only; no legal/regulatory or production compliance certification. **Source/evidence:** [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md); [TRACEABILITY.md](TRACEABILITY.md).
 
 **Detail and evidence:** [Compliance](SECURITY_AND_PRIVACY.md).
 
@@ -1187,7 +1187,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 40. Troubleshooting Guide
 
-**Current:** No credentials/credits, provider failure, schema, storage and local browser/network troubleshooting.
+**Current:** Explicit errors for invalid capture, failed providers, expired/bad Auth, conflict and unavailable integrations. Operator procedures in README. **Source/evidence:** [README.md](../README.md); [public/login.mjs](../public/login.mjs); [runbooks/OPERATIONS.md](runbooks/OPERATIONS.md).
 
 **Detail and evidence:** [Troubleshooting](runbooks/OPERATIONS.md).
 
@@ -1195,19 +1195,19 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 ## 40.1 Troubleshooting Matrix
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Configuration, unavailable provider, auth, capture, conflict and runtime failure mappings linked. [Details](runbooks/OPERATIONS.md).
 
 ## 40.2 Error Catalogue
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Typed provider_schema/authentication/configuration/consent/etc. redacted notices; no raw vendor response. [Details](runbooks/OPERATIONS.md).
 
 ## 40.3 Diagnostic Entry Points
 
-See the section as-built statement and linked supplement. Remaining subsection-specific quantitative/operational evidence TBD where not explicitly evidenced. [Details](runbooks/OPERATIONS.md).
+Nonbillable health, env/source/artifact checks and actual Windows browser receipt; paid verify only after approval. [Details](runbooks/OPERATIONS.md).
 
 # 41. Operational Readiness Review
 
-**Current:** No-go for live/public or full-vision release until explicit gates pass.
+**Current:** Local build, source and browser gates passed. Hosted Auth/reviewer, physical-device, novel services and formal publication authorizations remain. **Source/evidence:** [RELEASE_READINESS.md](RELEASE_READINESS.md); [VERCEL_DEPLOYMENT.md](../VERCEL_DEPLOYMENT.md).
 
 **Detail and evidence:** [Readiness](RELEASE_READINESS.md).
 
@@ -1215,7 +1215,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 42. Architecture Quality Review
 
-**Current:** Local verification subsets, unresolved browser, live, public and integration gaps.
+**Current:** 49 sections and original numbered subsections plus significant component rubric; verified links/IDs and bounded current/target review. No operational metrics invented. **Source/evidence:** [DEVELOPMENT_CLOSURE_REGISTER.md](DEVELOPMENT_CLOSURE_REGISTER.md); [traceability.json](traceability.json).
 
 **Detail and evidence:** [Quality](TRACEABILITY.md).
 
@@ -1223,7 +1223,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 43. Open Questions
 
-**Current:** Key and opt-in flags present; owner reports about 1,500 credits. DNS, actual usage reconciliation, prior reuse, public release and entitlements remain open.
+**Current:** Owner reconcile current allowance before any novel paid request, confirm entitlement, exact external credentials/runtime and source eligibility; do not repeat paid flagship. **Source/evidence:** [CREDENTIALS.md](CREDENTIALS.md); [README.md](../README.md).
 
 **Detail and evidence:** [Questions](STATUS.md).
 
@@ -1231,7 +1231,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 44. Architecture Decision Summary
 
-**Current:** One local baseline; fresh code and fixed safe boundaries.
+**Current:** Local-first, explicit review, one task domain, separate hosted data and isolated external processes. **Source/evidence:** [adr/DECISIONS.md](adr/DECISIONS.md); [src/domain.mjs](../src/domain.mjs).
 
 **Detail and evidence:** [Decision summary](adr/DECISIONS.md).
 
@@ -1239,7 +1239,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 45. Risk Summary
 
-**Current:** No release readiness; actual evidence and risks in status/security.
+**Current:** Hosted and device evidence, exact third-party licensing/eligibility, service access; no unsupported or synthetic-live claims. **Source/evidence:** [RELEASE_READINESS.md](RELEASE_READINESS.md); [DEVELOPMENT_CLOSURE_REGISTER.md](DEVELOPMENT_CLOSURE_REGISTER.md).
 
 **Detail and evidence:** [Risk summary](RELEASE_READINESS.md).
 
@@ -1247,7 +1247,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 46. Technical Debt Summary
 
-**Current:** Browser testing, real DB and multi-instance quota verification, robust general PDF, optional SDKs, provider live results and missing connectors.
+**Current:** Per-feature remaining gaps: physical/hosted verification, optional formats and device/locale quality, actual service entitlements and external identities. **Source/evidence:** [DEVELOPMENT_CLOSURE_REGISTER.md](DEVELOPMENT_CLOSURE_REGISTER.md); [INTEGRATION_REGISTER.md](INTEGRATION_REGISTER.md).
 
 **Detail and evidence:** [Debt summary](IMPLEMENTATION_ROADMAP.md).
 
@@ -1255,7 +1255,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 47. References
 
-**Current:** Pinned repositories and license dispositions, official API docs in Sarvam spec; no code imported.
+**Current:** Pinned authorized source ports, official API/SDK sources, attribution and applicable licenses retained; eligibility and formal release approval separate. **Source/evidence:** [SOURCE_REUSE.md](SOURCE_REUSE.md); [REPOSITORY_AUDIT.md](REPOSITORY_AUDIT.md); [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
 
 **Detail and evidence:** [References](REPOSITORY_AUDIT.md).
 
@@ -1263,7 +1263,7 @@ See the section as-built statement and linked supplement. Remaining subsection-s
 
 # 48. Appendices
 
-**Current:** Indexes to exact code, routes, diagrams, source references, runbooks and test evidence. Cloud SQL and service artifacts indexed in FOURTH_MILESTONE_AS_BUILT.md; no fabricated deployed resource.
+**Current:** Index of source, diagrams, interface and data contracts, evidence and runbooks; actual existing infrastructure is differentiated from unverified candidate deployment. **Source/evidence:** [README.md](README.md); [SYSTEM_DATA_CONTRACTS.md](SYSTEM_DATA_CONTRACTS.md); [evidence/manifest.md](evidence/manifest.md).
 
 **Detail and evidence:** [Appendices](README.md).
 
@@ -1311,6 +1311,52 @@ See [system contracts](SYSTEM_DATA_CONTRACTS.md), [source audit](REPOSITORY_AUDI
 
 ## Mandatory technical-element checklist
 
-[Milestone 4 as-built](FOURTH_MILESTONE_AS_BUILT.md) and [Vercel deployment](../VERCEL_DEPLOYMENT.md) supplement all sections with the cloud target, not deployed infrastructure. Part II's 37 questions are the rubric. For the four actual components, [contracts](SYSTEM_DATA_CONTRACTS.md), [security](SECURITY_AND_PRIVACY.md), [integrations](SARVAM_INTEGRATION_SPEC.md), [operations](runbooks/OPERATIONS.md), [testing](TESTING_AND_EVALUATION.md), and [ADRs](adr/DECISIONS.md) provide current answers or identified gaps. Capacity, alerting, scaling and cloud rollback remain TBD or N/A as explained; the entire 37-question component-level review is **not yet complete**. No fabricated production values.
+[Milestone 4 as-built](FOURTH_MILESTONE_AS_BUILT.md) and [Vercel deployment](../VERCEL_DEPLOYMENT.md) supplement all sections with the cloud target, not deployed infrastructure. Part II's 37 questions are the rubric. For the four actual components, [contracts](SYSTEM_DATA_CONTRACTS.md), [security](SECURITY_AND_PRIVACY.md), [integrations](SARVAM_INTEGRATION_SPEC.md), [operations](runbooks/OPERATIONS.md), [testing](TESTING_AND_EVALUATION.md), and [ADRs](adr/DECISIONS.md) provide current answers or identified gaps. Capacity, alerting, scaling and cloud rollback remain TBD or N/A as explained; the 37-question component-level review is recorded below; hosted metrics remain pending. No fabricated production values.
 
 Coverage: 49 numbered sections, 218 numbered subsections indexed from original, plus appendices. Original SHA-256: `6c5a662854ec0b3a5db87182403e44ba3ec8e6d13ae0226600aeb6491a8c25fb`.
+
+## Phase 5 — as-built component checklist (Part II questions 01–37)
+
+Scope: significant runtime boundaries rather than a separate boilerplate profile for every pure helper. The existing 0–48 index, contracts, diagrams, ADRs and runbooks remain governing details. Component grouping: **UI** `public/` (landing/demo, app, review, PWA, login); **Domain** `src/domain.mjs`, `orchestration.mjs`, `intelligence.mjs`, `task-extraction.mjs` in `api/`; **Local/API** `server.mjs`, `api/sarvam.mjs`, connectors and local store; **Cloud** `cloud/`, `api/dispatch.mjs`, `deployment/supabase/`, Vercel; **Workers** `integrations/` and `services/` (optional runtimes). Owner/maintainer is the Aariv project owner; provider/vendor owns external infrastructure. No production deployment, operational SLA or capacity benchmark has been verified. See [master closure register](DEVELOPMENT_CLOSURE_REGISTER.md) for precise AT status.
+
+| Part II question | UI | Domain | Local/API | Cloud | Optional workers |
+|---|---|---|---|---|---|
+| 01 What is it? | Mobile-first ES module app and public demo | Pure task, learning, evidence and planning modules | Native loopback HTTP, adapters and bounded local persistence | Protected Node HTTP, Supabase Auth/RPC/state, Vercel static output | Separate Pipecat/LiveKit, browser proxy, Actual and managed agent/PDF helpers |
+| 02 Why? | Capture, review and act without automatic spend | Deterministic rules independent of inference | Explicitly admitted service access | Authenticated tenant isolation and durable quota | Isolate media, SDK and network-specific work |
+| 03 Owner? | Aariv | Aariv | Aariv; external vendor owns APIs | Aariv; Supabase/Vercel managed infrastructure | Aariv; respective SDK/runtime providers |
+| 04 Responsibility | Inputs, previews, approval, accessibility | Validate state, DAG, schedule, completion, recall, evidence | Admit formats, consent, routes, job lifecycles, connector previews | Auth, CSRF, tenant CAS, job reservations and sharing | One scoped voice turn, bounded browser snapshot, read-only expense service |
+| 05 Not responsible | No direct vendor secrets, no hidden send | No external fetch or billing | No autonomous message/payment, no production auth claim | No public private state, no owner credentials in client | No unattended tool execution, unrestricted egress or payments |
+| 06 Inputs | Text, supported media, reviewer choices, saved state | Validated tasks, time windows, sources, reviewed evidence | Approved bounded JSON/audio/documents | Secure cookie, exact origin, CSRF, validated body and scoped grants | Short consented clip, signed request or approved public domain |
+| 07 Outputs | Editable reviews, tasks, local artifacts, safe notices | Structured proposals, slots, recommendation, recall revision | Redacted response/trace and typed errors | Private snapshot, session status, receipt or refusal | Transcript/proposal, attributed snapshot, bounded aggregate or media |
+| 08 Consumers | Owner/reviewer and browser | UI, server, cloud | Local UI, operator scripts | Hosted UI and gated workers | Cloud/local approved workflow |
+| 09 Dependencies | Chromium/browser APIs, local or hosted routes | Native JS only; validated provider extraction input | Node 24, optional vendor keys/runtime | Node 24, existing Supabase schema and exact origin | Pinned Python/SDK/container, optional vendor credentials/network |
+| 10 Data ownership | Browser state in manual demo, transient media/drafts | Canonical task/revision shape, no datastore | Ignored private local workspace, ledger and job state | Per-user snapshots, sessions, leases, usage, family receipts | Ephemeral bounded media/snapshot; no owner datastore |
+| 11 Interfaces | `/`, `/app`, `/login.html`, navigation and file input | Exported pure functions, `validateState`, `recommendedAction` | `/api/session`, `/api/workspace` and admitted feature routes | `/api/dispatch`, authenticated session/workspace/provider routes, SQL RPC | Scoped HTTP, one-time grants and configured signed worker interface |
+| 12 Runtime | No provider on initial load; explicit draft/review | Deterministic scheduling and revisions | Loopback server, disabled live by default | Fail closed if config/auth invalid; CAS; reviewer allowlist | Explicit start, short grant, cancel and cleanup |
+| 13 Config | Locale/preferences; private reviewer mode from server | Input parameters, settings | Ignored `.env`, `npm run start:review` forces nonbillable | Server-side Supabase keys/HMAC/origins, live flags off initially | Separate runtime env; exact worker URL, token, credentials; off by default |
+| 14 Security | CSP, escaped user data, no client secrets | State/provenance validation, no executable provider content | Same origin, size and format guards, bounded quota | Secure HttpOnly cookie, CSRF, member separate paid/external flags, expiry-bound reviewer marker | Signed/revocable grant, restricted public-page proxy, scoped bridge |
+| 15 Permissions | Microphone/files only on user action | None external | Owner-controlled account, explicit processing consent | Authorized membership, paid/connector only if explicit; reviewer denied all external routes | Dedicated entitlement/credentials and allowed domain or room |
+| 16 Sensitive data | No provider auto-send; local export/delete | No incidental context inclusion | Credentials ignored; redacted trace; bounded selected input | Account-scoped snapshots/RPCs, server-only keys | Selective inputs, no arbitrary local files or long-lived user JWT |
+| 17 Concurrency | Invalidate stale candidate; serialized cloud saves | Revision checks | Local ledger/admission and job ownership | Postgres CAS, durable lease/reservation, session and replay guard | Expiring grant steps, one session/claim; no general concurrency SLA |
+| 18 Duplicate operations | Idempotent recall, review before import | Stable IDs/duplicate inputs and exact approval | Request IDs and fail-closed uncertainty | Durable uniqueness, external claim receipt | Revoke on uncertain dispatch, no automatic repeat |
+| 19 Dependency failure | Input preserved, safe unavailable status | Refuse invalid data, retain approved plan | 401/402/429/timeout typed denial, no fallback paid request | Auth/storage denial, conflict export/reload | Missing SDK/credential/runtime disables workflow |
+| 20 Crash | Recover saved snapshot, unsaved recording may be lost | Pure computation rerunnable | Existing durable reservation prevents accidental replay | Expired lease/request remains auditable; reload private state | Revoke/expiry and isolated temporary profile cleanup |
+| 21 Timeouts | Bounded short recording, abort/cancel | Bounded task and data sizes, no I/O | Adapter abort/finite poll, exact checks in source | Storage 9 s; bounded body, worker/realtime duration | Bounded media/grant and HTTP cancellation; no indefinite session |
+| 22 Retries | User explicitly retries after preserving input | Pure recalculation safe | No automatic paid retry; poll known jobs only | Duplicate IDs denied; explicit review for new request | Stop on uncertain result, exact cleanup |
+| 23 Monitoring | Visible status and error notices | Tests and invariant assertions | Redacted private traces/health | Health reports config, no database/provider probe; redacted auth events | Worker health and read-only credential diagnostics |
+| 24 Health metrics | Corrected Windows browser gate PASS; physical/hosted QA separate | Local regression counts, deterministic outputs | Actual loopback health and 27 static/7 denials | Historical real Supabase two-user lifecycle, artifact gate; hosted unverified | Actual SDK/PDFium/health history; media and external receipts unverified |
+| 25 Alerts | In-app errors/recovery notices | Test failures | Kill switch on provider billing denial | Redacted logs; no automated paging deployed | Health/probe exit/error, no production alert service |
+| 26 Performance targets | Responsive, 44px targets; physical device QA pending | Realistic schedule, bounded input | Prior measured loopback, no production latency target asserted | No measured hosted SLO yet | Short-turn constraints; no real end-to-end media SLA |
+| 27 Tested capacity | Prior viewport widths 320–1440; no user-load benchmark | Fixtures and caps only, no load test | Local functional suite, not load | Actual two synthetic users and isolation; no production load | Health, synthetic contracts; no concurrent room/load tests |
+| 28 Scale | Browser static delivery; no scaling measured | Pure modules share no server state | One local process, not multi-tenant production | Stateless dispatch and database CAS; scale/load unverified | Separate runtime per approved service; no autoscaling claim |
+| 29 Testing | Browser harness and actual-template tests, synthetic extraction distinguished | Node domain/extraction/intelligence tests | Actual loopback no-external gate, adapter fixtures | cloud.test, reviewer-account.test, actual previous SQL/Auth evidence | Python fixtures, past SDK/PDFium health; genuine media/runtime pending |
+| 30 Deployment | Existing local `start:review`; static Vercel allowlist | Included in local/protected artifact | Local npm start only | `npm run release:vercel` produces output; owner-only protected preview | Separate Docker/venv/operator process; no auto-provision |
+| 31 Rollback | Revert reviewed source version, preserve private state | Restore compatible previous source and validated export | Disable flags; preserve ledger | Prior approved deployment, tested migration rollback procedure; actual hosted rollback pending | Stop worker/revoke grants; restore approved pinned runtime |
+| 32 Data recovery | Export/import, no silent overwrite | Validate schema and source references | Ignored local snapshot and recovery export | CAS and scoped backup procedure; actual backup/restore not yet accepted | Revoke, discard transient session, retain authorized receipt only |
+| 33 Runbook | DEMO.md, README | TESTING_AND_EVALUATION.md | runbooks/OPERATIONS.md and CREDENTIALS.md | VERCEL_DEPLOYMENT.md and protected-preview verification | INTEGRATION_REGISTER.md and environment checklist |
+| 34 Limitations | Physical microphone, localization detail and hosted acceptance | No perfect semantic authority or infeasible schedule | Paid/entitled and external services separate, local-only | No hosted receipt, invited reviewer not provisioned | No exact FamilyBridge/Tutor identities; LiveKit 401, Docker/optional services pending |
+| 35 Debt | Dynamic localization and physical/assistive QA | More golden multilingual examples | Genuine provider contracts still need approved live evidence | Operational metrics, retention/backup and hosted acceptance | Browser egress/runtime proof, actual media and connector verification |
+| 36 Decisions | Phone-first native controls, same original app | Deterministic dependency-aware core and explicit review | Dependency-free Node 24, no automatic paid calls | Existing Supabase + Vercel, exact scoped reviewer marker and explicit route allowlist | Separate workers for native SDK and network isolation; no host fallback |
+| 37 Open questions | Windows browser PASS; physical accessibility remains | Novel language and edge cases | Authorized remaining provider budget and entitlement | Owner-hosted preview, retention, deployment, alerting and performance evidence | Matching credentials/entitlement, actual worker/ICE, approved upstream identity and licensing |
+
+The rubric fills component-level current/target questions, not operational measurements or a production certification. All production-dependent values remain explicitly unverified; see AT-54 and AT-55.
