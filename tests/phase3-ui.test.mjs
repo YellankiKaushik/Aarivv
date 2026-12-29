@@ -17,6 +17,7 @@ import {LiveKitRtc} from '../public/livekit-client.mjs';
 import {Conversation} from '../public/conversation.mjs';
 import {documentFormat,previewPages} from '../public/document-preview.mjs';
 import vm from 'node:vm';
+import {CAPTURE_ACCEPT} from '../public/capture-audio.mjs';
 
 test('Draft-only inputs preserve partial text, times and checked prerequisites across a rerender, never across a different review',()=>{
   const cache=new ReviewInputs();
@@ -65,7 +66,7 @@ test('Actual app workspace templates render in every locale with long user conte
   const source=readFileSync('public/app.mjs','utf8');const boot=source.lastIndexOf('setInterval(updateClock,300);');assert.ok(boot>0);
   const setup=source.slice(0,boot).replace(/^import .*;\r?$/gm,'');
   const noop=()=>{};const storage={getItem:()=>null,setItem:()=>{throw Error('Template must not persist');}};
-  const context={D,I,O,Workflows,localized,localizedDisplay,localizedError,CloudWorkspace,BrowserRtc,LiveKitRtc,Conversation,documentFormat,previewPages,ReviewInputs,keyboardObstructs,
+  const context={CAPTURE_ACCEPT,D,I,O,Workflows,localized,localizedDisplay,localizedError,CloudWorkspace,BrowserRtc,LiveKitRtc,Conversation,documentFormat,previewPages,ReviewInputs,keyboardObstructs,
     window:{addEventListener:noop,innerHeight:844},navigator:{},sessionStorage:storage,localStorage:storage,document:{querySelector:()=>({content:'local'}),getElementById:()=>({addEventListener:noop}),addEventListener:noop},structuredClone,Intl,URL,console,fetch:()=>{throw Error('Template must not contact API');}};
   vm.runInNewContext(setup+`\nglobalThis.fixtureRender=(route,fixture,proposal)=>{state=fixture;view=route;reviewTasks=proposal;reviewReason='Captured thought';draft=null;return (route==='today'?onboarding():'')+({today,capture,goals,focus,inbox:inboxPanel,knowledge,learning,family,budget,settings}[route])()+workflows.render(route,state,{live:false,connectors:{}});};`,context);
   for(const language of ['en-IN','hi-IN','te-IN']){
@@ -83,7 +84,7 @@ test('Actual app workspace templates render in every locale with long user conte
 test('New controls maintain explicit consent, immediate stale candidate denial, local recording save, no credential fields or changed hosted sign-in endpoint',()=>{
   const js=readFileSync('public/app.mjs','utf8'),login=readFileSync('public/login.mjs','utf8'),html=readFileSync('public/login.html','utf8'),style=readFileSync('public/styles.css','utf8');
   assert.match(js,/fieldset class="prerequisites"/);assert.match(js,/querySelectorAll\('input\[type=checkbox\]:checked'\)/);assert.match(js,/if\(b\)b\.disabled=true;const msg=\$\('review-stale'\)/);
-  assert.match(js,/if\(save\)save\.disabled=false/);assert.match(js,/if\(!body\.approvedConsent&&/);assert.match(js,/body:JSON\.stringify\(\{\.\.\.body,consent:true,requestId:crypto\.randomUUID\(\)\}\)/);
+  assert.match(js,/recorded&&!clipBusy\?'':'disabled'/);assert.match(js,/recorded=wav;if\(view==='capture'\)\{listening=null;recorder=null;getRaw\(\);render\(\)/);assert.match(js,/if\(!body\.approvedConsent&&/);assert.match(js,/body:JSON\.stringify\(\{\.\.\.body,consent:true,requestId:crypto\.randomUUID\(\)\}\)/);
   assert.match(html,/id="password" type="password" autocomplete="current-password"/);assert.match(login,/fetch\('\/api\/auth\/login'/);assert.match(login,/location\.replace\('\/app'\)/);assert.match(login,/\$\('password'\)\.value=''/);assert.match(html,/aria-controls="password" aria-pressed="false"/);
   assert.match(style,/safe-area-inset-bottom/);assert.match(style,/prefers-reduced-motion:reduce/);assert.match(style,/data-keyboard-open=true/);assert.doesNotMatch(style,/body\s*\{[^}]*overflow-x\s*:\s*hidden/);
 });
@@ -95,7 +96,7 @@ test('Safe review HTTP serves all redesigned assets; review session explicitly d
   try{
     const root=await fetch(base+'/');assert.match(await root.text(),/id="product-hero"/);assert.equal(root.headers.get('set-cookie'),null);
     const workspace=await fetch(base+'/app');assert.match(await workspace.text(),/id="workspace-dialog"/);assert.match(workspace.headers.get('content-security-policy'),/script-src 'self'/);
-    for(const route of ['/styles.css','/app.mjs','/review-inputs.mjs','/workflows.mjs','/i18n.mjs','/sw.mjs']){const r=await fetch(base+route);assert.equal(r.status,200,route);assert.ok((await r.text()).length>0);}
+    for(const route of ['/styles.css','/app.mjs','/review-inputs.mjs','/capture-audio.mjs','/workflows.mjs','/i18n.mjs','/sw.mjs']){const r=await fetch(base+route);assert.equal(r.status,200,route);assert.ok((await r.text()).length>0);}
     const session=await fetch(base+'/api/session');const {csrf,provider,connectors,localRealtimeAvailable}=await session.json();assert.equal(localRealtimeAvailable,false);assert.equal(provider.mode,'local-only');assert.equal(connectors.notion,false);
     const post=(route,body)=>fetch(base+route,{method:'POST',headers:{'Content-Type':'application/json',origin:base,cookie:session.headers.get('set-cookie').split(';')[0],'x-aariv-csrf':csrf},body:JSON.stringify(body)});
     assert.equal((await post('/api/voice/realtime-status',{action:'read',consent:true})).status,503);assert.equal(worker,1);assert.equal(external,0);
