@@ -3,7 +3,10 @@ const hi={Today:'आज',Capture:'विचार लिखें', 'Goals & pla
 const te={Today:'ఈ రోజు',Capture:'ఆలోచన నమోదు','Goals & plans':'లక్ష్యాలు మరియు ప్రణాళికలు',Focus:'ఏకాగ్రత',Knowledge:'జ్ఞానం',Learning:'అభ్యాసం',Family:'కుటుంబం',Expenses:'ఖర్చులు','Settings & data':'సెట్టింగ్‌లు మరియు డేటా','Capture thought':'ఆలోచన నమోదు','Capture now':'ఆలోచన నమోదు','Start focus':'ఏకాగ్రత ప్రారంభించు','Complete task':'పని పూర్తి చేయండి','Preview schedule':'ప్రణాళిక చూడండి','Reject draft':'ముసాయిదా తిరస్కరించండి','Add task':'పని జోడించండి','Save preferences':'ప్రాధాన్యతలు సేవ్ చేయండి','Listen':'వినండి','Record':'రికార్డు చేయండి','Pause':'ఆపండి','Export JSON':'JSON ఎగుమతి','Review your proposal':'ప్రతిపాదనను సమీక్షించండి','Your next action':'తదుపరి పని','Local workspace':'స్థానిక కార్యస్థలం'};
 // Common controls, headings and release-critical guidance. User text, source
 // quotes, IDs and provider model names are intentionally never translated.
-const rows=`Planning strategy|योजना की रणनीति|ప్రణాళిక వ్యూహం
+const rows=`Microphone request cancelled.|माइक्रोफ़ोन का अनुरोध रद्द किया गया।|మైక్రోఫోన్ అభ్యర్థన రద్దయింది.
+Recording discarded.|रिकॉर्डिंग हटा दी गई।|రికార్డింగ్ తొలగించబడింది.
+Private reviewer mode (live services disabled)|निजी समीक्षक मोड (लाइव सेवाएँ बंद)|ప్రైవేట్ సమీక్షక మోడ్ (లైవ్ సేవలు నిలిపివేయబడ్డాయి)
+Planning strategy|योजना की रणनीति|ప్రణాళిక వ్యూహం
 Deadline first|समय-सीमा पहले|గడువు ముందు
 Priority first|प्राथमिकता पहले|ప్రాధాన్యత ముందు
 Quick wins first|छोटे काम पहले|చిన్న పనులు ముందు
@@ -992,6 +995,24 @@ Object.assign(hi,{'Back to Aariv':'Aariv पर वापस जाएँ','Clos
 Object.assign(te,{'Back to Aariv':'Aariv కి తిరిగి వెళ్లండి','Close':'మూసివేయండి','Sign in':'సైన్ ఇన్ చేయండి','Sign out':'సైన్ అవుట్ చేయండి','Low':'తక్కువ','Normal':'సాధారణ','High':'ఎక్కువ','Show password':'పాస్‌వర్డ్ చూపించండి','Hide password':'పాస్‌వర్డ్ దాచండి','Your day, in your own words.':'మీ రోజు, మీ మాటల్లో.'});
 Object.assign(hi,{'Main navigation':'मुख्य नेविगेशन','Original source':'मूल स्रोत'});
 Object.assign(te,{'Main navigation':'ప్రధాన నావిగేషన్','Original source':'అసలు మూలం'});
+for(const [k,h,t] of [
+ ['Review translated text','अनूदित पाठ की समीक्षा करें','అనువదించిన పాఠాన్ని సమీక్షించండి'],
+ ['Compare the original and translation before downloading or adding a follow-up.','डाउनलोड या फ़ॉलो-अप जोड़ने से पहले मूल और अनुवाद की तुलना करें।','డౌన్‌లోడ్ చేయడానికి లేదా తదుపరి చర్య జోడించడానికి ముందు అసలు పాఠం మరియు అనువాదాన్ని పోల్చండి.'],
+ ['Suggest translation follow-up','अनुवाद की अनुवर्ती कार्रवाई सुझाएँ','అనువాద తదుపరి చర్యను సూచించండి'],
+ ['Enter reviewed translated text up to 5,000 characters.','5,000 अक्षरों तक का समीक्षित अनुवाद दर्ज करें।','5,000 అక్షరాల వరకు సమీక్షించిన అనువాదాన్ని నమోదు చేయండి.'],
+ ['Translation source changed. Review the original again.','अनुवाद का स्रोत बदल गया। मूल की फिर से समीक्षा करें।','అనువాద మూలం మారింది. అసలు పాఠాన్ని మళ్లీ సమీక్షించండి.'],
+ ['Add a source-linked translation follow-up to your review inbox?','स्रोत से जुड़ी अनुवाद कार्रवाई समीक्षा इनबॉक्स में जोड़ें?','మూలానికి సంబంధించిన అనువాద తదుపరి చర్యను మీ సమీక్ష ఇన్‌బాక్స్‌కు జోడించాలా?'],
+ ['Scheduled','निर्धारित','షెడ్యూల్ చేయబడింది'],
+ ['Reference answer','संदर्भ उत्तर','సూచన సమాధానం'],
+ ['Reviewed response','समीक्षित उत्तर','సమీక్షించిన సమాధానం'],
+ ['Practice already exists for this source and objective.','इस स्रोत और उद्देश्य के लिए अभ्यास पहले से है।','ఈ మూలం మరియు లక్ష్యం కోసం అభ్యాసం ఇప్పటికే ఉంది.'],
+ ['Invalid focus time','अमान्य फ़ोकस समय','చెల్లని ఫోకస్ సమయం'],
+ ['Recall card limit reached.','स्मरण कार्ड की सीमा पूरी हो गई।','జ్ఞాపకశక్తి కార్డుల పరిమితి చేరింది.'],
+ ['Choose a short audio recording','छोटी ऑडियो रिकॉर्डिंग चुनें','చిన్న ఆడియో రికార్డింగ్ ఎంచుకోండి'],
+ ['Choose a WAV, MP3, M4A, Ogg or WebM audio clip up to 2 MB.','2 MB तक की WAV, MP3, M4A, Ogg या WebM ऑडियो क्लिप चुनें।','2 MB వరకు WAV, MP3, M4A, Ogg లేదా WebM ఆడియో క్లిప్ ఎంచుకోండి.'],
+ ['Audio decoding is not supported by this browser. Use WAV in a supported browser or type instead.','यह ब्राउज़र ऑडियो डिकोड नहीं कर सकता। समर्थित ब्राउज़र में WAV चुनें या टाइप करें।','ఈ బ్రౌజర్ ఆడియోను డీకోడ్ చేయదు. మద్దతు ఉన్న బ్రౌజర్‌లో WAV ఎంచుకోండి లేదా టైప్ చేయండి.'],
+ ['This audio format could not be decoded by your browser. Choose a WAV clip or type instead.','इस ब्राउज़र में यह ऑडियो फ़ॉर्मेट नहीं खुल सका। WAV क्लिप चुनें या टाइप करें।','ఈ ఆడియో ఫార్మాట్‌ను బ్రౌజర్ డీకోడ్ చేయలేకపోయింది. WAV క్లిప్ ఎంచుకోండి లేదా టైప్ చేయండి.']
+]){hi[k]=h;te[k]=t;}
 
 for(const [k,h,t] of [["Workspace changed; reject this draft and start a new review.","कार्यस्थान बदल गया है। इस मसौदे को अस्वीकार करके नई समीक्षा शुरू करें।","కార్యస్థలం మారింది. ఈ ముసాయిదాను తిరస్కరించి కొత్త సమీక్ష ప్రారంభించండి."],["Pause current focus before changing the plan.","योजना बदलने से पहले वर्तमान फ़ोकस रोकें।","ప్రణాళిక మార్చే ముందు ప్రస్తుత ఫోకస్‌ను పాజ్ చేయండి."],["Enter 1-25 clearly separated actions.","1 से 25 अलग-अलग कार्य दर्ज करें।","1 నుంచి 25 వరకు విడివిడిగా చర్యలను నమోదు చేయండి."],["Expense changed. Review again before confirming.","खर्च बदल गया है। पुष्टि से पहले फिर समीक्षा करें।","ఖర్చు మారింది. నిర్ధారించే ముందు మళ్లీ సమీక్షించండి."],["Weekly expense summary","साप्ताहिक खर्च सारांश","వారపు ఖర్చుల సారాంశం"],["Listen to summary","सारांश सुनें","సారాంశం వినండి"],["Only confirmed expenses for the last seven days (IST). No account details are sent for narration.","केवल पिछले सात दिनों (IST) के पुष्ट खर्च। सुनाने के लिए खाते का विवरण नहीं भेजा जाता।","గత ఏడు రోజుల (IST) నిర్ధారిత ఖర్చులు మాత్రమే. ఆడియో కోసం ఖాతా వివరాలు పంపబడవు."],["Approve sending only this expense summary to Sarvam.","केवल यह खर्च सारांश Sarvam को भेजने की अनुमति दें।","ఈ ఖర్చుల సారాంశాన్ని మాత్రమే Sarvam కు పంపడానికి అనుమతించండి."],["Review the updated summary before listening.","सुनने से पहले बदले हुए सारांश की समीक्षा करें।","వినే ముందు నవీకరించిన సారాంశాన్ని సమీక్షించండి."],["Relative dates use today in India (IST).","सापेक्ष तारीखें आज की भारतीय तारीख (IST) पर आधारित हैं।","సాపేక్ష తేదీలు నేటి భారత తేదీ (IST) ఆధారంగా ఉంటాయి."]]){hi[k]=h;te[k]=t;}
 
