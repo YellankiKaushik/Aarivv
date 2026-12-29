@@ -1,5 +1,27 @@
 # Sarvam capability matrix - current development handoff
 
+## Phase 4 documented contract reconciliation (2026-12-29 IST)
+
+Current official references consulted, without API dispatch: [models](https://docs.sarvam.ai/api/getting-started/models), [105B](https://docs.sarvam.ai/api/token-factory/models/sarvam-105b), [Saaras](https://docs.sarvam.ai/api/api-guides-tutorials/models/saaras), [text processing](https://docs.sarvam.ai/api/api-guides-tutorials/text-processing/overview), [Document Translation](https://docs.sarvam.ai/api/api-guides-tutorials/document-ai/how-to/translate), [Token Factory](https://docs.sarvam.ai/api/token-factory), [Prism](https://docs.sarvam.ai/api/token-factory/models/sarvam-prism), [Dictate](https://docs.sarvam.ai/api/api-guides-tutorials/dictate/overview), [Voice Agents](https://docs.sarvam.ai/voice-agents/overview), [dubbing create](https://docs.sarvam.ai/api-reference/creative-agents-dubbing/create-dub), [Cowork changelog](https://docs.sarvam.ai/changelog/2026/11/5). No entitlement inferred from public docs. The current catalog lists Bulbul v4 Flash; existing stable v3 explicitly retained to preserve proven genuine behavior. No unverified model upgrade or endpoint invention.
+
+| ID | Code scope/current genuine evidence | Remaining activation |
+|---|---|---|
+| SV-01 Saaras | v4 short canonical WAV, bounded batch, realtime adapters; actual English short HTTP 200; new local common-format decoding/permission recovery | Actual batch/device/other languages/realtime; explicit budget and worker entitlement |
+| SV-02 105B | V2 strict task/goal/extraction and source-grounded roles; actual English schema-valid flagship | Novel multilingual/rubric/model roles only with explicit allowance |
+| SV-03 Bulbul | Stable v3 guidance actual HTTP 200 valid WAV listened; bounded source audio/variants | Actual browser playback and novel language/podcast, credits |
+| SV-04 Mayura/Translate | Distinct formal text models / LID / transliteration, document translation TXT/static PDF job; now editable reviewed text and inbox follow-up | Real responses/export and human meaning/layout accuracy |
+| SV-05 Document AI | Bounded digitise/admitted pages, review and source-to-action; native PDFium genuine; no genuine OCR job | Approved synthetic OCR/page/table/format; document extract/schema breadth not claimed; raw complex Office/PDF excluded |
+| SV-06 Prism | Documented systemone choice/abstain fixture | Actual labeled intent and usage |
+| SV-07 Token Factory | V2 model catalog public 200, actual 105B; allowlisted embedding/speech role fixtures | Actual selected role/ranking vs baseline |
+| SV-08 Dictate | Documented short clip with dated model and raw/cleaned review | Actual original consented note; no send |
+| SV-09 Voice Agents | Scoped managed deployment and headless operator SDK/import contracts; public docs say API/SDK access on request | Explicit managed entitlement, pinned tool-free app/version, authorized credentials and runtime; no embedded managed UI session |
+| SV-10 Content Studio | Documented dubbing create/upload/start/status/export, explicit audio export, preset voice with voice_cloning false, short original single-speaker only | Separate entitlement/credits/rights and genuine job |
+| SV-11 Cowork | Public web/Slack workflow exists; no established supported Aariv external action interface; reviewed manual handoff only | Documented supported interface/permission; no fabricated connector |
+| SV-12 private beta | Conditional, not implemented | Explicit authorized private entitlement and permissible evidence |
+
+One shared API key/credits for documented model APIs does not prove account allowance or entitlement. Model/live response evidence is historical: do not repeat genuine English flagship, do not reset/increase allowance. Older rows below are retained history and may conflict with this current summary. Full master gate register: DEVELOPMENT_CLOSURE_REGISTER.md.
+
+
 **Pre-push release status (2026-12-27 IST):** Genuine English operator CLI flagship PASS: retained Saaras v4 transcript, new HTTP 200 105B extraction (two schema-valid tasks, 419 tokens, 332 ms), approved plan, genuine Bulbul v3 HTTP 200 (351 ms, valid 45,202-byte WAV), operator-confirmed listening, focus completion and approved adaptive replan (revision 5, one completed task). Private checkpoints and canonical final state verified read-only. Daily 6/6 and original session 4/4 reservations consumed; no additional paid calls. Actual desktop/mobile-width Chromium and Notion sync, Supabase schema/Auth/two-user/quotas, native PDFium and Pipecat SDK/health evidence preserved. Clean secret-free source snapshot offline install, 206 JS tests, 98 syntax modules, local HTTP and 58-file Vercel artifact all passed; Python 21 passed, one optional PDFium skipped in this interpreter (previous native runtime pass retained). Source/history audit found no configured credential bytes or credential-pattern matches; GitHub main still matches local base. Source ready for owner-managed non-force push to a review branch; hosted preview/security and real multilingual/device/realtime checks still pending. No push, deployment, or automatic live calls performed. LiveKit disabled; optional Calendar/RAGFlow/Actual deferred. Earlier instructions to retry the flagship are historical; do not repeat it.
 
 
